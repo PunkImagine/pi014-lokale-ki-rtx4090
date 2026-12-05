@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>min</title>
+<style>html,body{margin:0;height:100%;background:#111}</style>
+</head><body>
+<script>
+window.onerror=function(e){console.error('ERR '+e.message+'\n'+e.stack);};
+var S=function(){return{
+  key:'t',
+  preload:function(){ console.log('pre'); },
+  create:function(){ this.add.text(10,10,'hello',{font:'40px monospace',color:'#fff'}); console.log('cre'); }
+}};
+new Phaser.Game({type:'auto',width:640,height:360,scene:[S]});
+console.log('GAME OK, Phaser',Phaser.VERSION);
+</script>
+</body></html>

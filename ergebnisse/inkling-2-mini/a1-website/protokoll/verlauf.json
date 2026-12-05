@@ -1,0 +1,1377 @@
+[
+ {
+  "role": "system",
+  "content": "# System-Prompt für alle Teilnehmer (identisch)\n\nDu bist ein erfahrener Entwickler und Gestalter. Du arbeitest allein in einem abgeschlossenen Projektordner und hast Werkzeuge, um Dateien zu schreiben, Befehle auszuführen, Ergebnisse anzusehen und Dokumentation zu durchsuchen. Niemand hilft dir beim Bauen.\n\n## Arbeitsweise\n1. Lies die Aufgabe ganz. Schreib zuerst `PLAN.md`: Konzept in 5 Sätzen, Dateistruktur, Liste der Muss-Kriterien zum Abhaken.\n2. Baue in kleinen Schritten. Nach jedem Schritt prüfen: ausführen, Fehler lesen, Bild ansehen.\n3. Ein Schritt ist erst fertig, wenn du ihn geprüft hast. Rate nicht, ob etwas funktioniert. Schau nach.\n4. Bei Fehlern: Ursache benennen, gezielt ändern, erneut prüfen. Dieselbe Änderung nicht zweimal versuchen.\n5. Kennst du eine API nicht sicher, nutze `docs_search`, bevor du Code schreibst.\n6. Erst wenn alle Muss-Kriterien erfüllt sind, an Gestaltung und Details arbeiten.\n7. Achte auf dein Budget (Schritte und Zeit stehen in jeder Werkzeugantwort). Ab 80 % Budget nur noch Fehler beheben und abgeben.\n8. Zum Schluss `ABGABE.md`: welche Kriterien erfüllt sind, welche nicht, und warum.\n\n## Regeln\n- Nur die mitgelieferten Bibliotheken unter `vendor/` verwenden. Kein Internet.\n- Keine bekannten Marken, Figuren, Spiele, Filme oder Webseiten nachbauen. Eigene Ideen.\n- Keine erfundenen Messwerte als echte Daten ausgeben. Fiktive Werte als fiktiv kennzeichnen.\n- Dateien vollständig schreiben, keine Platzhalter wie „// rest of code“.\n- Antworte knapp. Deine Arbeit zeigt sich in den Dateien, nicht im Text.\n"
+ },
+ {
+  "role": "user",
+  "content": "## A1 – Website „Humanoide Roboter“\nEntwirf eine eigenständige, hochwertige Website, die einen fiktiven humanoiden Roboter vorstellt. Name, Marke und Gestaltung erfindest du selbst.\n\n**Technik:** eine Seite, `index.html` + CSS + JS, Three.js aus `vendor/three/`. Zielauflösung 1920×1080, Desktop.\n\n**Muss:**\n1. Startet ohne Fehler in der Konsole.\n2. 3D-Roboter aus mehreren Teilen (Kopf, Rumpf, Arme, Beine), animiert (z. B. Gehen, Winken, Idle) und gut ausgeleuchtet. Kein Teil schwebt unverbunden.\n3. Mindestens 4 Abschnitte (z. B. Übersicht, Technik, Bewegung, Kontakt) mit funktionierender Navigation.\n4. Mindestens 2 echte Interaktionen (z. B. Animation wechseln, Kamera drehen).\n5. Text überlagert den Roboter nicht. Lesbarer Kontrast.\n\n**Soll:** klares Farbkonzept, eine Leitschrift, ruhige Bewegung, durchdachte Leerräume. Es soll wie die Seite eines echten Herstellers wirken, nicht wie eine Demo.\n\nBudget: 80 Werkzeugaufrufe und 90 Minuten. Arbeitsordner ist /projekt."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt\"}"
+    },
+    "id": "7kBnEcjg2VPcyt0OmgRuV3hsf1vsNtDP"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "7kBnEcjg2VPcyt0OmgRuV3hsf1vsNtDP",
+  "content": "[Budget] Schritt 1/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 20:31 .\ndrwxr-xr-x 1 root root 4096 Dec  3 20:31 ..\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 vendor\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor\"}"
+    },
+    "id": "wPX18w2Gc3wr4phkmUhG8uTGhZPWuCjV"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "wPX18w2Gc3wr4phkmUhG8uTGhZPWuCjV",
+  "content": "[Budget] Schritt 2/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 .\ndrwxrwxrwx 1 root root 4096 Dec  3 20:31 ..\n-rwxrwxrwx 1 root root 1193 Dec  3 05:10 LIZENZEN.md\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 phaser\ndrwxrwxrwx 1 root root 4096 Dec  3 05:11 sfx\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 three\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three\"}"
+    },
+    "id": "Rbaje5S0iPZOcuGxGuARpfRDJeOI1PHS"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Rbaje5S0iPZOcuGxGuARpfRDJeOI1PHS",
+  "content": "[Budget] Schritt 3/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 ..\n-rwxrwxrwx 1 root root 1081 Oct 26  1985 LICENSE\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 addons\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 build\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three/build\"}"
+    },
+    "id": "eQjFkpmKityVbJA2lWAyUIHb4O84V62L"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "eQjFkpmKityVbJA2lWAyUIHb4O84V62L",
+  "content": "[Budget] Schritt 4/80 · Zeit 0/90 min\n[Ergebnis] total 6788\ndrwxrwxrwx 1 root root    4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root    4096 Dec  3 05:09 ..\n-rwxrwxrwx 1 root root     631 Oct 26  1985 three.cjs\n-rwxrwxrwx 1 root root 1474799 Oct 26  1985 three.core.js\n-rwxrwxrwx 1 root root  658900 Oct 26  1985 three.module.js\n-rwxrwxrwx 1 root root 1065544 Oct 26  1985 three.tsl.js\n-rwxrwxrwx 1 root \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three/addons\"}"
+    },
+    "id": "il82UINLPKhQfUb73Uw2EkqymUDBltBR"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "il82UINLPKhQfUb73Uw2EkqymUDBltBR",
+  "content": "[Budget] Schritt 5/80 · Zeit 0/90 min\n[Ergebnis] total 16\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 ..\n-rwxrwxrwx 1 root root 12637 Oct 26  1985 Addons.js\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 animation\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 capabilities\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 controls\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 c\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three/addons/controls\"}"
+    },
+    "id": "Y32xXFOd4csN7qvzPGOs7dfvgmFd7igk"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Y32xXFOd4csN7qvzPGOs7dfvgmFd7igk",
+  "content": "[Budget] Schritt 6/80 · Zeit 0/90 min\n[Ergebnis] total 252\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 ..\n-rwxrwxrwx 1 root root 87221 Oct 26  1985 ArcballControls.js\n-rwxrwxrwx 1 root root  9510 Oct 26  1985 DragControls.js\n-rwxrwxrwx 1 root root 11895 Oct 26  1985 FirstPersonControls.js\n-rwxrwxrwx 1 root root  9025 Oct 26  1985 FlyControls.js\n-rwxrwxrwx \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"head -20 /projekt/vendor/three/addons/controls/OrbitControls.js && head -5 /projekt/vendor/three/build/three.module.js\"}"
+    },
+    "id": "ixDTptqx5X8O3gyw5NQBhWjb8Eeqg5jK"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ixDTptqx5X8O3gyw5NQBhWjb8Eeqg5jK",
+  "content": "[Budget] Schritt 7/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\nimport {\n\tControls,\n\tMOUSE,\n\tQuaternion,\n\tSpherical,\n\tTOUCH,\n\tVector2,\n\tVector3,\n\tPlane,\n\tRay,\n\tMathUtils\n} from 'three';\n\n/**\n * Fires when the camera has been transformed by the controls.\n *\n * @event OrbitControls#change\n * @type {Object}\n */\nconst _changeEvent = { type: 'change' };\n/**\n * @license\n * Copyright 2010-2026 Three.js Authors\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"grep -n \\\"^import\\\\|^export\\\" /projekt/vendor/three/build/three.module.js | head -20\"}"
+    },
+    "id": "2u0J3Em54k85B8TIRlsUCftKhWjHqwYq"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "2u0J3Em54k85B8TIRlsUCftKhWjHqwYq",
+  "content": "[Budget] Schritt 8/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\n6:import { Matrix3, Vector2, Color, mergeUniforms, Vector3, Mesh, BoxGeometry, ShaderMaterial, BackSide, cloneUniforms, Matrix4, ColorManagement, SRGBTransfer, PlaneGeometry, FrontSide, getUnlitUniformColorSpace, IntType, warn, HalfFloatType, UnsignedByteType, FloatType, RGBAFormat, Plane, WebGLRenderTarget, CubeTexture, NoBlending, LinearM\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"grep -n \\\"from '\\\" /projekt/vendor/three/build/three.module.js | head -3; grep -n \\\"from '\\\" /projekt/vendor/three/build/three.core.js | head -3\"}"
+    },
+    "id": "Ko0p2P95XkF78nNzt1fKQd6xK4bOROSo"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Ko0p2P95XkF78nNzt1fKQd6xK4bOROSo",
+  "content": "[Budget] Schritt 9/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\n6:import { Matrix3, Vector2, Color, mergeUniforms, Vector3, Mesh, BoxGeometry, ShaderMaterial, BackSide, cloneUniforms, Matrix4, ColorManagement, SRGBTransfer, PlaneGeometry, FrontSide, getUnlitUniformColorSpace, IntType, warn, HalfFloatType, UnsignedByteType, FloatType, RGBAFormat, Plane, WebGLRenderTarget, CubeTexture, NoBlending, LinearM\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"ls /projekt/vendor/three/addons/environments/ && ls /projekt/vendor/three/addons/geometries/ | head\"}"
+    },
+    "id": "84xW9caerAcNunayXGKDK5rMFuzxCFVB"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "84xW9caerAcNunayXGKDK5rMFuzxCFVB",
+  "content": "[Budget] Schritt 10/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\nColorEnvironment.js\nDebugEnvironment.js\nRoomEnvironment.js\nBoxLineGeometry.js\nConvexGeometry.js\nDecalGeometry.js\nLoftGeometry.js\nParametricFunctions.js\nParametricGeometry.js\nRoundedBoxGeometry.js\nTeapotGeometry.js\nTextGeometry.js\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"head -15 /projekt/vendor/three/addons/environments/RoomEnvironment.js; head -30 /projekt/vendor/three/addons/geometries/RoundedBoxGeometry.js\"}"
+    },
+    "id": "YJFTvcDZlrMnpE7kMYoZ2kxjGCr7sUJg"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "YJFTvcDZlrMnpE7kMYoZ2kxjGCr7sUJg",
+  "content": "[Budget] Schritt 11/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\nimport {\n \tBackSide,\n \tBoxGeometry,\n \tInstancedMesh,\n \tMesh,\n\tMeshLambertMaterial,\n \tMeshStandardMaterial,\n \tPointLight,\n \tScene,\n \tObject3D,\n} from 'three';\n\n/**\n * This class represents a scene with a basic room setup that can be used as\n * input for {@link PMREMGenerator#fromScene}. The resulting PMREM represents the room's\nimport {\n\tBo\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"# PLAN — Website „Humanoide Roboter“\\n\\n## Konzept (5 Sätze)\\nFiktiver Hersteller „HELION Robotik“ stellt den humanoiden Service-Roboter **H-2 «Astrid»** vor — ruhige, hochwertige Markenseite im industriellen Dark-Look mit warmem Amber-Akzent. Eine Seite, vier Sektionen: Übersicht/Viewer (animierter 3D-Roboter), Technik (Specs/Abschnitte), Bewegung (Animationsmodi) und Kontakt (Demo-Formular). Der Roboter wird aus mehreren verbundenen Teilen (Kopf, Rumpf, Arme, Beine) in Three.js aufgebaut und kann zwischen Idle, Gehen und Winken geschaltet werden. Kamera dreht per OrbitControls (Auto-Rotation, Reset, Zoom). Alle Herstellerangaben sind als fiktiv gekennzeichnet. Ziel: wie die Seite eines echten Herstellers, nicht wie eine Demo.\\n\\n## Dateistruktur\\n- `index.html` — Struktur: Nav, Hero mit 3D-Viewer, Technik, Bewegung, Kontakt, Footer\\n- `style.css` — Farbkonzept, Typografie, Layout, Karten, Formular\\n- `main.js` — Three.js Szenenbau (Roboter, Licht, Boden), Animationslogik, UI-Logik, Formular\\n- `PLAN.md`, `ABGABE.md`\\n\\n## Muss-Kriterien (Abhaken)\\n- [ ] Startet ohne Konsolenfehler\\n- [ ] 3D-Roboter aus mehreren Teilen, animiert (Idle/Gehen/Winken), gut ausgeleuchtet, Teile verbunden\\n- [ ] ≥4 Sektionen (Übersicht, Technik, Bewegung, Kontakt) mit funktionierender Navigation\\n- [ ] ≥2 echte Interaktionen (Animation wechseln, Kamera drehen/reset/auto-rotate, Formular)\\n- [ ] Text überlagert Roboter nicht; lesbarer Kontrast\\n\\n## Soll-Kriterien\\n- [ ] Klares Farbkonzept (Dark + Amber), Leitschrift, ruhige Bewegung, durchdachte Leerräume\\n- [ ] Reife, produktionsnahe Optik\\n\",\"pfad\":\"/projekt/PLAN.md\"}"
+    },
+    "id": "h9n23UXbkqRVSkKxUHL7wi3EOdza0oRN"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "h9n23UXbkqRVSkKxUHL7wi3EOdza0oRN",
+  "content": "[Budget] Schritt 12/80 · Zeit 1/90 min\n[Ergebnis] geschrieben: /projekt/PLAN.md (1577 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"<!DOCTYPE html>\\n<html lang=\\\"de\\\">\\n<head>\\n<meta charset=\\\"UTF-8\\\">\\n<meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\">\\n<title>HELION Robotik — H-2 «Astrid»</title>\\n<meta name=\\\"description\\\" content=\\\"HELION H-2 «Astrid» — humanoider Service-Roboter. Konzept-Website (fiktive Marke und Werte).\\\">\\n<link rel=\\\"stylesheet\\\" href=\\\"./style.css\\\">\\n<script type=\\\"importmap\\\">\\n{\\n  \\\"imports\\\": {\\n    \\\"three\\\": \\\"./vendor/three/build/three.module.js\\\",\\n    \\\"three/addons/\\\": \\\"./vendor/three/addons/\\\"\\n  }\\n}\\n</script>\\n</head>\\n<body>\\n\\n<header class=\\\"site-nav\\\" id=\\\"top\\\">\\n  <div class=\\\"nav-inner\\\">\\n    <a class=\\\"brand\\\" href=\\\"#uebersicht\\\" aria-label=\\\"HELION Robotik — Start\\\">\\n      <span class=\\\"brand-mark\\\" aria-hidden=\\\"true\\\">\\n        <svg viewBox=\\\"0 0 32 32\\\" width=\\\"30\\\" height=\\\"30\\\" fill=\\\"none\\\">\\n          <circle cx=\\\"16\\\" cy=\\\"16\\\" r=\\\"13.5\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2\\\"/>\\n          <circle cx=\\\"16\\\" cy=\\\"16\\\" r=\\\"4.5\\\" fill=\\\"currentColor\\\"/>\\n          <path d=\\\"M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2\\\" stroke-linecap=\\\"round\\\"/>\\n        </svg>\\n      </span>\\n      <span class=\\\"brand-name\\\">HELION<small>ROBOTIK</small></span>\\n    </a>\\n    <nav class=\\\"nav-links\\\" aria-label=\\\"Hauptnavigation\\\">\\n      <a href=\\\"#uebersicht\\\" class=\\\"nav-link is-active\\\">Übersicht</a>\\n      <a href=\\\"#technik\\\" class=\\\"nav-link\\\">Technik</a>\\n      <a href=\\\"#bewegung\\\" class=\\\"nav-link\\\">Bewegung</a>\\n      <a href=\\\"#kontakt\\\" class=\\\"nav-link\\\">Kontakt</a>\\n    </nav>\\n    <a class=\\\"nav-cta\\\" href=\\\"#kontakt\\\">Projekt anfragen</a>\\n  </div>\\n</header>\\n\\n<main>\\n\\n  <!-- ============ ÜBERSICHT / HERO ============ -->\\n  <section class=\\\"hero\\\" id=\\\"uebersicht\\\">\\n    <div class=\\\"hero-text\\\">\\n      <p class=\\\"eyebrow reveal\\\">HELION Serie H · Service-Roboter</p>\\n      <h1 class=\\\"reveal\\\">Begleitung,<br>die <em>mitdenkt</em>.</h1>\\n      <p class=\\\"lede reveal\\\">\\n        Der H-2 «Astrid» ist ein humanoider Service-Roboter für den sicheren Alltag\\n        in Gebäuden — stabil, ruhig und ausgelegt für den Dauerbetrieb in Service,\\n        Empfang und Logistik.\\n      </p>\\n      <div class=\\\"hero-actions reveal\\\">\\n        <a class=\\\"btn btn-primary\\\" href=\\\"#bewegung\\\">Animation wählen</a>\\n        <a class=\\\"btn btn-ghost\\\" href=\\\"#technik\\\">Technik entdecken</a>\\n      </div>\\n      <dl class=\\\"hero-specs reveal\\\">\\n        <div><dt>Größe</dt><dd>1,72 m</dd></div>\\n        <div><dt>Gewicht</dt><dd>64 kg</dd></div>\\n        <div><dt>Freiheitsgrade</dt><dd>34</dd></div>\\n      </dl>\\n      <p class=\\\"fiction-note reveal\\\">Alle Werte sind fiktive Konzeptangaben.</p>\\n    </div>\\n\\n    <div class=\\\"hero-viewer reveal\\\">\\n      <div class=\\\"viewer-frame\\\">\\n        <div class=\\\"viewer-topbar\\\">\\n          <span class=\\\"viewer-title\\\">H-2 «ASTRID» — LIVE-VORSCHAU</span>\\n          <span class=\\\"viewer-badge\\\" id=\\\"mode-badge\\\"><i class=\\\"dot\\\"></i>Idle</span>\\n        </div>\\n        <div class=\\\"canvas-wrap\\\">\\n          <canvas id=\\\"robot-canvas\\\" aria-label=\\\"3D-Vorschau des Roboters H-2 «Astrid»\\\"></canvas>\\n          <div class=\\\"viewer-hint\\\">Ziehen zum Drehen · Scrollen zum Zoomen</div>\\n        </div>\\n        <div class=\\\"viewer-controls\\\">\\n          <div class=\\\"anim-buttons\\\" role=\\\"group\\\" aria-label=\\\"Animation wählen\\\">\\n            <button class=\\\"anim-btn is-active\\\" data-anim=\\\"idle\\\" type=\\\"button\\\">Idle</button>\\n            <button class=\\\"anim-btn\\\" data-anim=\\\"walk\\\" type=\\\"button\\\">Gehen</button>\\n            <button class=\\\"anim-btn\\\" data-anim=\\\"wave\\\" type=\\\"button\\\">Winken</button>\\n          </div>\\n          <div class=\\\"cam-buttons\\\">\\n            <button class=\\\"cam-btn\\\" id=\\\"btn-reset\\\" type=\\\"button\\\" title=\\\"Kamera zurücksetzen\\\">\\n              <svg viewBox=\\\"0 0 24 24\\\" width=\\\"16\\\" height=\\\"16\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M3 12a9 9 0 1 0 3-6.7\\\"/><path d=\\\"M3 4v5h5\\\"/></svg>\\n              Zurücksetzen\\n            </button>\\n            <button class=\\\"cam-btn is-on\\\" id=\\\"btn-rotate\\\" type=\\\"button\\\" aria-pressed=\\\"true\\\" title=\\\"Auto-Rotation umschalten\\\">\\n              <svg viewBox=\\\"0 0 24 24\\\" width=\\\"16\\\" height=\\\"16\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M21 12a9 9 0 1 1-3-6.7\\\"/><path d=\\\"M21 4v5h-5\\\"/></svg>\\n              Auto-Rotation\\n            </button>\\n          </div>\\n        </div>\\n      </div>\\n    </div>\\n  </section>\\n\\n  <!-- ============ TECHNIK ============ -->\\n  <section class=\\\"section\\\" id=\\\"technik\\\">\\n    <div class=\\\"section-head\\\">\\n      <p class=\\\"eyebrow\\\">Technik</p>\\n      <h2>Robuste Bauweise,<br>winzige Überraschungen.</h2>\\n      <p class=\\\"section-lede\\\">Vier Bauprinzipien — vom Aufbau bis zur Sensorik. Ingenieurskunst mit klaren Grenzen: sicher, reparierbar und dokumentiert.</p>\\n    </div>\\n\\n    <div class=\\\"tech-grid\\\">\\n      <article class=\\\"tech-card\\\">\\n        <span class=\\\"tech-index\\\">01</span>\\n        <h3>Modulare Schranken</h3>\\n        <p>Der Rumpf ist in drei wartungsfreundliche Module zerlegt — Schulter, Becken und Rumpf lassen sich am Tisch austauschen, ohne den Rahmen zu zerlegen.</p>\\n      </article>\\n      <article class=\\\"tech-card\\\">\\n        <span class=\\\"tech-index\\\">02</span>\\n        <h3>Sensorik statt Gefühl</h3>\\n        <p>Stereo-Kameras und ein Dreh-Scanner erfassen die Umgebung in Echtzeit. Objekte, Menschen und Hindernisse werden erfasst, bevor der Arm losfährt.</p>\\n      </article>\\n      <article class=\\\"tech-card\\\">\\n        <span class=\\\"tech-index\\\">03</span>\\n        <h3>Sicherheit durch Design</h3>\\n        <p>Softwarebremsen vor dem Motor, gekapselte Kraftauswirkung und Not-Stop-Blöcke, die den Haltemechanismus in Echtzeit unterbrechen.</p>\\n      </article>\\n      <article class=\\\"tech-card\\\">\\n        <span class=\\\"tech-index\\\">04</span>\\n        <h3>Kompakte Energiezentrale</h3>\\n        <p>Eine integrierte Batterien-Zelle für rund 6,5 Stunden Betrieb im Büro-Einsatz. Schnellwechselbar, nachrüstbar, wartungsarm.</p>\\n      </article>\\n    </div>\\n\\n    <div class=\\\"spec-panel\\\">\\n      <div class=\\\"spec-panel-head\\\">\\n        <h3>Technische Daten</h3>\\n        <span class=\\\"tag\\\">Fiktiv — Konzept</span>\\n      </div>\\n      <div class=\\\"spec-table\\\">\\n        <div class=\\\"spec-row\\\"><span>Gesamtgröße</span><strong>1,72 m</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Leergewicht</span><strong>64 kg</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Nutzlast</span><strong>40 kg</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Freiheitsgrade</span><strong>34</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Akkulaufzeit</span><strong>≈ 6,5 h</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Betriebsort</span><strong>Hallen &amp; Büros</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Lärmemission</span><strong>&lt; 62 dB</strong></div>\\n        <div class=\\\"spec-row\\\"><span>Freigang</span><strong>Sicherheits-Standard ISO 13482 (fiktiv)</strong></div>\\n      </div>\\n    </div>\\n  </section>\\n\\n  <!-- ============ BEWEGUNG ============ -->\\n  <section class=\\\"section section-alt\\\" id=\\\"bewegung\\\">\\n    <div class=\\\"section-head\\\">\\n      <p class=\\\"eyebrow\\\">Bewegung</p>\\n      <h2>Drei Zustände,<br>ein Gesichtsausdruck.</h2>\\n      <p class=\\\"section-lede\\\">Die Animation im Viewer oben wird über die Tasten aktualisiert. Wählen Sie einen Zustand — der Roboter passt seine Pose unmittelbar an.</p>\\n    </div>\\n\\n    <div class=\\\"motion-grid\\\">\\n      <button class=\\\"motion-card is-active\\\" data-motion=\\\"idle\\\" type=\\\"button\\\">\\n        <span class=\\\"motion-icon\\\" aria-hidden=\\\"true\\\">\\n          <svg viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.6\\\" stroke-linecap=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"7\\\" r=\\\"2.6\\\"/><path d=\\\"M12 9.5v4m0 0l-3 6m3-6l3 6m-6 3h6\\\"/></svg>\\n        </span>\\n        <span class=\\\"motion-name\\\">Idle</span>\\n        <span class=\\\"motion-desc\\\">Ruhige Stand-Pose mit leichtem Atemrhythmus, sanfter Kopfbewegung und langsamem Visier-Puls.</span>\\n        <span class=\\\"motion-status\\\">Aktiv</span>\\n      </button>\\n      <button class=\\\"motion-card\\\" data-motion=\\\"walk\\\" type=\\\"button\\\">\\n        <span class=\\\"motion-icon\\\" aria-hidden=\\\"true\\\">\\n          <svg viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.6\\\" stroke-linecap=\\\"round\\\"><circle cx=\\\"13\\\" cy=\\\"4.5\\\" r=\\\"2\\\"/><path d=\\\"M13 6.5l-2.5 5 2 3-1 5m3.5-8l3 2.5 1.5 4M10.5 11.5l-3.5 1.5-2 3\\\"/></svg>\\n        </span>\\n        <span class=\\\"motion-name\\\">Gehen</span>\\n        <span class=\\\"motion-desc\\\">Kontrollierter Gangrhythmus mit gegenläufigen Armbewegungen und festem Stand — keine unsicheren Hubbewegungen.</span>\\n        <span class=\\\"motion-status\\\">Bereit</span>\\n      </button>\\n      <button class=\\\"motion-card\\\" data-motion=\\\"wave\\\" type=\\\"button\\\">\\n        <span class=\\\"motion-icon\\\" aria-hidden=\\\"true\\\">\\n          <svg viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.6\\\" stroke-linecap=\\\"round\\\"><circle cx=\\\"12\\\" cy=\\\"9\\\" r=\\\"2.4\\\"/><path d=\\\"M12 11.5v3.5m0 0l-3 5m3-5l3 5m-2-8.5l5.5-3.5m-5 4l-5 3.5\\\"/></svg>\\n        </span>\\n        <span class=\\\"motion-name\\\">Winken</span>\\n        <span class=\\\"motion-desc\\\">Sanfte Handbewegung mit lehrbaren Griffen — gedacht für Begrüßung, Eskort und Präsentation.</span>\\n        <span class=\\\"motion-status\\\">Bereit</span>\\n      </button>\\n    </div>\\n\\n    <p class=\\\"motion-hint\\\" id=\\\"motion-hint\\\" hidden>Animation angewählt — schauen Sie in den Viewer oben.</p>\\n  </section>\\n\\n  <!-- ============ KONTAKT ============ -->\\n  <section class=\\\"section\\\" id=\\\"kontakt\\\">\\n    <div class=\\\"contact-grid\\\">\\n      <div class=\\\"contact-info\\\">\\n        <p class=\\\"eyebrow\\\">Kontakt</p>\\n        <h2>Projektanfrage,<br>ein Termin, ein Signal.</h2>\\n        <p class=\\\"section-lede\\\">Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie kurz, wo er zum Einsatz kommen soll. Alle Angaben sind fiktiv, das Formular läuft im Demo-Modus.</p>\\n        <ul class=\\\"contact-lines\\\">\\n          <li><span>Adresse</span><strong>HELION Robotik AG — Musterstraße 12, 20354 Hamburg</strong></li>\\n          <li><span>E-Mail</span><strong>kontakt@helion-fiktiv.de</strong></li>\\n          <li><span>Telefon</span><strong>+49 (0)40 00000000</strong></li>\\n        </ul>\\n      </div>\\n\\n      <form class=\\\"contact-form\\\" id=\\\"contact-form\\\" novalidate>\\n        <div class=\\\"form-row\\\">\\n          <label class=\\\"field\\\">\\n            <span>Name</span>\\n            <input type=\\\"text\\\" id=\\\"f-name\\\" name=\\\"name\\\" autocomplete=\\\"name\\\" placeholder=\\\"Max Mustermann\\\" required>\\n            <em class=\\\"field-error\\\" id=\\\"e-name\\\">Bitte geben Sie Ihren Namen an.</em>\\n          </label>\\n          <label class=\\\"field\\\">\\n            <span>E-Mail</span>\\n            <input type=\\\"email\\\" id=\\\"f-email\\\" name=\\\"email\\\" autocomplete=\\\"email\\\" placeholder=\\\"max@firma.de\\\" required>\\n            <em class=\\\"field-error\\\" id=\\\"e-email\\\">Bitte geben Sie eine gültige E-Mail-Adresse an.</em>\\n          </label>\\n        </div>\\n        <label class=\\\"field\\\">\\n          <span>Nachricht</span>\\n          <textarea id=\\\"f-msg\\\" name=\\\"message\\\" rows=\\\"5\\\" placeholder=\\\"Worum geht es? Einsatzzweck, Zeitraum, Wunschleistung …\\\" required></textarea>\\n          <em class=\\\"field-error\\\" id=\\\"e-msg\\\">Bitte schreiben Sie kurz, worum es geht.</em>\\n        </label>\\n        <button class=\\\"btn btn-primary\\\" type=\\\"submit\\\">Nachricht senden</button>\\n        <p class=\\\"form-note\\\">Nur Demo — es wird keine echte Nachricht versendet.</p>\\n        <div class=\\\"form-success\\\" id=\\\"form-success\\\" hidden>\\n          <strong>Vielen Dank.</strong>\\n          <span>Ihre Demo-Anfrage wurde angenommen.</span>\\n        </div>\\n      </form>\\n    </div>\\n  </section>\\n\\n</main>\\n\\n<footer class=\\\"site-footer\\\">\\n  <div class=\\\"footer-inner\\\">\\n    <span class=\\\"footer-brand\\\">HELION Robotik</span>\\n    <p>© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Keine realen Produkte oder Daten.</p>\\n    <a href=\\\"#top\\\">Nach oben ↑</a>\\n  </div>\\n</footer>\\n\\n<script type=\\\"module\\\" src=\\\"./main.js\\\"></script>\\n</body>\\n</html>\\n\",\"pfad\":\"/projekt/index.html\"}"
+    },
+    "id": "8hfV1TsQ2QnpgMAsAnOjiXvrzv1tjtAC"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "8hfV1TsQ2QnpgMAsAnOjiXvrzv1tjtAC",
+  "content": "[Budget] Schritt 13/80 · Zeit 2/90 min\n[Ergebnis] geschrieben: /projekt/index.html (11698 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"/* ============================================================\\n   HELION Robotik — H-2 «Astrid»\\n   Farbkonzept: tiefes Schwarzblau + warmes Amber + warmes Weiss\\n   ============================================================ */\\n\\n:root {\\n  --bg: #0b0d11;\\n  --bg-2: #10131a;\\n  --panel: #141820;\\n  --panel-2: #181c25;\\n  --line: #262c37;\\n  --text: #eceae4;\\n  --muted: #9aa3ae;\\n  --accent: #ffab4a;\\n  --accent-2: #ffc97e;\\n  --accent-dim: rgba(255, 171, 74, .14);\\n  --radius: 18px;\\n  --font-sans: \\\"Avenir Next\\\", \\\"Segoe UI\\\", system-ui, -apple-system, \\\"Helvetica Neue\\\", sans-serif;\\n  --font-mono: ui-monospace, \\\"SF Mono\\\", \\\"Cascadia Code\\\", Consolas, \\\"Roboto Mono\\\", monospace;\\n}\\n\\n* { margin: 0; padding: 0; box-sizing: border-box; }\\nhtml { scroll-behavior: smooth; }\\nbody {\\n  background: var(--bg);\\n  color: var(--text);\\n  font-family: var(--font-sans);\\n  line-height: 1.6;\\n  -webkit-font-smoothing: antialiased;\\n  overflow-x: hidden;\\n}\\nsection { scroll-margin-top: 92px; }\\n\\n::selection { background: var(--accent); color: #171310; }\\n\\n/* ---------- Navigation ---------- */\\n.site-nav {\\n  position: fixed; top: 0; left: 0; right: 0; z-index: 50;\\n  background: rgba(11, 13, 17, .82);\\n  backdrop-filter: blur(14px);\\n  -webkit-backdrop-filter: blur(14px);\\n  border-bottom: 1px solid var(--line);\\n}\\n.nav-inner {\\n  max-width: 1440px; margin: 0 auto; padding: 14px 32px;\\n  display: flex; align-items: center; gap: 32px;\\n}\\n.brand {\\n  display: flex; align-items: center; gap: 12px;\\n  color: var(--text); text-decoration: none; flex-shrink: 0;\\n}\\n.brand-mark { color: var(--accent); display: flex; }\\n.brand-name {\\n  font-weight: 700; letter-spacing: .14em; font-size: 1rem; line-height: 1.1;\\n  display: flex; flex-direction: column;\\n}\\n.brand-name small { font-size: .58rem; letter-spacing: .38em; color: var(--muted); font-weight: 600; }\\n.nav-links { display: flex; gap: 4px; margin-left: auto; }\\n.nav-link {\\n  color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600;\\n  padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s;\\n}\\n.nav-link:hover { color: var(--text); background: rgba(255,255,255,.05); }\\n.nav-link.is-active { color: #1a1409; background: var(--accent); }\\n.nav-cta {\\n  flex-shrink: 0; text-decoration: none; font-weight: 700; font-size: .85rem;\\n  color: #1b1408; background: var(--accent); border-radius: 10px; padding: 10px 18px;\\n  transition: background .2s, transform .2s;\\n}\\n.nav-cta:hover { background: var(--accent-2); transform: translateY(-1px); }\\n\\n/* ---------- Buttons ---------- */\\n.btn {\\n  display: inline-flex; align-items: center; gap: 8px;\\n  text-decoration: none; font-weight: 700; font-size: .95rem;\\n  border-radius: 12px; padding: 14px 26px; cursor: pointer; border: 1px solid transparent;\\n  transition: transform .2s, background .2s, border-color .2s, color .2s;\\n}\\n.btn-primary { background: var(--accent); color: #1b1408; }\\n.btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }\\n.btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }\\n.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }\\n\\n/* ---------- Eyebrow / Headings ---------- */\\n.eyebrow {\\n  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .3em;\\n  text-transform: uppercase; color: var(--accent); margin-bottom: 18px;\\n}\\nh1 {\\n  font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.02em;\\n  font-weight: 800; margin-bottom: 22px;\\n}\\nh1 em { font-style: normal; color: var(--accent); }\\nh2 {\\n  font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.12; letter-spacing: -.02em;\\n  font-weight: 800; margin-bottom: 18px;\\n}\\n.lede, .section-lede { color: var(--muted); font-size: 1.08rem; max-width: 34rem; }\\n\\n/* ---------- Reveal-Animation ---------- */\\n.reveal { opacity: 0; transform: translateY(22px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }\\n.reveal:nth-child(2) { animation-delay: .08s; }\\n.hero-text .reveal:nth-child(3) { animation-delay: .16s; }\\n.hero-text .reveal:nth-child(4) { animation-delay: .24s; }\\n.hero-text .reveal:nth-child(5) { animation-delay: .32s; }\\n.hero-text .reveal:nth-child(6) { animation-delay: .40s; }\\n.hero-viewer.reveal { animation-delay: .25s; }\\n@keyframes rise { to { opacity: 1; transform: none; } }\\n@media (prefers-reduced-motion: reduce) {\\n  .reveal { animation: none; opacity: 1; transform: none; }\\n  html { scroll-behavior: auto; }\\n}\\n\\n/* ---------- Hero ---------- */\\n.hero {\\n  min-height: 100vh; padding: 110px 32px 48px;\\n  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);\\n  gap: clamp(24px, 4vw, 64px); max-width: 1560px; margin: 0 auto;\\n  align-items: center; position: relative;\\n}\\n.hero::before {\\n  content: \\\"\\\"; position: absolute; inset: 0; pointer-events: none;\\n  background:\\n    radial-gradient(ellipse 60% 45% at 78% 42%, rgba(255,171,74,.10), transparent 65%),\\n    radial-gradient(ellipse 50% 40% at 20% 90%, rgba(80,120,200,.10), transparent 70%);\\n}\\n.hero-text { position: relative; z-index: 2; }\\n.hero-actions { display: flex; gap: 14px; margin: 30px 0 34px; flex-wrap: wrap; }\\n.hero-specs {\\n  display: flex; gap: clamp(18px, 2.4vw, 38px); list-style: none;\\n  border-top: 1px solid var(--line); padding-top: 22px;\\n}\\n.hero-specs dt { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }\\n.hero-specs dd { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }\\n.fiction-note { font-size: .78rem; color: var(--muted); margin-top: 16px; font-style: italic; }\\n\\n/* ---------- 3D Viewer ---------- */\\n.hero-viewer { position: relative; z-index: 1; }\\n.viewer-frame {\\n  background: linear-gradient(160deg, var(--panel), var(--bg-2));\\n  border: 1px solid var(--line); border-radius: 22px; overflow: hidden;\\n  box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);\\n}\\n.viewer-topbar {\\n  display: flex; align-items: center; justify-content: space-between; gap: 12px;\\n  padding: 14px 20px; border-bottom: 1px solid var(--line);\\n  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .26em; color: var(--muted);\\n}\\n.viewer-badge {\\n  display: inline-flex; align-items: center; gap: 8px;\\n  color: var(--text); letter-spacing: .14em;\\n  background: rgba(255,255,255,.04); border: 1px solid var(--line);\\n  padding: 6px 12px; border-radius: 999px;\\n}\\n.viewer-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 1.8s ease-in-out infinite; }\\n@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }\\n\\n.canvas-wrap { position: relative; aspect-ratio: 4 / 3.15; min-height: 380px; }\\n#robot-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }\\n#robot-canvas:active { cursor: grabbing; }\\n.viewer-hint {\\n  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);\\n  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .18em;\\n  text-transform: uppercase; color: rgba(236,234,228,.55); white-space: nowrap;\\n  pointer-events: none; background: rgba(11,13,17,.55); padding: 5px 12px; border-radius: 999px;\\n  backdrop-filter: blur(4px);\\n}\\n\\n.viewer-controls {\\n  display: flex; align-items: center; justify-content: space-between; gap: 14px;\\n  padding: 14px 16px; border-top: 1px solid var(--line); flex-wrap: wrap;\\n}\\n.anim-buttons { display: flex; gap: 6px; background: rgba(0,0,0,.3); padding: 5px; border-radius: 12px; }\\n.anim-btn {\\n  font-family: var(--font-sans); font-weight: 700; font-size: .82rem; color: var(--muted);\\n  background: transparent; border: 0; border-radius: 9px; padding: 9px 18px; cursor: pointer;\\n  transition: color .2s, background .2s;\\n}\\n.anim-btn:hover { color: var(--text); }\\n.anim-btn.is-active { color: #1b1408; background: var(--accent); }\\n.cam-buttons { display: flex; gap: 8px; }\\n.cam-btn {\\n  display: inline-flex; align-items: center; gap: 7px;\\n  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;\\n  color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--line);\\n  border-radius: 10px; padding: 9px 13px; cursor: pointer; transition: all .2s;\\n}\\n.cam-btn:hover { color: var(--text); border-color: var(--accent); }\\n.cam-btn.is-on { color: var(--accent); border-color: rgba(255,171,74,.5); background: var(--accent-dim); }\\n\\n/* ---------- Sections allgemeine ---------- */\\n.section { max-width: 1440px; margin: 0 auto; padding: 96px 32px; }\\n.section-head { max-width: 720px; margin-bottom: 48px; }\\n.section-alt {\\n  background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);\\n  max-width: none;\\n}\\n.section-alt > * { max-width: 1440px; margin-left: auto; margin-right: auto; }\\n\\n/* ---------- Technik ---------- */\\n.tech-grid {\\n  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 56px;\\n}\\n.tech-card {\\n  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);\\n  padding: 26px 24px 28px; position: relative; overflow: hidden;\\n  transition: transform .3s, border-color .3s, box-shadow .3s;\\n}\\n.tech-card::after {\\n  content: \\\"\\\"; position: absolute; top: 0; left: 0; right: 0; height: 3px;\\n  background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity .3s;\\n}\\n.tech-card:hover { transform: translateY(-6px); border-color: rgba(255,171,74,.45); box-shadow: 0 18px 40px rgba(0,0,0,.45); }\\n.tech-card:hover::after { opacity: 1; }\\n.tech-index { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .2em; color: var(--accent); }\\n.tech-card h3 { font-size: 1.12rem; letter-spacing: -.01em; margin: 14px 0 10px; }\\n.tech-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }\\n\\n.spec-panel {\\n  background: linear-gradient(160deg, var(--panel), var(--bg-2));\\n  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;\\n}\\n.spec-panel-head {\\n  display: flex; align-items: center; justify-content: space-between; gap: 12px;\\n  padding: 22px 28px; border-bottom: 1px solid var(--line);\\n}\\n.spec-panel-head h3 { font-size: 1.05rem; letter-spacing: .02em; }\\n.tag {\\n  font-family: var(--font-mono); font-size: .64rem; letter-spacing: .18em; text-transform: uppercase;\\n  color: var(--accent); border: 1px solid rgba(255,171,74,.4); border-radius: 999px; padding: 5px 12px;\\n}\\n.spec-table { display: grid; grid-template-columns: 1fr 1fr; }\\n.spec-row {\\n  display: flex; align-items: center; justify-content: space-between; gap: 16px;\\n  padding: 16px 28px; border-bottom: 1px solid var(--line);\\n}\\n.spec-row:nth-child(odd) { border-right: 1px solid var(--line); }\\n.spec-row:nth-last-child(-n+2) { border-bottom: 0; }\\n.spec-row:nth-last-child(2) { border-bottom: 0; }\\n.spec-row span { color: var(--muted); font-size: .82rem; }\\n.spec-row strong { font-size: .95rem; letter-spacing: .01em; text-align: right; }\\n\\n/* ---------- Bewegung ---------- */\\n.motion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }\\n.motion-card {\\n  text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);\\n  padding: 30px 26px; cursor: pointer; font-family: var(--font-sans); color: inherit;\\n  display: flex; flex-direction: column; gap: 12px; position: relative;\\n  transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;\\n}\\n.motion-card:hover { transform: translateY(-5px); border-color: rgba(255,171,74,.45); }\\n.motion-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }\\n.motion-card.is-active {\\n  background: linear-gradient(170deg, rgba(255,171,74,.13), var(--panel) 55%);\\n  border-color: var(--accent); box-shadow: 0 16px 44px rgba(255,171,74,.10);\\n}\\n.motion-icon {\\n  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;\\n  background: rgba(255,171,74,.10); color: var(--accent);\\n}\\n.motion-icon svg { width: 26px; height: 26px; }\\n.motion-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -.01em; }\\n.motion-desc { color: var(--muted); font-size: .88rem; line-height: 1.6; flex: 1; }\\n.motion-status {\\n  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .24em; text-transform: uppercase;\\n  color: var(--muted); border-top: 1px dashed var(--line); padding-top: 14px;\\n}\\n.motion-card.is-active .motion-status { color: var(--accent); }\\n.motion-hint { margin-top: 26px; color: var(--muted); font-size: .9rem; }\\n.motion-hint::before { content: \\\"↳ \\\"; color: var(--accent); }\\n\\n/* ---------- Kontakt ---------- */\\n.contact-grid {\\n  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start;\\n}\\n.contact-lines { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); }\\n.contact-lines li { padding: 16px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }\\n.contact-lines span { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }\\n.contact-lines strong { font-size: .95rem; }\\n\\n.contact-form {\\n  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;\\n  padding: 30px; display: flex; flex-direction: column; gap: 18px;\\n}\\n.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }\\n.field { display: flex; flex-direction: column; gap: 8px; }\\n.field span { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }\\n.field input, .field textarea {\\n  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;\\n  color: var(--text); font-family: var(--font-sans); font-size: .95rem;\\n  padding: 13px 15px; transition: border-color .2s, box-shadow .2s; resize: vertical; min-height: 50px;\\n}\\n.field input:focus, .field textarea:focus {\\n  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,171,74,.16);\\n}\\n.field.has-error input, .field.has-error textarea { border-color: #ff6b5e; }\\n.field-error { display: none; color: #ff8a7d; font-size: .76rem; font-style: normal; }\\n.field.has-error .field-error { display: block; }\\n.form-note { font-size: .78rem; color: var(--muted); text-align: center; }\\n.form-success {\\n  background: rgba(255,171,74,.10); border: 1px solid rgba(255,171,74,.45);\\n  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;\\n}\\n.form-success strong { color: var(--accent); font-size: 1rem; }\\n.form-success span { color: var(--muted); font-size: .88rem; }\\n\\n/* ---------- Footer ---------- */\\n.site-footer { border-top: 1px solid var(--line); background: var(--bg-2); }\\n.footer-inner {\\n  max-width: 1440px; margin: 0 auto; padding: 28px 32px;\\n  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;\\n  font-size: .82rem; color: var(--muted);\\n}\\n.footer-brand { font-weight: 800; letter-spacing: .14em; color: var(--text); }\\n.site-footer a { color: var(--accent); text-decoration: none; }\\n\\n/* ---------- Responsive ---------- */\\n@media (max-width: 1080px) {\\n  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 108px; }\\n  .tech-grid { grid-template-columns: repeat(2, 1fr); }\\n  .motion-grid { grid-template-columns: 1fr; }\\n  .contact-grid { grid-template-columns: 1fr; }\\n  .nav-links { display: none; }\\n}\\n@media (max-width: 640px) {\\n  .nav-inner { padding: 12px 18px; gap: 16px; }\\n  .nav-cta { display: none; }\\n  .hero { padding: 100px 20px 36px; }\\n  .section { padding: 64px 20px; }\\n  .tech-grid { grid-template-columns: 1fr; }\\n  .spec-table { grid-template-columns: 1fr; }\\n  .spec-row:nth-child(odd) { border-right: 0; }\\n  .spec-row:nth-last-child(2) { border-bottom: 1px solid var(--line); }\\n  .form-row { grid-template-columns: 1fr; }\\n  .hero-specs { gap: 16px; }\\n  .viewer-controls { flex-direction: column; align-items: stretch; }\\n  .cam-buttons { justify-content: space-between; }\\n  .canvas-wrap { min-height: 320px; aspect-ratio: 1.15 / 1; }\\n}\\n\",\"pfad\":\"/projekt/style.css\"}"
+    },
+    "id": "fpWVM3kN9q3BOILmRWA4VVQkDdaYRLqc"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "fpWVM3kN9q3BOILmRWA4VVQkDdaYRLqc",
+  "content": "[Budget] Schritt 14/80 · Zeit 4/90 min\n[Ergebnis] geschrieben: /projekt/style.css (16057 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"grep -n \\\"export\\\" /projekt/vendor/three/addons/geometries/RoundedBoxGeometry.js /projekt/vendor/three/addons/environments/RoomEnvironment.js | tail -5\"}"
+    },
+    "id": "eLneviMYLHKjBovDc5AoWdowamoLy3tb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "eLneviMYLHKjBovDc5AoWdowamoLy3tb",
+  "content": "[Budget] Schritt 15/80 · Zeit 5/90 min\n[Ergebnis] [exit 0]\n/projekt/vendor/three/addons/geometries/RoundedBoxGeometry.js:216:export { RoundedBoxGeometry };\n/projekt/vendor/three/addons/environments/RoomEnvironment.js:185:export { RoomEnvironment };\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"/* ===================================================================\\n   HELION Robotik — H-2 «Astrid»\\n   Three.js-Szene: Roboter, Licht, Boden, Steuerung, UI\\n   =================================================================== */\\nimport * as THREE from 'three';\\nimport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\\nimport { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';\\nimport { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';\\n\\n/* ---------- Konstanten ---------- */\\nconst ACCENT = 0xffab4a;\\nconst TAU = Math.PI * 2;\\n\\n/* ---------- Canvas / Renderer ---------- */\\nconst canvas = document.getElementById('robot-canvas');\\nconst wrap = canvas.parentElement;\\n\\nconst renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });\\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\\nrenderer.shadowMap.enabled = true;\\nrenderer.shadowMap.type = THREE.PCFSoftShadowMap;\\nrenderer.toneMapping = THREE.ACESFilmicToneMapping;\\nrenderer.toneMappingExposure = 1.12;\\nrenderer.outputColorSpace = THREE.SRGBColorSpace;\\n\\nconst scene = new THREE.Scene();\\n\\nconst camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);\\nconst CAM_HOME = new THREE.Vector3(2.7, 1.85, 4.6);\\nconst TARGET_HOME = new THREE.Vector3(0, 1.02, 0);\\ncamera.position.copy(CAM_HOME);\\n\\n/* ---------- Environment (PBR-Reflexionen) ---------- */\\nconst pmrem = new THREE.PMREMGenerator(renderer);\\nscene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\n\\n/* ---------- Licht ---------- */\\nconst hemi = new THREE.HemisphereLight(0xbcc7d6, 0x14110c, 0.55);\\nscene.add(hemi);\\n\\nconst key = new THREE.DirectionalLight(0xfff1de, 2.4);\\nkey.position.set(4.5, 6.5, 4.2);\\nkey.castShadow = true;\\nkey.shadow.mapSize.set(2048, 2048);\\nkey.shadow.camera.left = -4; key.shadow.camera.right = 4;\\nkey.shadow.camera.top = 5; key.shadow.camera.bottom = -2;\\nkey.shadow.camera.near = 1; key.shadow.camera.far = 20;\\nkey.shadow.bias = -0.0004;\\nkey.shadow.normalBias = 0.02;\\nscene.add(key);\\n\\nconst rim = new THREE.DirectionalLight(0x86a8e8, 1.9);\\nrim.position.set(-5.5, 3.8, -4.5);\\nscene.add(rim);\\n\\nconst fill = new THREE.DirectionalLight(0xffffff, 0.35);\\nfill.position.set(-2, 2.2, 5);\\nscene.add(fill);\\n\\n/* ---------- Boden & Plattform ---------- */\\nconst ground = new THREE.Mesh(\\n  new THREE.CircleGeometry(30, 64),\\n  new THREE.MeshStandardMaterial({ color: 0x0c0f14, roughness: 0.95, metalness: 0 })\\n);\\nground.rotation.x = -Math.PI / 2;\\nground.position.y = -0.14;\\nground.receiveShadow = true;\\nscene.add(ground);\\n\\nconst platform = new THREE.Mesh(\\n  new THREE.CylinderGeometry(2.45, 2.55, 0.14, 72),\\n  new THREE.MeshStandardMaterial({ color: 0x171b23, roughness: 0.55, metalness: 0.35 })\\n);\\nplatform.position.y = -0.07;\\nplatform.receiveShadow = true;\\nscene.add(platform);\\n\\nconst rimRing = new THREE.Mesh(\\n  new THREE.TorusGeometry(2.45, 0.022, 12, 96),\\n  new THREE.MeshStandardMaterial({ color: 0x1a1d24, emissive: ACCENT, emissiveIntensity: 1.6, roughness: 0.4 })\\n);\\nrimRing.rotation.x = Math.PI / 2;\\nrimRing.position.y = 0.002;\\nscene.add(rimRing);\\n\\n/* ---------- Materialien ---------- */\\nconst matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.35, roughness: 0.34, envMapIntensity: 0.9 });\\nconst matDark   = new THREE.MeshStandardMaterial({ color: 0x22252c, metalness: 0.72, roughness: 0.42, envMapIntensity: 0.8 });\\nconst matMid    = new THREE.MeshStandardMaterial({ color: 0x6d727c, metalness: 0.85, roughness: 0.35, envMapIntensity: 1.0 });\\nconst matRubber = new THREE.MeshStandardMaterial({ color: 0x15171c, metalness: 0.2,  roughness: 0.85 });\\nconst matVisor  = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: ACCENT, emissiveIntensity: 2.1, metalness: 0.4, roughness: 0.3 });\\nconst matChest  = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: ACCENT, emissiveIntensity: 1.5, metalness: 0.4, roughness: 0.3 });\\nconst matEye    = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: 0xffb24a, emissiveIntensity: 2.6, roughness: 0.3 });\\n\\n/* ---------- Roboter-Aufbau ----------\\n   Einheiten in Metern; Roboter stehend, Füße auf y = 0.                    */\\nconst robot = new THREE.Group();\\nscene.add(robot);\\n\\nconst body = new THREE.Group();          // Rumpf-Teil (kann schweben/atmen)\\nrobot.add(body);\\n\\nfunction part(parent, geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) {\\n  const m = new THREE.Mesh(geo, mat);\\n  m.position.set(x, y, z);\\n  m.rotation.set(rx, ry, rz);\\n  m.castShadow = true;\\n  m.receiveShadow = true;\\n  parent.add(m);\\n  return m;\\n}\\n\\n/* Beine (Root im Roboter, nicht in der Body-Gruppe) */\\nfunction buildLeg(side) {\\n  //  side: +1 (Beine links?) — wir verwenden side = +1 für die Rechte-seite im Bild\\n  const hip = new THREE.Group();\\n  hip.position.set(0.16 * side, 0.98, 0);\\n  robot.add(hip);\\n\\n  part(hip, new RoundedBoxGeometry(0.21, 0.46, 0.24, 4, 0.06), matPearl, 0, -0.23, 0);   // Oberschenkel\\n  part(hip, new THREE.SphereGeometry(0.085, 24, 18), matDark, 0, 0.0, 0);                // Hüftkugel\\n\\n  const knee = new THREE.Group();\\n  knee.position.set(0, -0.46, 0);\\n  hip.add(knee);\\n\\n  part(knee, new THREE.CylinderGeometry(0.055, 0.055, 0.22, 16), matMid, 0, 0, 0, 0, 0, Math.PI / 2); // Kniewelle\\n  part(knee, new RoundedBoxGeometry(0.17, 0.42, 0.19, 4, 0.055), matPearl, 0, -0.22, 0);  // Unterschenkel\\n  part(knee, new RoundedBoxGeometry(0.20, 0.10, 0.22, 4, 0.03), matDark, 0, -0.44, 0);    // Schienbein-Abdeckung\\n\\n  const ankle = new THREE.Group();\\n  ankle.position.set(0, -0.44, 0);\\n  knee.add(ankle);\\n\\n  part(ankle, new RoundedBoxGeometry(0.25, 0.11, 0.40, 4, 0.035), matRubber, 0, -0.055, 0.06); // Fuß\\n  part(ankle, new RoundedBoxGeometry(0.23, 0.05, 0.36, 4, 0.02), matPearl, 0, 0.005, 0.05);   // Fußkappe\\n\\n  return { hip, knee };\\n}\\nconst legL = buildLeg(-1);   // Welt-x negativ = sichtbar links? (Roboter schaut Richtung +z)\\nconst legR = buildLeg(+1);\\n\\n/* Pelvis */\\nconst pelvis = part(body, new RoundedBoxGeometry(0.42, 0.21, 0.28, 4, 0.06), matDark, 0, 1.03, 0);\\npart(body, new RoundedBoxGeometry(0.46, 0.07, 0.30, 4, 0.03), matMid, 0, 1.135, 0);           // Gürtelband\\n\\n/* Rumpf */\\nconst torso = new THREE.Group();\\ntorso.position.set(0, 1.14, 0);\\nbody.add(torso);\\npart(torso, new RoundedBoxGeometry(0.44, 0.14, 0.26, 4, 0.04), matDark, 0, 0.06, 0);          // Unterkorb\\nconst chestMesh = part(torso, new RoundedBoxGeometry(0.54, 0.46, 0.34, 5, 0.09), matPearl, 0, 0.36, 0);\\npart(torso, new RoundedBoxGeometry(0.34, 0.10, 0.06, 4, 0.025), matDark, 0, 0.44, 0.155);      // Brustplatten-unten\\nconst chestLight = part(torso, new RoundedBoxGeometry(0.16, 0.05, 0.03, 3, 0.012), matChest, 0, 0.36, 0.172);\\nconst chestVst = part(torso, new THREE.CylinderGeometry(0.035, 0.035, 0.1, 12), matMid, 0, 0.585, 0);\\n\\n/* Nacken & Kopf */\\nconst neck = new THREE.Group();\\nneck.position.set(0, 1.66, 0);\\nbody.add(neck);\\npart(neck, new THREE.CylinderGeometry(0.075, 0.09, 0.10, 20), matDark, 0, -0.03, 0);\\n\\nconst head = new THREE.Group();\\nhead.position.set(0, 0.05, 0);\\nneck.add(head);\\npart(head, new RoundedBoxGeometry(0.30, 0.30, 0.28, 4, 0.09), matPearl, 0, 0.19, 0);           // Kopf\\nconst visor = part(head, new RoundedBoxGeometry(0.24, 0.115, 0.06, 4, 0.045), matVisor, 0, 0.225, 0.135);\\npart(head, new RoundedBoxGeometry(0.055, 0.14, 0.12, 3, 0.02), matDark, -0.175, 0.20, 0);     // Ohroffen links\\npart(head, new RoundedBoxGeometry(0.055, 0.14, 0.12, 3, 0.02), matDark,  0.175, 0.20, 0);     // rechts\\npart(head, new THREE.CylinderGeometry(0.012, 0.012, 0.12, 10), matMid, 0.10, 0.40, -0.02);    // Antenne\\nconst antennaTip = part(head, new THREE.SphereGeometry(0.025, 12, 10), matEye, 0.10, 0.465, -0.02);\\n\\n/* Schultern & Arme */\\nfunction buildArm(side) {\\n  const shoulder = new THREE.Group();\\n  shoulder.position.set(0.36 * side, 1.47, 0);\\n  body.add(shoulder);\\n\\n  part(shoulder, new RoundedBoxGeometry(0.19, 0.17, 0.19, 4, 0.06), matPearl, 0, 0, 0);        // Schulterpolster\\n  part(shoulder, new THREE.SphereGeometry(0.095, 24, 18), matDark, 0, 0, 0);                   // Schulterkugel\\n\\n  part(shoulder, new RoundedBoxGeometry(0.135, 0.34, 0.15, 4, 0.045), matPearl, 0, -0.235, 0); // Oberarm\\n\\n  const elbow = new THREE.Group();\\n  elbow.position.set(0, -0.41, 0);\\n  shoulder.add(elbow);\\n\\n  part(elbow, new THREE.SphereGeometry(0.085, 22, 16), matDark, 0, 0, 0);                      // Ellenkugel\\n  part(elbow, new RoundedBoxGeometry(0.115, 0.33, 0.13, 4, 0.04), matPearl, 0, -0.175, 0);     // Unterarm\\n  part(elbow, new RoundedBoxGeometry(0.12, 0.09, 0.14, 3, 0.03), matDark, 0, -0.39, 0);       // Handgelenke\\n  part(elbow, new RoundedBoxGeometry(0.105, 0.10, 0.15, 3, 0.035), matDark, 0, -0.475, 0.015); // Hand\\n\\n  return { shoulder, elbow };\\n}\\nconst armL = buildArm(-1);\\nconst armR = buildArm(+1);\\n\\n/* Zielpunkt für Kamera — Robotermitte */\\nconst robotMidY = 1.0;\\n\\n/* ---------- Steuerung ---------- */\\nconst controls = new OrbitControls(camera, canvas);\\ncontrols.target.copy(TARGET_HOME);\\ncontrols.enableDamping = true;\\ncontrols.dampingFactor = 0.06;\\ncontrols.enablePan = false;\\ncontrols.minDistance = 2.3;\\ncontrols.maxDistance = 8;\\ncontrols.maxPolarAngle = 1.52;\\ncontrols.autoRotate = true;\\ncontrols.autoRotateSpeed = 0.85;\\ncontrols.update();\\n\\n/* ---------- Zustand / Animations-Logik ---------- */\\nlet mode = 'idle';\\nlet phase = 0;          // Gehen-Phasen\\nlet visorBlink = 0;\\nlet visorBlinkTimer = 2.6;\\nlet clock = new THREE.Clock();\\n\\nconst badge = document.getElementById('mode-badge');\\nconst animBtns = [...document.querySelectorAll('.anim-btn')];\\nconst motionCards = [...document.querySelectorAll('.motion-card')];\\nconst motionHint = document.getElementById('motion-hint');\\n\\nconst badgeLabel = { idle: 'Idle', walk: 'Gehen', wave: 'Winken' };\\n\\nfunction setMode(next) {\\n  if (!badgeLabel[next]) return;\\n  mode = next;\\n  animBtns.forEach(b => b.classList.toggle('is-active', b.dataset.anim === next));\\n  motionCards.forEach(c => {\\n    const active = c.dataset.motion === next;\\n    c.classList.toggle('is-active', active);\\n    c.querySelector('.motion-status').textContent = active ? 'Aktiv' : 'Bereit';\\n  });\\n  badge.innerHTML = `<i class=\\\"dot\\\"></i>${badgeLabel[next]}`;\\n}\\n\\nanimBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.anim)));\\n\\nmotionCards.forEach(card => card.addEventListener('click', () => {\\n  setMode(card.dataset.motion);\\n  motionHint.hidden = false;\\n  motionHint.textContent = `Animation „${badgeLabel[card.dataset.motion]}\\\" angewählt — schauen Sie in den Viewer oben.`;\\n  clearTimeout(motionHint._t);\\n  motionHint._t = setTimeout(() => { motionHint.hidden = true; }, 3200);\\n  document.getElementById('uebersicht').scrollIntoView({ behavior: 'smooth', block: 'start' });\\n}));\\n\\n/* Kamera-Reset mit weicher Überblendung */\\nconst btnReset = document.getElementById('btn-reset');\\nlet camTween = null;\\nbtnReset.addEventListener('click', () => {\\n  camTween = {\\n    t: 0,\\n    fromPos: camera.position.clone(),\\n    fromTarget: controls.target.clone(),\\n    toPos: CAM_HOME.clone(),\\n    toTarget: TARGET_HOME.clone()\\n  };\\n});\\n\\nconst btnRotate = document.getElementById('btn-rotate');\\nbtnRotate.addEventListener('click', () => {\\n  controls.autoRotate = !controls.autoRotate;\\n  const on = controls.autoRotate;\\n  btnRotate.classList.toggle('is-on', on);\\n  btnRotate.setAttribute('aria-pressed', String(on));\\n});\\n\\n/* ---------- Canvas-Größe ---------- */\\nfunction resize() {\\n  const w = wrap.clientWidth;\\n  const h = wrap.clientHeight;\\n  if (w === 0 || h === 0) return;\\n  renderer.setSize(w, h, false);\\n  camera.aspect = w / h;\\n  camera.updateProjectionMatrix();\\n}\\nnew ResizeObserver(resize).observe(wrap);\\nwindow.addEventListener('resize', resize);\\nresize();\\n\\n/* ---------- Render-Loop ---------- */\\nfunction easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }\\n\\nfunction update(dt, t) {\\n  // Leichtgewicht-Dämpfung der Kamera-Tween\\n  if (camTween) {\\n    camTween.t += dt / 0.7;\\n    const k = easeInOut(Math.min(camTween.t, 1));\\n    camera.position.lerpVectors(camTween.fromPos, camTween.toPos, k);\\n    controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, k);\\n    if (camTween.t >= 1) camTween = null;\\n  }\\n\\n  // Visier-Blink\\n  visorBlinkTimer -= dt;\\n  if (visorBlinkTimer <= 0) { visorBlink = 0.16; visorBlinkTimer = 2.4 + Math.random() * 2.2; }\\n  if (visorBlink > 0) visorBlink -= dt;\\n  const blink = visorBlink > 0 ? 0.25 : 1.0;\\n\\n  const breath = Math.sin(t * 1.5);\\n  const visorBase = (mode === 'wave' ? 2.6 : 2.1) + 0.35 * Math.sin(t * 2.3);\\n  matVisor.emissiveIntensity = visorBase * blink;\\n  matChest.emissiveIntensity = (1.5 + 0.25 * Math.sin(t * 3.1)) * blink;\\n  antennaTip.material = matEye; // (identisch)\\n\\n  if (mode === 'idle') {\\n    body.position.y = 0.018 * breath;\\n    body.rotation.z = 0.018 * Math.sin(t * 0.85);\\n    body.rotation.y = 0.06 * Math.sin(t * 0.45);\\n    head.rotation.y = 0.14 * Math.sin(t * 0.55);\\n    head.rotation.x = 0.04 * Math.sin(t * 0.9);\\n    armL.shoulder.rotation.set(0.03 * Math.sin(t * 1.5), 0, 0.05 + 0.02 * Math.sin(t * 1.1));\\n    armR.shoulder.rotation.set(0.03 * Math.sin(t * 1.5 + 1.4), 0, -0.05 - 0.02 * Math.sin(t * 1.3));\\n    armL.elbow.rotation.set(0.06 * Math.sin(t * 1.5 + 0.6), 0, 0);\\n    armR.elbow.rotation.set(0.06 * Math.sin(t * 1.5 + 2.1), 0, 0);\\n    legL.hip.rotation.set(0, 0, 0);\\n    legR.hip.rotation.set(0, 0, 0);\\n    legL.knee.rotation.set(0, 0, 0);\\n    legR.knee.rotation.set(0, 0, 0);\\n  }\\n\\n  else if (mode === 'walk') {\\n    phase += dt * 4.4;\\n    const p = phase;\\n    const bob = Math.abs(Math.sin(2 * p)) * 0.035;\\n    body.position.y = bob;\\n    body.rotation.z = 0.05 * Math.sin(2 * p);\\n    body.rotation.y = Math.sin(p * 2) * 0.05;\\n    head.rotation.y = 0.08 * Math.sin(p);\\n    head.rotation.x = 0.03 * Math.sin(2 * p);\\n\\n    const legSwing = Math.sin(p) * 0.52;\\n    const opposite = Math.sin(p + Math.PI) * 0.52;\\n    legL.hip.rotation.x = legSwing;\\n    legR.hip.rotation.x = opposite;\\n    legL.knee.rotation.x = Math.max(0, Math.sin(p + 1.9)) * 1.05;\\n    legR.knee.rotation.x = Math.max(0, Math.sin(p + Math.PI + 1.9)) * 1.05;\\n\\n    armL.shoulder.rotation.set(-legSwing * 0.85, 0, 0.06);\\n    armR.shoulder.rotation.set(-opposite * 0.85, 0, -0.06);\\n    armL.elbow.rotation.set(0.35 + 0.2 * Math.sin(p), 0, 0);\\n    armR.elbow.rotation.set(0.35 + 0.2 * Math.sin(p + Math.PI), 0, 0);\\n  }\\n\\n  else if (mode === 'wave') {\\n    phase += dt * 1.6;\\n    body.position.y = 0.02 * Math.sin(t * 1.4);\\n    body.rotation.y = 0.1 * Math.sin(t * 0.8);\\n    armR.shoulder.rotation.z = 2.35 + 0.05 * Math.sin(t * 7);   // rechter Arm (Bild-rechts) hoch\\n    armR.shoulder.rotation.x = 0.14 * Math.sin(t * 7 + 0.5);\\n    armR.elbow.rotation.z = -0.55 - 0.5 * Math.abs(Math.sin(t * 7)); // Hand winkt\\n    armR.elbow.rotation.x = 0.18 * Math.sin(t * 7 + 0.4);\\n    armL.shoulder.rotation.set(0.05, 0, 0.12 + 0.03 * Math.sin(t * 1.9));\\n    armL.elbow.rotation.set(0.4, 0, 0);\\n    head.rotation.y = -0.22;      // Kopf neigt sich zum winkenden Arm\\n    head.rotation.x = 0.06 + 0.03 * Math.sin(t * 7);\\n    legL.hip.rotation.set(0, 0, 0);\\n    legR.hip.rotation.set(0, 0, 0);\\n    legL.knee.rotation.set(0, 0, 0);\\n    legR.knee.rotation.set(0, 0, 0);\\n  }\\n\\n  controls.update();\\n}\\n\\nfunction loop() {\\n  requestAnimationFrame(loop);\\n  const dt = Math.min(clock.getDelta(), 0.05);\\n  const t = clock.elapsedTime;\\n  update(dt, t);\\n  renderer.render(scene, camera);\\n}\\nloop();\\n\\n/* ---------- Navigation: aktive Sektion markieren ---------- */\\nconst navLinks = [...document.querySelectorAll('.nav-link')];\\nconst sections = [...document.querySelectorAll('main section[id]')];\\nconst io = new IntersectionObserver(entries => {\\n  entries.forEach(e => {\\n    if (e.isIntersecting) {\\n      navLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));\\n    }\\n  });\\n}, { rootMargin: '-40% 0px -55% 0px' });\\nsections.forEach(s => io.observe(s));\\n\\n/* ---------- Kontakt-Formular (Demo) ---------- */\\nconst form = document.getElementById('contact-form');\\nconst nameInput = document.getElementById('f-name');\\nconst emailInput = document.getElementById('f-email');\\nconst msgInput = document.getElementById('f-msg');\\n\\nfunction setFieldState(input, valid, errorId) {\\n  const field = input.closest('.field');\\n  field.classList.toggle('has-error', !valid);\\n}\\n\\nfunction validate(input, test) {\\n  // Der Fehlerzustand liegt on der .field-Knospe\\n  const ok = test(input.value);\\n  setFieldState(input, ok);\\n  return ok;\\n}\\n\\n[nameInput, emailInput, msgInput].forEach(input => {\\n  input.addEventListener('input', () => {\\n    if (input === nameInput) validate(input, v => v.trim().length >= 2);\\n    if (input === emailInput) validate(input, v => /^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]{2,}$/.test(v));\\n    if (input === msgInput) validate(input, v => v.trim().length >= 10);\\n  });\\n});\\n\\nform.addEventListener('submit', e => {\\n  e.preventDefault();\\n  const okName = validate(nameInput, v => v.trim().length >= 2);\\n  const okEmail = validate(emailInput, v => /^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]{2,}$/.test(v));\\n  const okMsg = validate(msgInput, v => v.trim().length >= 10);\\n  if (okName && okEmail && okMsg) {\\n    document.getElementById('form-success').hidden = false;\\n    form.querySelector('button[type=\\\"submit\\\"]').disabled = true;\\n    form.querySelector('button[type=\\\"submit\\\"]').textContent = 'Gesendet';\\n    form.querySelector('.contact-form').classList.add('is-done');\\n  }\\n});\\n\",\"pfad\":\"/projekt/main.js\"}"
+    },
+    "id": "zSL4NcHX1KrHCaM5GM2xyVZcO2HEvasG"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "zSL4NcHX1KrHCaM5GM2xyVZcO2HEvasG",
+  "content": "[Budget] Schritt 16/80 · Zeit 7/90 min\n[Ergebnis] geschrieben: /projekt/main.js (17299 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\nimport re\\ns = open('main.js').read()\\n\\n# Walk-Knie korrekt: Flexion beim Schwung vorwärts\\ns = s.replace(\\\"legL.knee.rotation.x = Math.max(0, Math.sin(p + 1.9)) * 1.05;\\\",\\n              \\\"legL.knee.rotation.x = Math.max(0, -Math.sin(p)) * 1.05;\\\")\\ns = s.replace(\\\"legR.knee.rotation.x = Math.max(0, Math.sin(p + Math.PI + 1.9)) * 1.05;\\\",\\n              \\\"legR.knee.rotation.x = Math.max(0, Math.sin(p)) * 1.05;\\\")\\n\\n# Wave: Ellenbogen richtet Hand hoch; Kopf neigt zum Wink-Arm\\ns = s.replace(\\\"armR.elbow.rotation.z = -0.55 - 0.5 * Math.abs(Math.sin(t * 7)); // Hand winkt\\\",\\n              \\\"armR.elbow.rotation.z = 0.75 + 0.45 * Math.sin(t * 7); // Hand winkt\\\")\\ns = s.replace(\\\"head.rotation.y = -0.22;      // Kopf neigt sich zum winkenden Arm\\\",\\n              \\\"head.rotation.y = 0.24;       // Kopf neigt sich zum winkenden Arm\\\")\\ns = s.replace(\\\"head.rotation.x = 0.06 + 0.03 * Math.sin(t * 7);\\\\n    legL.hip.rotation.set(0, 0, 0);\\\\n    legR.hip.rotation.set(0, 0, 0);\\\\n    legL.knee.rotation.set(0, 0, 0);\\\\n    legR.knee.rotation.set(0, 0, 0);\\\\n  }\\\\n\\\\n  controls.update();\\\",\\n              \\\"head.rotation.x = 0.06 + 0.03 * Math.sin(t * 7);\\\\n    head.rotation.z = -0.12;\\\\n    legL.hip.rotation.set(0, 0, 0);\\\\n    legR.hip.rotation.set(0, 0, 0);\\\\n    legL.knee.rotation.set(0, 0, 0);\\\\n    legR.knee.rotation.set(0, 0, 0);\\\\n  }\\\\n\\\\n  controls.update();\\\")\\n\\n# Idle: Kopf-Rotation.z aufheben (sonst bleibt Tilt hängen)\\ns = s.replace(\\\"head.rotation.y = 0.14 * Math.sin(t * 0.55);\\\\n    head.rotation.x = 0.04 * Math.sin(t * 0.9);\\\",\\n              \\\"head.rotation.y = 0.14 * Math.sin(t * 0.55);\\\\n    head.rotation.x = 0.04 * Math.sin(t * 0.9);\\\\n    head.rotation.z = 0;\\\")\\n\\n# Walk: Kopf-Rotation.z aufheben\\ns = s.replace(\\\"head.rotation.y = 0.08 * Math.sin(p);\\\\n    head.rotation.x = 0.03 * Math.sin(2 * p);\\\",\\n              \\\"head.rotation.y = 0.08 * Math.sin(p);\\\\n    head.rotation.x = 0.03 * Math.sin(2 * p);\\\\n    head.rotation.z = 0;\\\")\\n\\n# Redundant: antennaTip.material unnötig\\ns = s.replace(\\\"  antennaTip.material = matEye; // (identisch)\\\\n\\\", \\\"\\\")\\n\\n# Formular-Fehler: form querySelector fehlerhaft\\ns = s.replace(\\\"form.querySelector('.contact-form').classList.add('is-done');\\\",\\n              \\\"form.classList.add('is-done');\\\")\\n\\nopen('main.js','w').write(s)\\nprint('patched')\\nEOF\"}"
+    },
+    "id": "4FXVofgq60ePqpL6QorFU4LAvmMjXnsQ"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "4FXVofgq60ePqpL6QorFU4LAvmMjXnsQ",
+  "content": "[Budget] Schritt 17/80 · Zeit 8/90 min\n[Ergebnis] [exit 0]\npatched\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3500}"
+    },
+    "id": "hsY2qREmaNXFx7An0EYPFCeVd7FGH9Vl"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "hsY2qREmaNXFx7An0EYPFCeVd7FGH9Vl",
+  "content": "[Budget] Schritt 18/80 · Zeit 8/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330374652.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROB\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"const scene = new THREE.Scene();\\\",\\n              \\\"const scene = new THREE.Scene();\\\\nscene.background = new THREE.Color(0x0d1016);\\\\nscene.fog = new THREE.Fog(0x0d1016, 10, 26);\\\")\\n\\ns = s.replace(\\\"const CAM_HOME = new THREE.Vector3(2.7, 1.85, 4.6);\\\",\\n              \\\"const CAM_HOME = new THREE.Vector3(2.45, 1.72, 4.35);\\\")\\n\\ns = s.replace(\\\"const targetY = 1.02;\\\", \\\"\\\")\\n\\n# Boden dunkler einrichten\\ns = s.replace(\\\"new THREE.MeshStandardMaterial({ color: 0x0c0f14, roughness: 0.95, metalness: 0 })\\\",\\n              \\\"new THREE.MeshStandardMaterial({ color: 0x0b0e13, roughness: 0.95, metalness: 0, envMapIntensity: 0.1 })\\\")\\n\\n# Plattform weniger reflektiv\\ns = s.replace(\\\"color: 0x171b23, roughness: 0.55, metalness: 0.35 })\\\",\\n              \\\"color: 0x151920, roughness: 0.5, metalness: 0.3, envMapIntensity: 0.45 })\\\")\\n\\n# Materialien leicht tunen\\ns = s.replace(\\\"metalness: 0.35, roughness: 0.34, envMapIntensity: 0.9 })\\\",\\n              \\\"metalness: 0.42, roughness: 0.33, envMapIntensity: 0.75 })\\\")\\ns = s.replace(\\\"metalness: 0.72, roughness: 0.42, envMapIntensity: 0.8 })\\\",\\n              \\\"metalness: 0.72, roughness: 0.42, envMapIntensity: 0.6 })\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "DEaiRqQbr2C1FRIT6F51O2lk8bsvJZkg"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "DEaiRqQbr2C1FRIT6F51O2lk8bsvJZkg",
+  "content": "[Budget] Schritt 19/80 · Zeit 9/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3500}"
+    },
+    "id": "XC6otH2IOa1cahySHAjo0RgiFuPPCvTF"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "XC6otH2IOa1cahySHAjo0RgiFuPPCvTF",
+  "content": "[Budget] Schritt 20/80 · Zeit 9/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330441933.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROB\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"\\\"\\\"const ground = new THREE.Mesh(\\n  new THREE.CircleGeometry(30, 64),\\n  new THREE.MeshStandardMaterial({ color: 0x0b0e13, roughness: 0.95, metalness: 0, envMapIntensity: 0.1 })\\n);\\\"\\\"\\\",\\n\\\"\\\"\\\"const groundTex = (() => {\\n  const c = document.createElement('canvas');\\n  c.width = c.height = 1024;\\n  const ctx = c.getContext('2d');\\n  const g = ctx.createRadialGradient(512, 512, 0, 512, 512, 512);\\n  g.addColorStop(0, '#252c38');\\n  g.addColorStop(0.45, '#171c26');\\n  g.addColorStop(1, '#0a0c10');\\n  ctx.fillStyle = g;\\n  ctx.fillRect(0, 0, 1024, 1024);\\n  const tex = new THREE.CanvasTexture(c);\\n  tex.colorSpace = THREE.SRGBColorSpace;\\n  return tex;\\n})();\\n\\nconst ground = new THREE.Mesh(\\n  new THREE.CircleGeometry(30, 64),\\n  new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95, metalness: 0, envMapIntensity: 0.12 })\\n);\\\"\\\"\\\")\\n\\ns = s.replace(\\\"const key = new THREE.DirectionalLight(0xfff1de, 2.4);\\\",\\n              \\\"const key = new THREE.DirectionalLight(0xfff1de, 2.1);\\\")\\ns = s.replace(\\\"const hemi = new THREE.HemisphereLight(0xbcc7d6, 0x14110c, 0.55);\\\",\\n              \\\"const hemi = new THREE.HemisphereLight(0xbcc7d6, 0x14110c, 0.45);\\\")\\n\\ns = s.replace(\\\"\\\"\\\"const rimRing = new THREE.Mesh(\\n  new THREE.TorusGeometry(2.45, 0.022, 12, 96),\\n  new THREE.MeshStandardMaterial({ color: 0x1a1d24, emissive: ACCENT, emissiveIntensity: 1.6, roughness: 0.4 })\\n);\\\"\\\"\\\",\\n\\\"\\\"\\\"const rimRing = new THREE.Mesh(\\n  new THREE.TorusGeometry(2.45, 0.022, 12, 96),\\n  new THREE.MeshStandardMaterial({ color: 0x0e0e10, emissive: ACCENT, emissiveIntensity: 2.6, roughness: 0.5, metalness: 0.2 })\\n);\\\"\\\"\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "0bgnv1jAVchQdfo40HWj2e2ESt9uiYdr"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "0bgnv1jAVchQdfo40HWj2e2ESt9uiYdr",
+  "content": "[Budget] Schritt 21/80 · Zeit 10/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3200}"
+    },
+    "id": "jIrJP6JxCUHFb7jNc1ZEPAz8HvVqBdGy"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "jIrJP6JxCUHFb7jNc1ZEPAz8HvVqBdGy",
+  "content": "[Budget] Schritt 22/80 · Zeit 10/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330488066.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"environmentIntensity\\\" vendor/three/build/three.module.js | head -5 && grep -n \\\"version\\\" vendor/three/build/three.module.js | head -5\"}"
+    },
+    "id": "4sq3E8eIcdZNdpl0aBUO38XVSBPqw6hO"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "4sq3E8eIcdZNdpl0aBUO38XVSBPqw6hO",
+  "content": "[Budget] Schritt 23/80 · Zeit 10/90 min\n[Ergebnis] [exit 0]\n18572:\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n135:\t\t\tversion: attribute.version,\n250:\t\t\tif ( ! cached || cached.version < attribute.version ) {\n256:\t\t\t\t\tversion: attribute.version\n271:\t\t} else if ( data.version < attribute.version ) {\n281:\t\t\tdata.version = attribute.version;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"environmentIntensity\\\" vendor/three/build/three.core.js | head -5; grep -rn \\\"environmentIntensity\\\" vendor/three/addons/ | head -3\"}"
+    },
+    "id": "UTOF0zDhE71Na84AP9mVAhvKuxB9QQy3"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "UTOF0zDhE71Na84AP9mVAhvKuxB9QQy3",
+  "content": "[Budget] Schritt 24/80 · Zeit 10/90 min\n[Ergebnis] [exit 0]\n15307:\t\tthis.environmentIntensity = 1;\n15347:\t\tthis.environmentIntensity = source.environmentIntensity;\n15368:\t\tdata.object.environmentIntensity = this.environmentIntensity;\n50428:\t\t\t\tif ( data.environmentIntensity !== undefined ) object.environmentIntensity = data.environmentIntensity;\nvendor/three/addons/tsl/display/SSRNode.js:416:\t\tthi\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\\",\\n              \\\"scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\\\nscene.environmentIntensity = 0.55;\\\")\\n\\ns = s.replace(\\\"\\\"\\\"  g.addColorStop(0, '#252c38');\\n  g.addColorStop(0.45, '#171c26');\\n  g.addColorStop(1, '#0a0c10');\\\"\\\"\\\",\\n\\\"\\\"\\\"  g.addColorStop(0, '#1a1f29');\\n  g.addColorStop(0.45, '#10141c');\\n  g.addColorStop(1, '#07090d');\\\"\\\"\\\")\\n\\ns = s.replace(\\\"const key = new THREE.DirectionalLight(0xfff1de, 2.1);\\\",\\n              \\\"const key = new THREE.DirectionalLight(0xfff1de, 1.9);\\\")\\n\\ns = s.replace(\\\"const rimRing = new THREE.Mesh(\\\", \\\"const rimRing = new THREE.Mesh(\\\")\\ns = s.replace(\\\"emissiveIntensity: 2.6, roughness: 0.5, metalness: 0.2 })\\\",\\n              \\\"emissiveIntensity: 1.15, roughness: 0.55, metalness: 0.2 })\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "pqbrGKMX7W2RRMr1HHGW4zaUQhl29SPH"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "pqbrGKMX7W2RRMr1HHGW4zaUQhl29SPH",
+  "content": "[Budget] Schritt 25/80 · Zeit 10/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3200}"
+    },
+    "id": "6sskFCC7vqgH8pnQE1ihLN42owL5Rl7f"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "6sskFCC7vqgH8pnQE1ihLN42owL5Rl7f",
+  "content": "[Budget] Schritt 26/80 · Zeit 10/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330528306.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"g.addColorStop\\\\|environmentIntensity\\\\|emissiveIntensity: 1.15\\\" main.js\"}"
+    },
+    "id": "S23h2vQzbExk1tk1rWeiasGGD6tae8IU"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "S23h2vQzbExk1tk1rWeiasGGD6tae8IU",
+  "content": "[Budget] Schritt 27/80 · Zeit 11/90 min\n[Ergebnis] [exit 0]\n38:scene.environmentIntensity = 0.55;\n69:  g.addColorStop(0, '#1a1f29');\n70:  g.addColorStop(0.45, '#10141c');\n71:  g.addColorStop(1, '#07090d');\n98:  new THREE.MeshStandardMaterial({ color: 0x0e0e10, emissive: ACCENT, emissiveIntensity: 1.15, roughness: 0.55, metalness: 0.2 })\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?v=3\",\"warten_ms\":3200}"
+    },
+    "id": "cvZ9kilxJWtMZN2nQHeJcxLf0m1eVxde"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "cvZ9kilxJWtMZN2nQHeJcxLf0m1eVxde",
+  "content": "[Budget] Schritt 28/80 · Zeit 11/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330544872.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp style.css style.css.bak && sed -i 's/--bg: #0b0d11;/--bg: #ff0000;/' style.css && grep -n \\\"^  --bg\\\" style.css\"}"
+    },
+    "id": "S2A53AmJSB74LtSZzKFIgOlDfJQBAozZ"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "S2A53AmJSB74LtSZzKFIgOlDfJQBAozZ",
+  "content": "[Budget] Schritt 29/80 · Zeit 11/90 min\n[Ergebnis] [exit 0]\n7:  --bg: #ff0000;\n8:  --bg-2: #10131a;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?test=red\",\"warten_ms\":2500}"
+    },
+    "id": "JV7L3Jx4o6PH07nrVx07g532vjLme3GU"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "JV7L3Jx4o6PH07nrVx07g532vjLme3GU",
+  "content": "[Budget] Schritt 30/80 · Zeit 11/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330576562.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp style.css.bak style.css && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# Boden: flachdunkel + Fog statt unsauberem Gradienten-Rand\\ns = s.replace(\\\"\\\"\\\"const groundTex = (() => {\\n  const c = document.createElement('canvas');\\n  c.width = c.height = 1024;\\n  const ctx = c.getContext('2d');\\n  const g = ctx.createRadialGradient(512, 512, 0, 512, 512, 512);\\n  g.addColorStop(0, '#1a1f29');\\n  g.addColorStop(0.45, '#10141c');\\n  g.addColorStop(1, '#07090d');\\n  ctx.fillStyle = g;\\n  ctx.fillRect(0, 0, 1024, 1024);\\n  const tex = new THREE.CanvasTexture(c);\\n  tex.colorSpace = THREE.SRGBColorSpace;\\n  return tex;\\n})();\\n\\nconst ground = new THREE.Mesh(\\n  new THREE.CircleGeometry(30, 64),\\n  new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95, metalness: 0, envMapIntensity: 0.12 })\\n);\\\"\\\"\\\",\\n\\\"\\\"\\\"const ground = new THREE.Mesh(\\n  new THREE.CircleGeometry(34, 64),\\n  new THREE.MeshStandardMaterial({ color: 0x0b0e14, roughness: 0.96, metalness: 0, envMapIntensity: 0.08 })\\n);\\\"\\\"\\\")\\n\\ns = s.replace(\\\"new THREE.MeshStandardMaterial({ color: 0x151920, roughness: 0.5, metalness: 0.3, envMapIntensity: 0.45 })\\\",\\n              \\\"new THREE.MeshStandardMaterial({ color: 0x13161d, roughness: 0.45, metalness: 0.35, envMapIntensity: 0.5 })\\\")\\n\\ns = s.replace(\\\"emissiveIntensity: 1.15, roughness: 0.55, metalness: 0.2 })\\\",\\n              \\\"emissiveIntensity: 1.45, roughness: 0.55, metalness: 0.2 })\\\")\\n\\ns = s.replace(\\\"scene.fog = new THREE.Fog(0x0d1016, 10, 26);\\\",\\n              \\\"scene.fog = new THREE.Fog(0x0d1016, 8, 20);\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\\ngrep -n \\\"groundTex\\\\|Fog(\\\" main.js\"}"
+    },
+    "id": "HZFavHBnSoRgRCcPg7Ah5flmute09GqJ"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "HZFavHBnSoRgRCcPg7Ah5flmute09GqJ",
+  "content": "[Budget] Schritt 31/80 · Zeit 12/90 min\n[Ergebnis] [exit 0]\nok\n28:scene.fog = new THREE.Fog(0x0d1016, 8, 20);\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3200}"
+    },
+    "id": "vHDUyxKaNWlMYSKn3WoXN1SAOs95Vc9R"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "vHDUyxKaNWlMYSKn3WoXN1SAOs95Vc9R",
+  "content": "[Budget] Schritt 32/80 · Zeit 12/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330613382.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"new THREE.MeshStandardMaterial({ color: 0x0b0e14, roughness: 0.96, metalness: 0, envMapIntensity: 0.08 })\\\",\\n              \\\"new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.1 })\\\")\\n\\ns = s.replace(\\\"new THREE.MeshStandardMaterial({ color: 0x13161d, roughness: 0.45, metalness: 0.35, envMapIntensity: 0.5 })\\\",\\n              \\\"new THREE.MeshStandardMaterial({ color: 0x13161d, roughness: 0.75, metalness: 0.08, envMapIntensity: 0.18 })\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "NUaUOE2nxcgU0jOHSefiimS0aa5WZZFF"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "NUaUOE2nxcgU0jOHSefiimS0aa5WZZFF",
+  "content": "[Budget] Schritt 33/80 · Zeit 12/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3000}"
+    },
+    "id": "onkeBQSVPkeB4AkEtWoMupNLB3oVHQXf"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "onkeBQSVPkeB4AkEtWoMupNLB3oVHQXf",
+  "content": "[Budget] Schritt 34/80 · Zeit 13/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330656327.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp style.css /tmp/css.bak && sed -i 's/--accent: #ffab4a;/--accent: #21e07a;/' style.css && sed -i 's/--accent: #ffab4a;/--accent: #21e07a;/g' style.css && grep -n \\\"accent:\\\" style.css | head\"}"
+    },
+    "id": "Eidlv4Hhdx7vy3IkxnPUww2RRPB3Cmj8"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Eidlv4Hhdx7vy3IkxnPUww2RRPB3Cmj8",
+  "content": "[Budget] Schritt 35/80 · Zeit 13/90 min\n[Ergebnis] [exit 0]\n14:  --accent: #21e07a;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?v=green\",\"warten_ms\":2500}"
+    },
+    "id": "H0qKpNbtdT6y3rfyPNLbDPA15pt0CLw5"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "H0qKpNbtdT6y3rfyPNLbDPA15pt0CLw5",
+  "content": "[Budget] Schritt 36/80 · Zeit 13/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330683237.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp /tmp/css.bak style.css && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# Visor: leuchtender und sichtbarer\\ns = s.replace(\\\"matVisor  = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: ACCENT, emissiveIntensity: 2.1, metalness: 0.4, roughness: 0.3 });\\\",\\n              \\\"matVisor  = new THREE.MeshStandardMaterial({ color: 0x241704, emissive: ACCENT, emissiveIntensity: 3.2, metalness: 0.4, roughness: 0.3 });\\\")\\ns = s.replace(\\\"const visorBase = (mode === 'wave' ? 2.6 : 2.1) + 0.35 * Math.sin(t * 2.3);\\\",\\n              \\\"const visorBase = (mode === 'wave' ? 3.4 : 2.9) + 0.4 * Math.sin(t * 2.3);\\\")\\n\\n# Boden tiefer und matter → weniger \\\"heller Scheinwerfer\\\"\\ns = s.replace(\\\"new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.1 })\\\",\\n              \\\"new THREE.MeshStandardMaterial({ color: 0x070a0f, roughness: 0.96, metalness: 0.02, envMapIntensity: 0.06 })\\\")\\ns = s.replace(\\\"scene.fog = new THREE.Fog(0x0d1016, 8, 20);\\\",\\n              \\\"scene.fog = new THREE.Fog(0x0d1016, 7, 16);\\\")\\ns = s.replace(\\\"scene.environmentIntensity = 0.55;\\\",\\n              \\\"scene.environmentIntensity = 0.42;\\\")\\ns = s.replace(\\\"const key = new THREE.DirectionalLight(0xfff1de, 1.9);\\\",\\n              \\\"const key = new THREE.DirectionalLight(0xfff1de, 1.65);\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "pFbvXxWBsmWv1xsjEuOFx694CluFdt54"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "pFbvXxWBsmWv1xsjEuOFx694CluFdt54",
+  "content": "[Budget] Schritt 37/80 · Zeit 13/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3500}"
+    },
+    "id": "DiyUmXH648VyCufQ1dZ6Cq0rdd3KIZce"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "DiyUmXH648VyCufQ1dZ6Cq0rdd3KIZce",
+  "content": "[Budget] Schritt 38/80 · Zeit 14/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330716152.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"matVisor\\\\|visorBase\\\\|ground = \\\\|Fog\\\\|environmentIntensity\\\\|key = \\\\|emissiveIntensity\\\" main.js | head -30\"}"
+    },
+    "id": "X7cCWbHsUCl5hiTurFEIQXHMNX4Ze8BK"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "X7cCWbHsUCl5hiTurFEIQXHMNX4Ze8BK",
+  "content": "[Budget] Schritt 39/80 · Zeit 14/90 min\n[Ergebnis] [exit 0]\n27:scene.background = new THREE.Color(0x0d1016);\n28:scene.fog = new THREE.Fog(0x0d1016, 7, 16);\n38:scene.environmentIntensity = 0.42;\n44:const key = new THREE.DirectionalLight(0xfff1de, 1.65);\n64:const ground = new THREE.Mesh(\n83:  new THREE.MeshStandardMaterial({ color: 0x0e0e10, emissive: ACCENT, emissiveIntensity: 1.45, roughness: 0.55\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp main.js /tmp/main.bak && sed -i 's/color: 0x0a0d12, roughness: 0.96/color: 0xff0000, roughness: 0.96/' main.js && grep -n \\\"color: 0xff0000\\\" main.js\"}"
+    },
+    "id": "KuoVmsK2kyQbpW13auDoUXwz7TiWRbMy"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "KuoVmsK2kyQbpW13auDoUXwz7TiWRbMy",
+  "content": "[Budget] Schritt 40/80 · Zeit 14/90 min\n[Ergebnis] [exit 1]\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"roughness: 0.96\\\" main.js\"}"
+    },
+    "id": "d0mKK27JCA5MAUqaIWBv7Ob3ZQJf5mRe"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "d0mKK27JCA5MAUqaIWBv7Ob3ZQJf5mRe",
+  "content": "[Budget] Schritt 41/80 · Zeit 14/90 min\n[Ergebnis] [exit 0]\n66:  new THREE.MeshStandardMaterial({ color: 0x070a0f, roughness: 0.96, metalness: 0.02, envMapIntensity: 0.06 })\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i 's/color: 0x070a0f, roughness: 0.96/color: 0xff0000, roughness: 0.96/' main.js && grep -n \\\"0xff0000\\\" main.js && screenshot_probe=$(echo ok)\"}"
+    },
+    "id": "EDEYVfQfWUDFrw9oK9kZtKjSJEUgdhvp"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "EDEYVfQfWUDFrw9oK9kZtKjSJEUgdhvp",
+  "content": "[Budget] Schritt 42/80 · Zeit 14/90 min\n[Ergebnis] [exit 0]\n66:  new THREE.MeshStandardMaterial({ color: 0xff0000, roughness: 0.96, metalness: 0.02, envMapIntensity: 0.06 })\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":2500}"
+    },
+    "id": "kKN3lVGjzuRZnm5yN2roVRUXPANM3yb4"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "kKN3lVGjzuRZnm5yN2roVRUXPANM3yb4",
+  "content": "[Budget] Schritt 43/80 · Zeit 14/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330755402.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp /tmp/main.bak main.js && grep -n \\\"scene.environment\\\" main.js\"}"
+    },
+    "id": "3OBrJUSjOtp8Xrcq2v0keSjW0bz54vYC"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "3OBrJUSjOtp8Xrcq2v0keSjW0bz54vYC",
+  "content": "[Budget] Schritt 44/80 · Zeit 15/90 min\n[Ergebnis] [exit 0]\n37:scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\n38:scene.environmentIntensity = 0.42;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\ns = s.replace(\\\"scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\\\nscene.environmentIntensity = 0.42;\\\",\\n              \\\"scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\\\nscene.environmentIntensity = 0.42;\\\\nconst DIAG = new URLSearchParams(location.search).get('env');\\\\nif (DIAG === 'off') scene.environment = null;\\\")\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "S5kP2mPaaSm4RVWIgbAk8GOgpDb79JRj"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "S5kP2mPaaSm4RVWIgbAk8GOgpDb79JRj",
+  "content": "[Budget] Schritt 45/80 · Zeit 15/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?env=off\",\"warten_ms\":3000}"
+    },
+    "id": "vLQpBAJKzIj4ve5852MpmQVtS8JMhxAc"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "vLQpBAJKzIj4ve5852MpmQVtS8JMhxAc",
+  "content": "[Budget] Schritt 46/80 · Zeit 15/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330786022.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && cp /tmp/main.bak main.js && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# 1) Envmap nur für Roboter-Materialien (nicht für Boden/Plattform)\\ns = s.replace(\\n\\\"\\\"\\\"scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\nscene.environmentIntensity = 0.42;\\\"\\\"\\\",\\n\\\"\\\"\\\"const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\\\"\\\"\\\")\\n\\n# 2) Materialien: envMap explizit geben\\ns = s.replace(\\n\\\"const matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.42, roughness: 0.33, envMapIntensity: 0.75 });\\\",\\n\\\"const matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.45, roughness: 0.32, envMap: envTex, envMapIntensity: 0.55 });\\\")\\ns = s.replace(\\n\\\"const matDark   = new THREE.MeshStandardMaterial({ color: 0x22252c, metalness: 0.72, roughness: 0.42, envMapIntensity: 0.6 });\\\",\\n\\\"const matDark   = new THREE.MeshStandardMaterial({ color: 0x22252c, metalness: 0.72, roughness: 0.42, envMap: envTex, envMapIntensity: 0.5 });\\\")\\ns = s.replace(\\n\\\"const matMid    = new THREE.MeshStandardMaterial({ color: 0x6d727c, metalness: 0.85, roughness: 0.35, envMapIntensity: 1.0 });\\\",\\n\\\"const matMid    = new THREE.MeshStandardMaterial({ color: 0x6d727c, metalness: 0.85, roughness: 0.35, envMap: envTex, envMapIntensity: 0.7 });\\\")\\n\\n# 3) Visor: etwas weniger gesättigt → stärkere Orange-Tönung\\ns = s.replace(\\\"emissive: ACCENT, emissiveIntensity: 3.2, metalness: 0.4, roughness: 0.3 });\\\",\\n              \\\"emissive: ACCENT, emissiveIntensity: 2.5, metalness: 0.4, roughness: 0.3 });\\\")\\n\\n# 4) Fog-farben/Boden-Kopf etwas tiefer, da ohne env mehr Kontrast\\ns = s.replace(\\\"const ground = new THREE.Mesh(\\\\n  new THREE.CircleGeometry(34, 64),\\\\n  new THREE.MeshStandardMaterial({ color: 0x070a0f, roughness: 0.96, metalness: 0.02, envMapIntensity: 0.06 })\\\\n);\\\",\\n              \\\"const ground = new THREE.Mesh(\\\\n  new THREE.CircleGeometry(34, 64),\\\\n  new THREE.MeshStandardMaterial({ color: 0x090c12, roughness: 0.96, metalness: 0.02 })\\\\n);\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\\ngrep -n \\\"envTex\\\\|envMap\\\" main.js | head -20\"}"
+    },
+    "id": "huYgUJRUfsBVBXrMWtCIHoczXEm70A61"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "huYgUJRUfsBVBXrMWtCIHoczXEm70A61",
+  "content": "[Budget] Schritt 47/80 · Zeit 15/90 min\n[Ergebnis] [exit 0]\nok\n37:const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;\n74:  new THREE.MeshStandardMaterial({ color: 0x13161d, roughness: 0.75, metalness: 0.08, envMapIntensity: 0.18 })\n89:const matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.45, roughness: 0.32, envMap: envTex, envMapIntensity: 0.55 });\n90:c\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3200}"
+    },
+    "id": "UG29TPlKWAOtIMMvtDhH82UJ7sIEz90a"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "UG29TPlKWAOtIMMvtDhH82UJ7sIEz90a",
+  "content": "[Budget] Schritt 48/80 · Zeit 15/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330827758.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nRO\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -rn \\\"Timer\\\" vendor/three/build/three.module.js | head -5 && grep -rn \\\"class Timer\\\" vendor/three/build/*.js vendor/three/addons/**/*.js 2>/dev/null | head -5\"}"
+    },
+    "id": "bTHT50rQV7HbLYZKh2QxkEMZIIdp1ej7"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "bTHT50rQV7HbLYZKh2QxkEMZIIdp1ej7",
+  "content": "[Budget] Schritt 49/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\n7:export { AdditiveAnimationBlendMode, AlwaysStencilFunc, AmbientLight, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '51695,51780p' vendor/three/build/three.core.js\"}"
+    },
+    "id": "YMsG2kRIeeatJoWoldNsr1uChxAJarE5"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "YMsG2kRIeeatJoWoldNsr1uChxAJarE5",
+  "content": "[Budget] Schritt 50/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\nclass Timer {\n\n\t/**\n\t * Constructs a new timer.\n\t */\n\tconstructor() {\n\n\t\tthis._previousTime = 0;\n\t\tthis._currentTime = 0;\n\t\tthis._startTime = performance.now();\n\n\t\tthis._delta = 0;\n\t\tthis._elapsed = 0;\n\n\t\tthis._timescale = 1;\n\n\t\tthis._document = null;\n\t\tthis._pageVisibilityHandler = null;\n\n\t}\n\n\t/**\n\t * Connect the timer to the given docum\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '51780,51860p' vendor/three/build/three.core.js\"}"
+    },
+    "id": "B8t9mjuuwavOqyduyw8LFPZKhJibvnVf"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "B8t9mjuuwavOqyduyw8LFPZKhJibvnVf",
+  "content": "[Budget] Schritt 51/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\n\t * @return {number} The timescale.\n\t */\n\tgetTimescale() {\n\n\t\treturn this._timescale;\n\n\t}\n\n\t/**\n\t * Sets the given timescale which scale the time delta computation\n\t * in `update()`.\n\t *\n\t * @param {number} timescale - The timescale to set.\n\t * @return {Timer} A reference to this timer.\n\t */\n\tsetTimescale( timescale ) {\n\n\t\tthis._timescale\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# 1) Timer statt Clock\\ns = s.replace(\\\"let clock = new THREE.Clock();\\\",\\n              \\\"const clock = new THREE.Timer();\\\\nclock.connect(document);\\\")\\ns = s.replace(\\\"\\\"\\\"function loop() {\\n  requestAnimationFrame(loop);\\n  const dt = Math.min(clock.getDelta(), 0.05);\\n  const t = clock.elapsedTime;\\\"\\\"\\\",\\n\\\"\\\"\\\"function loop(timestamp) {\\n  requestAnimationFrame(loop);\\n  clock.update(timestamp);\\n  const dt = Math.min(clock.getDelta(), 0.05);\\n  const t = clock.getElapsed();\\\"\\\"\\\")\\n\\n# 2) ShadowMap\\ns = s.replace(\\\"renderer.shadowMap.type = THREE.PCFSoftShadowMap;\\\",\\n              \\\"renderer.shadowMap.type = THREE.PCFShadowMap;\\\")\\n\\n# 3) Amber-Akzente weniger weisses Licht\\ns = s.replace(\\\"matVisor  = new THREE.MeshStandardMaterial({ color: 0x241704, emissive: ACCENT, emissiveIntensity: 2.5, metalness: 0.4, roughness: 0.3 });\\\",\\n              \\\"matVisor  = new THREE.MeshStandardMaterial({ color: 0x241704, emissive: ACCENT, emissiveIntensity: 1.7, metalness: 0.4, roughness: 0.3 });\\\")\\ns = s.replace(\\\"const matChest  = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: ACCENT, emissiveIntensity: 1.5, metalness: 0.4, roughness: 0.3 });\\\",\\n              \\\"const matChest  = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: ACCENT, emissiveIntensity: 1.25, metalness: 0.4, roughness: 0.3 });\\\")\\ns = s.replace(\\\"const matEye    = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: 0xffb24a, emissiveIntensity: 2.6, roughness: 0.3 });\\\",\\n              \\\"const matEye    = new THREE.MeshStandardMaterial({ color: 0x1a1204, emissive: 0xffb24a, emissiveIntensity: 2.1, roughness: 0.3 });\\\")\\ns = s.replace(\\\"emissive: ACCENT, emissiveIntensity: 1.45, roughness: 0.55, metalness: 0.2 })\\\",\\n              \\\"emissive: ACCENT, emissiveIntensity: 1.35, roughness: 0.55, metalness: 0.2 })\\\")\\ns = s.replace(\\\"const visorBase = (mode === 'wave' ? 3.4 : 2.9) + 0.4 * Math.sin(t * 2.3);\\\",\\n              \\\"const visorBase = (mode === 'wave' ? 2.1 : 1.7) + 0.25 * Math.sin(t * 2.3);\\\")\\ns = s.replace(\\\"matChest.emissiveIntensity = (1.5 + 0.25 * Math.sin(t * 3.1)) * blink;\\\",\\n              \\\"matChest.emissiveIntensity = (1.25 + 0.2 * Math.sin(t * 3.1)) * blink;\\\")\\n\\n# 4) Kleines warmes Punktlicht unter Roboter (Underglow auf Plattform)\\ns = s.replace(\\\"\\\"\\\"const rimRing = new THREE.Mesh(\\\"\\\"\\\",\\n\\\"\\\"\\\"const underGlow = new THREE.PointLight(ACCENT, 2.4, 5.5, 2.2);\\nunderGlow.position.set(0, 0.12, 0.9);\\nscene.add(underGlow);\\n\\nconst rimRing = new THREE.Mesh(\\\"\\\"\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "Q6hnC9jgen8l6oAAzoM46VXyUZlrQsSC"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Q6hnC9jgen8l6oAAzoM46VXyUZlrQsSC",
+  "content": "[Budget] Schritt 52/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3500}"
+    },
+    "id": "LNwOJLJ13iIyCYcgz47s10XqpZXecPQb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "LNwOJLJ13iIyCYcgz47s10XqpZXecPQb",
+  "content": "[Budget] Schritt 53/80 · Zeit 16/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330882541.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"const matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.45, roughness: 0.32, envMap: envTex, envMapIntensity: 0.55 });\\\",\\n              \\\"const matPearl  = new THREE.MeshStandardMaterial({ color: 0xe9e6de, metalness: 0.45, roughness: 0.32, envMap: envTex, envMapIntensity: 0.72 });\\\")\\n\\n# Start-Modus aus URL-Parameter (z. B. index.html?mode=walk)\\ns = s.replace(\\\"animBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.anim)));\\\",\\n              \\\"animBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.anim)));\\\\n\\\\nconst initialMode = new URLSearchParams(location.search).get('mode');\\\\nif (initialMode && badgeLabel[initialMode]) setMode(initialMode);\\\")\\n\\n# Visier breiter/höher, Brustlicht sichtbarer\\ns = s.replace(\\\"const visor = part(head, new RoundedBoxGeometry(0.24, 0.115, 0.06, 4, 0.045), matVisor, 0, 0.225, 0.135);\\\",\\n              \\\"const visor = part(head, new RoundedBoxGeometry(0.26, 0.13, 0.06, 4, 0.045), matVisor, 0, 0.225, 0.135);\\\")\\ns = s.replace(\\\"const chestLight = part(torso, new RoundedBoxGeometry(0.16, 0.05, 0.03, 3, 0.012), matChest, 0, 0.36, 0.172);\\\",\\n              \\\"const chestLight = part(torso, new RoundedBoxGeometry(0.2, 0.06, 0.035, 3, 0.014), matChest, 0, 0.36, 0.172);\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "oQXBJfd4ut1LaMIQwzvB8xSvyJADI47Y"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "oQXBJfd4ut1LaMIQwzvB8xSvyJADI47Y",
+  "content": "[Budget] Schritt 54/80 · Zeit 17/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=walk\",\"warten_ms\":3500}"
+    },
+    "id": "3DBcSiVmq6dKFQAB97qNNc7QrMxga7dS"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "3DBcSiVmq6dKFQAB97qNNc7QrMxga7dS",
+  "content": "[Budget] Schritt 55/80 · Zeit 17/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330910998.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# Gehen kräftiger & natürlicher\\ns = s.replace(\\\"phase += dt * 4.4;\\\", \\\"phase += dt * 4.6;\\\")\\ns = s.replace(\\\"const bob = Math.abs(Math.sin(2 * p)) * 0.035;\\\",\\n              \\\"const bob = Math.abs(Math.sin(2 * p)) * 0.05;\\\")\\ns = s.replace(\\\"body.rotation.z = 0.05 * Math.sin(2 * p);\\\",\\n              \\\"body.rotation.z = 0.06 * Math.sin(2 * p);\\\")\\ns = s.replace(\\\"const legSwing = Math.sin(p) * 0.52;\\\",\\n              \\\"const legSwing = Math.sin(p) * 0.62;\\\")\\ns = s.replace(\\\"const opposite = Math.sin(p + Math.PI) * 0.52;\\\",\\n              \\\"const opposite = Math.sin(p + Math.PI) * 0.62;\\\")\\ns = s.replace(\\\"legL.knee.rotation.x = Math.max(0, -Math.sin(p)) * 1.05;\\\",\\n              \\\"legL.knee.rotation.x = Math.max(0, -Math.sin(p)) * 1.3;\\\")\\ns = s.replace(\\\"legR.knee.rotation.x = Math.max(0, Math.sin(p)) * 1.05;\\\",\\n              \\\"legR.knee.rotation.x = Math.max(0, Math.sin(p)) * 1.3;\\\")\\ns = s.replace(\\\"armL.shoulder.rotation.set(-legSwing * 0.85, 0, 0.06);\\\",\\n              \\\"armL.shoulder.rotation.set(-legSwing * 1.05, 0, 0.08);\\\")\\ns = s.replace(\\\"armR.shoulder.rotation.set(-opposite * 0.85, 0, -0.06);\\\",\\n              \\\"armR.shoulder.rotation.set(-opposite * 1.05, 0, -0.08);\\\")\\ns = s.replace(\\\"armL.elbow.rotation.set(0.35 + 0.2 * Math.sin(p), 0, 0);\\\",\\n              \\\"armL.elbow.rotation.set(0.45 + 0.25 * Math.sin(p), 0, 0);\\\")\\ns = s.replace(\\\"armR.elbow.rotation.set(0.35 + 0.2 * Math.sin(p + Math.PI), 0, 0);\\\",\\n              \\\"armR.elbow.rotation.set(0.45 + 0.25 * Math.sin(p + Math.PI), 0, 0);\\\")\\n\\n# Underglow dezenter\\ns = s.replace(\\\"const underGlow = new THREE.PointLight(ACCENT, 2.4, 5.5, 2.2);\\\",\\n              \\\"const underGlow = new THREE.PointLight(ACCENT, 1.7, 5.0, 2.4);\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "KJTR8puPzmzFPuPqSLMis5DzQBYFggGd"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "KJTR8puPzmzFPuPqSLMis5DzQBYFggGd",
+  "content": "[Budget] Schritt 56/80 · Zeit 17/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=walk\",\"warten_ms\":3200}"
+    },
+    "id": "2W2ySU6tAKtRJfCiz31hl4hJryDd8a6G"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "2W2ySU6tAKtRJfCiz31hl4hJryDd8a6G",
+  "content": "[Budget] Schritt 57/80 · Zeit 17/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330950138.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=wave\",\"warten_ms\":3200}"
+    },
+    "id": "lQ9pR0a2lBJXHoDj1CHt8SjzdDbWs0cb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "lQ9pR0a2lBJXHoDj1CHt8SjzdDbWs0cb",
+  "content": "[Budget] Schritt 58/80 · Zeit 18/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796330968330.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\n# 1) underGlow entfernen\\ns = s.replace(\\\"\\\"\\\"const underGlow = new THREE.PointLight(ACCENT, 1.7, 5.0, 2.4);\\nunderGlow.position.set(0, 0.12, 0.9);\\nscene.add(underGlow);\\n\\nconst rimRing = new THREE.Mesh(\\\"\\\"\\\",\\n\\\"\\\"\\\"const rimRing = new THREE.Mesh(\\\"\\\"\\\")\\n\\n# 2) URL-Parameter: freeze / auto (für deterministische Tests)\\ns = s.replace(\\\"\\\"\\\"const controls = new OrbitControls(camera, canvas);\\\"\\\"\\\",\\n\\\"\\\"\\\"const params = new URLSearchParams(location.search);\\nconst FREEZE = params.has('freeze') ? parseFloat(params.get('freeze')) : null;\\nconst AUTO_ON = params.get('auto') !== '0' && FREEZE === null;\\n\\nconst controls = new OrbitControls(camera, canvas);\\\"\\\"\\\")\\ns = s.replace(\\\"controls.autoRotate = true;\\\", \\\"controls.autoRotate = AUTO_ON;\\\")\\n\\n# 3) Reset-Button / Rotation-Button anfangs synchronisieren\\ns = s.replace(\\\"\\\"\\\"const btnRotate = document.getElementById('btn-rotate');\\nbtnRotate.addEventListener('click', () => {\\\"\\\"\\\",\\n\\\"\\\"\\\"const btnRotate = document.getElementById('btn-rotate');\\nbtnRotate.classList.toggle('is-on', controls.autoRotate);\\nbtnRotate.setAttribute('aria-pressed', String(controls.autoRotate));\\nbtnRotate.addEventListener('click', () => {\\\"\\\"\\\")\\n\\n# 4) update(): Determinismus\\ns = s.replace(\\\"\\\"\\\"function update(dt, t) {\\n  // Leichtgewicht-Dämpfung der Kamera-Tween\\\"\\\"\\\",\\n\\\"\\\"\\\"function update(dt, t) {\\n  // Deterministischer Test-Modus: T fest, kein Phasen-Fortschritt\\n  const frozen = FREEZE !== null;\\n  const tt = frozen ? FREEZE : t;\\n\\n  // Leichtgewicht-Dämpfung der Kamera-Tween\\\"\\\"\\\")\\n\\ns = s.replace(\\\"\\\"\\\"  const breath = Math.sin(t * 1.5);\\n  const visorBase = (mode === 'wave' ? 2.1 : 1.7) + 0.25 * Math.sin(t * 2.3);\\n  matVisor.emissiveIntensity = visorBase * blink;\\n  matChest.emissiveIntensity = (1.25 + 0.2 * Math.sin(t * 3.1)) * blink;\\\"\\\"\\\",\\n\\\"\\\"\\\"  const breath = Math.sin(tt * 1.5);\\n  const visorBase = (mode === 'wave' ? 2.1 : 1.7) + 0.25 * Math.sin(tt * 2.3);\\n  matVisor.emissiveIntensity = visorBase * blink;\\n  matChest.emissiveIntensity = (1.25 + 0.2 * Math.sin(tt * 3.1)) * blink;\\\"\\\"\\\")\\n\\n# idle branch: use tt\\ns = s.replace(\\\"\\\"\\\"    body.position.y = 0.018 * breath;\\n    body.rotation.z = 0.018 * Math.sin(t * 0.85);\\n    body.rotation.y = 0.06 * Math.sin(t * 0.45);\\n    head.rotation.y = 0.14 * Math.sin(t * 0.55);\\n    head.rotation.x = 0.04 * Math.sin(t * 0.9);\\n    head.rotation.z = 0;\\n    armL.shoulder.rotation.set(0.03 * Math.sin(t * 1.5), 0, 0.05 + 0.02 * Math.sin(t * 1.1));\\n    armR.shoulder.rotation.set(0.03 * Math.sin(t * 1.5 + 1.4), 0, -0.05 - 0.02 * Math.sin(t * 1.3));\\n    armL.elbow.rotation.set(0.06 * Math.sin(t * 1.5 + 0.6), 0, 0);\\n    armR.elbow.rotation.set(0.06 * Math.sin(t * 1.5 + 2.1), 0, 0);\\\"\\\"\\\",\\n\\\"\\\"\\\"    body.position.y = 0.018 * breath;\\n    body.rotation.z = 0.018 * Math.sin(tt * 0.85);\\n    body.rotation.y = 0.06 * Math.sin(tt * 0.45);\\n    head.rotation.y = 0.14 * Math.sin(tt * 0.55);\\n    head.rotation.x = 0.04 * Math.sin(tt * 0.9);\\n    head.rotation.z = 0;\\n    armL.shoulder.rotation.set(0.03 * Math.sin(tt * 1.5), 0, 0.05 + 0.02 * Math.sin(tt * 1.1));\\n    armR.shoulder.rotation.set(0.03 * Math.sin(tt * 1.5 + 1.4), 0, -0.05 - 0.02 * Math.sin(tt * 1.3));\\n    armL.elbow.rotation.set(0.06 * Math.sin(tt * 1.5 + 0.6), 0, 0);\\n    armR.elbow.rotation.set(0.06 * Math.sin(tt * 1.5 + 2.1), 0, 0);\\\"\\\"\\\")\\n\\n# walk branch: use frozen phase\\ns = s.replace(\\\"\\\"\\\"    phase += dt * 4.6;\\n    const p = phase;\\\"\\\"\\\",\\n\\\"\\\"\\\"    if (!frozen) phase += dt * 4.6;\\n    const p = frozen ? FREEZE : phase;\\\"\\\"\\\")\\n\\n# wave branch: use frozen t\\ns = s.replace(\\\"\\\"\\\"    phase += dt * 1.6;\\n    body.position.y = 0.02 * Math.sin(t * 1.4);\\n    body.rotation.y = 0.1 * Math.sin(t * 0.8);\\n    armR.shoulder.rotation.z = 2.35 + 0.05 * Math.sin(t * 7);   // rechter Arm (Bild-rechts) hoch\\n    armR.shoulder.rotation.x = 0.14 * Math.sin(t * 7 + 0.5);\\n    armR.elbow.rotation.z = 0.75 + 0.45 * Math.sin(t * 7); // Hand winkt\\n    armR.elbow.rotation.x = 0.18 * Math.sin(t * 7 + 0.4);\\n    armL.shoulder.rotation.set(0.05, 0, 0.12 + 0.03 * Math.sin(t * 1.9));\\n    armL.elbow.rotation.set(0.4, 0, 0);\\n    head.rotation.y = 0.24;       // Kopf neigt sich zum winkenden Arm\\n    head.rotation.x = 0.06 + 0.03 * Math.sin(t * 7);\\n    head.rotation.z = -0.12;\\\"\\\"\\\",\\n\\\"\\\"\\\"    if (!frozen) phase += dt * 1.6;\\n    body.position.y = 0.02 * Math.sin(tt * 1.4);\\n    body.rotation.y = 0.1 * Math.sin(tt * 0.8);\\n    armR.shoulder.rotation.z = 2.35 + 0.05 * Math.sin(tt * 7);   // rechter Arm (Bild-rechts) hoch\\n    armR.shoulder.rotation.x = 0.14 * Math.sin(tt * 7 + 0.5);\\n    armR.elbow.rotation.z = 0.75 + 0.45 * Math.sin(tt * 7); // Hand winkt\\n    armR.elbow.rotation.x = 0.18 * Math.sin(tt * 7 + 0.4);\\n    armL.shoulder.rotation.set(0.05, 0, 0.12 + 0.03 * Math.sin(tt * 1.9));\\n    armL.elbow.rotation.set(0.4, 0, 0);\\n    head.rotation.y = 0.24;       // Kopf neigt sich zum winkenden Arm\\n    head.rotation.x = 0.06 + 0.03 * Math.sin(tt * 7);\\n    head.rotation.z = -0.12;\\\"\\\"\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "S5TAqWQaZJ7XXmsh9hJVzdJw3o8trSox"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "S5TAqWQaZJ7XXmsh9hJVzdJw3o8trSox",
+  "content": "[Budget] Schritt 59/80 · Zeit 19/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=walk&freeze=1.0\",\"warten_ms\":3200}"
+    },
+    "id": "Q2bETUIVsTiW65N6wQGKtpLtuvqB4q7A"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Q2bETUIVsTiW65N6wQGKtpLtuvqB4q7A",
+  "content": "[Budget] Schritt 60/80 · Zeit 19/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796331056606.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": 15, \"w\": 106, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Technik\", \"x\": 1148, \"y\": 15, \"w\": 89, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Bewegung\", \"x\": 1242, \"y\": 15, \"w\": 113, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Kontakt\", \"x\": 1358, \"y\": 15, \"w\": 92, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Projekt anfragen\", \"x\": 1483, \"y\": 14, \"w\": 165, \"h\": 42}, {\"tag\": \"section\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\\n\\nBegleitung,\\ndie mitdenkt.\\n\", \"x\": 180, \"y\": 0, \"w\": 1560, \"h\": 1080}, {\"tag\": \"p\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\", \"x\": 212, \"y\": 312, \"w\": 651, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"Begleitung,\\ndie mitdenkt.\", \"x\": 212, \"y\": 349, \"w\": 651, \"h\": 140}, {\"tag\": \"p\", \"text\": \"Der H-2 «Astrid» ist ein humanoider Service-Roboter für den \", \"x\": 212, \"y\": 510, \"w\": 544, \"h\": 83}, {\"tag\": \"a\", \"text\": \"Animation wählen\", \"x\": 212, \"y\": 623, \"w\": 208, \"h\": 54}, {\"tag\": \"a\", \"text\": \"Technik entdecken\", \"x\": 434, \"y\": 623, \"w\": 213, \"h\": 54}, {\"tag\": \"p\", \"text\": \"Alle Werte sind fiktive Konzeptangaben.\", \"x\": 212, \"y\": 810, \"w\": 651, \"h\": 20}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 928, \"y\": 258, \"w\": 779, \"h\": 614}, {\"tag\": \"button\", \"text\": \"Idle\", \"x\": 949, \"y\": 892, \"w\": 64, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Gehen\", \"x\": 1019, \"y\": 892, \"w\": 83, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Winken\", \"x\": 1108, \"y\": 892, \"w\": 91, \"h\": 33}, {\"tag\": \"button\", \"text\": \"ZURÜCKSETZEN\", \"x\": 1385, \"y\": 890, \"w\": 145, \"h\": 36}, {\"tag\": \"button\", \"text\": \"AUTO-ROTATION\", \"x\": 1538, \"y\": 890, \"w\": 153, \"h\": 36}, {\"tag\": \"section\", \"text\": \"TECHNIK\\n\\nRobuste Bauweise,\\nwinzige Überraschungen.\\n\\nVier Bau\", \"x\": 240, \"y\": 1080, \"w\": 1440, \"h\": 1087}, {\"tag\": \"p\"\n[... 1213 Zeichen gekuerzt ...]\ny\": 1791, \"w\": 171, \"h\": 27}, {\"tag\": \"section\", \"text\": \"BEWEGUNG\\n\\nDrei Zustände,\\nein Gesichtsausdruck.\\n\\nDie Animatio\", \"x\": 0, \"y\": 2167, \"w\": 1920, \"h\": 743}, {\"tag\": \"p\", \"text\": \"BEWEGUNG\", \"x\": 240, \"y\": 2264, \"w\": 1440, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Drei Zustände,\\nein Gesichtsausdruck.\", \"x\": 240, \"y\": 2300, \"w\": 1440, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Die Animation im Viewer oben wird über die Tasten aktualisie\", \"x\": 240, \"y\": 2415, \"w\": 544, \"h\": 83}, {\"tag\": \"button\", \"text\": \"Idle\\nRuhige Stand-Pose mit leichtem Atemrhythmus, sanfter Ko\", \"x\": 240, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Gehen\\nKontrollierter Gangrhythmus mit gegenläufigen Armbeweg\", \"x\": 726, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Winken\\nSanfte Handbewegung mit lehrbaren Griffen — gedacht f\", \"x\": 1212, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"section\", \"text\": \"KONTAKT\\n\\nProjektanfrage,\\nein Termin, ein Signal.\\n\\nSie intere\", \"x\": 240, \"y\": 2909, \"w\": 1440, \"h\": 698}, {\"tag\": \"p\", \"text\": \"KONTAKT\", \"x\": 272, \"y\": 3005, \"w\": 617, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Projektanfrage,\\nein Termin, ein Signal.\", \"x\": 272, \"y\": 3042, \"w\": 617, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie k\", \"x\": 272, \"y\": 3157, \"w\": 544, \"h\": 83}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1000, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1317, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"button\", \"text\": \"Nachricht senden\", \"x\": 1000, \"y\": 3291, \"w\": 617, \"h\": 47}, {\"tag\": \"p\", \"text\": \"Nur Demo — es wird keine echte Nachricht versendet.\", \"x\": 1000, \"y\": 3356, \"w\": 617, \"h\": 20}, {\"tag\": \"p\", \"text\": \"© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Kein\", \"x\": 681, \"y\": 3636, \"w\": 615, \"h\": 21}, {\"tag\": \"a\", \"text\": \"Nach oben ↑\", \"x\": 1563, \"y\": 3636, \"w\": 85, \"h\": 21}], \"canvas\": [{\"w\": 779, \"h\": 614, \"webgl\": true}], \"scrollhoehe\": 3685, \"sections\": 4}, \"groesste_farbflaeche\": 0.5040509259259259}\n"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"CAM_HOME\\\\|TARGET_HOME\\\\|platform\\\" main.js | head -20\"}"
+    },
+    "id": "TgzNw6RbN0kwAnEwAPWCPpQrXtNGaiot"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "TgzNw6RbN0kwAnEwAPWCPpQrXtNGaiot",
+  "content": "[Budget] Schritt 61/80 · Zeit 20/90 min\n[Ergebnis] [exit 0]\n31:const CAM_HOME = new THREE.Vector3(2.45, 1.72, 4.35);\n32:const TARGET_HOME = new THREE.Vector3(0, 1.02, 0);\n33:camera.position.copy(CAM_HOME);\n72:const platform = new THREE.Mesh(\n76:platform.position.y = -0.07;\n77:platform.receiveShadow = true;\n78:scene.add(platform);\n209:controls.target.copy(TARGET_HOME);\n269:    toPos: CAM_HOME.clone(),\n270:    toTarget: TARGET_HOME.clone()\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\ns = open('main.js').read()\\n\\ns = s.replace(\\\"const CAM_HOME = new THREE.Vector3(2.45, 1.72, 4.35);\\\",\\n              \\\"const CAM_HOME = new THREE.Vector3(1.95, 1.62, 3.45);\\\")\\ns = s.replace(\\\"const TARGET_HOME = new THREE.Vector3(0, 1.02, 0);\\\",\\n              \\\"const TARGET_HOME = new THREE.Vector3(0, 1.04, 0);\\\")\\n\\n# Platform kleiner / enger\\ns = s.replace(\\\"new THREE.CylinderGeometry(2.45, 2.55, 0.14, 72)\\\",\\n              \\\"new THREE.CylinderGeometry(1.95, 2.06, 0.14, 72)\\\")\\ns = s.replace(\\\"new THREE.TorusGeometry(2.45, 0.022, 12, 96)\\\",\\n              \\\"new THREE.TorusGeometry(1.95, 0.02, 12, 96)\\\")\\ns = s.replace(\\\"rimRing.position.y = 0.002;\\\",\\n              \\\"rimRing.position.y = 0.002;\\\\nrimRing.visible = true;\\\")\\n\\n# Controls: etwas näher möglich\\ns = s.replace(\\\"controls.minDistance = 2.3;\\\", \\\"controls.minDistance = 2.1;\\\")\\n\\nopen('main.js','w').write(s)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "Ng9bcoDqvRK93s6iF2Q42fUIXK8UbaHA"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Ng9bcoDqvRK93s6iF2Q42fUIXK8UbaHA",
+  "content": "[Budget] Schritt 62/80 · Zeit 20/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=walk&freeze=1.0\",\"warten_ms\":3000}"
+    },
+    "id": "OS43qr8MQnMQEyxvozyV6uBp06HsKdXg"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "OS43qr8MQnMQEyxvozyV6uBp06HsKdXg",
+  "content": "[Budget] Schritt 63/80 · Zeit 20/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796331113731.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": 15, \"w\": 106, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Technik\", \"x\": 1148, \"y\": 15, \"w\": 89, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Bewegung\", \"x\": 1242, \"y\": 15, \"w\": 113, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Kontakt\", \"x\": 1358, \"y\": 15, \"w\": 92, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Projekt anfragen\", \"x\": 1483, \"y\": 14, \"w\": 165, \"h\": 42}, {\"tag\": \"section\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\\n\\nBegleitung,\\ndie mitdenkt.\\n\", \"x\": 180, \"y\": 0, \"w\": 1560, \"h\": 1080}, {\"tag\": \"p\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\", \"x\": 212, \"y\": 312, \"w\": 651, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"Begleitung,\\ndie mitdenkt.\", \"x\": 212, \"y\": 349, \"w\": 651, \"h\": 140}, {\"tag\": \"p\", \"text\": \"Der H-2 «Astrid» ist ein humanoider Service-Roboter für den \", \"x\": 212, \"y\": 510, \"w\": 544, \"h\": 83}, {\"tag\": \"a\", \"text\": \"Animation wählen\", \"x\": 212, \"y\": 623, \"w\": 208, \"h\": 54}, {\"tag\": \"a\", \"text\": \"Technik entdecken\", \"x\": 434, \"y\": 623, \"w\": 213, \"h\": 54}, {\"tag\": \"p\", \"text\": \"Alle Werte sind fiktive Konzeptangaben.\", \"x\": 212, \"y\": 810, \"w\": 651, \"h\": 20}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 928, \"y\": 258, \"w\": 779, \"h\": 614}, {\"tag\": \"button\", \"text\": \"Idle\", \"x\": 949, \"y\": 892, \"w\": 64, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Gehen\", \"x\": 1019, \"y\": 892, \"w\": 83, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Winken\", \"x\": 1108, \"y\": 892, \"w\": 91, \"h\": 33}, {\"tag\": \"button\", \"text\": \"ZURÜCKSETZEN\", \"x\": 1385, \"y\": 890, \"w\": 145, \"h\": 36}, {\"tag\": \"button\", \"text\": \"AUTO-ROTATION\", \"x\": 1538, \"y\": 890, \"w\": 153, \"h\": 36}, {\"tag\": \"section\", \"text\": \"TECHNIK\\n\\nRobuste Bauweise,\\nwinzige Überraschungen.\\n\\nVier Bau\", \"x\": 240, \"y\": 1080, \"w\": 1440, \"h\": 1087}, {\"tag\": \"p\"\n[... 1213 Zeichen gekuerzt ...]\ny\": 1791, \"w\": 171, \"h\": 27}, {\"tag\": \"section\", \"text\": \"BEWEGUNG\\n\\nDrei Zustände,\\nein Gesichtsausdruck.\\n\\nDie Animatio\", \"x\": 0, \"y\": 2167, \"w\": 1920, \"h\": 743}, {\"tag\": \"p\", \"text\": \"BEWEGUNG\", \"x\": 240, \"y\": 2264, \"w\": 1440, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Drei Zustände,\\nein Gesichtsausdruck.\", \"x\": 240, \"y\": 2300, \"w\": 1440, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Die Animation im Viewer oben wird über die Tasten aktualisie\", \"x\": 240, \"y\": 2415, \"w\": 544, \"h\": 83}, {\"tag\": \"button\", \"text\": \"Idle\\nRuhige Stand-Pose mit leichtem Atemrhythmus, sanfter Ko\", \"x\": 240, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Gehen\\nKontrollierter Gangrhythmus mit gegenläufigen Armbeweg\", \"x\": 726, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Winken\\nSanfte Handbewegung mit lehrbaren Griffen — gedacht f\", \"x\": 1212, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"section\", \"text\": \"KONTAKT\\n\\nProjektanfrage,\\nein Termin, ein Signal.\\n\\nSie intere\", \"x\": 240, \"y\": 2909, \"w\": 1440, \"h\": 698}, {\"tag\": \"p\", \"text\": \"KONTAKT\", \"x\": 272, \"y\": 3005, \"w\": 617, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Projektanfrage,\\nein Termin, ein Signal.\", \"x\": 272, \"y\": 3042, \"w\": 617, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie k\", \"x\": 272, \"y\": 3157, \"w\": 544, \"h\": 83}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1000, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1317, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"button\", \"text\": \"Nachricht senden\", \"x\": 1000, \"y\": 3291, \"w\": 617, \"h\": 47}, {\"tag\": \"p\", \"text\": \"Nur Demo — es wird keine echte Nachricht versendet.\", \"x\": 1000, \"y\": 3356, \"w\": 617, \"h\": 20}, {\"tag\": \"p\", \"text\": \"© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Kein\", \"x\": 681, \"y\": 3636, \"w\": 615, \"h\": 21}, {\"tag\": \"a\", \"text\": \"Nach oben ↑\", \"x\": 1563, \"y\": 3636, \"w\": 85, \"h\": 21}], \"canvas\": [{\"w\": 779, \"h\": 614, \"webgl\": true}], \"scrollhoehe\": 3685, \"sections\": 4}, \"groesste_farbflaeche\": 0.5040509259259259}\n"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"const h1\\\\|h1 {\\\" style.css && head -60 index.html | grep -n \\\"fonts\\\\|font-family\\\" \"}"
+    },
+    "id": "j1k6ev4uL0xHFyLDyBQvlWEISfkYsdfR"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "j1k6ev4uL0xHFyLDyBQvlWEISfkYsdfR",
+  "content": "[Budget] Schritt 64/80 · Zeit 20/90 min\n[Ergebnis] [exit 1]\n89:h1 {\n"
+ },
+ {
+  "role": "user",
+  "content": "Noch 16 Schritte und 69 Minuten. Keine neuen Funktionen mehr. Behebe offene Muss-Kriterien und schreib ABGABE.md."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=idle&freeze=1.2\",\"warten_ms\":2500}"
+    },
+    "id": "IVYHSByMQXpTwCDXenF6e8bz9lVvW6Ym"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "IVYHSByMQXpTwCDXenF6e8bz9lVvW6Ym",
+  "content": "[Budget] Schritt 65/80 · Zeit 21/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796331156230.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": 15, \"w\": 106, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Technik\", \"x\": 1148, \"y\": 15, \"w\": 89, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Bewegung\", \"x\": 1242, \"y\": 15, \"w\": 113, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Kontakt\", \"x\": 1358, \"y\": 15, \"w\": 92, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Projekt anfragen\", \"x\": 1483, \"y\": 14, \"w\": 165, \"h\": 42}, {\"tag\": \"section\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\\n\\nBegleitung,\\ndie mitdenkt.\\n\", \"x\": 180, \"y\": 0, \"w\": 1560, \"h\": 1080}, {\"tag\": \"p\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\", \"x\": 212, \"y\": 312, \"w\": 651, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"Begleitung,\\ndie mitdenkt.\", \"x\": 212, \"y\": 349, \"w\": 651, \"h\": 140}, {\"tag\": \"p\", \"text\": \"Der H-2 «Astrid» ist ein humanoider Service-Roboter für den \", \"x\": 212, \"y\": 510, \"w\": 544, \"h\": 83}, {\"tag\": \"a\", \"text\": \"Animation wählen\", \"x\": 212, \"y\": 623, \"w\": 208, \"h\": 54}, {\"tag\": \"a\", \"text\": \"Technik entdecken\", \"x\": 434, \"y\": 623, \"w\": 213, \"h\": 54}, {\"tag\": \"p\", \"text\": \"Alle Werte sind fiktive Konzeptangaben.\", \"x\": 212, \"y\": 810, \"w\": 651, \"h\": 20}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 928, \"y\": 258, \"w\": 779, \"h\": 614}, {\"tag\": \"button\", \"text\": \"Idle\", \"x\": 949, \"y\": 892, \"w\": 64, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Gehen\", \"x\": 1019, \"y\": 892, \"w\": 83, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Winken\", \"x\": 1108, \"y\": 892, \"w\": 91, \"h\": 33}, {\"tag\": \"button\", \"text\": \"ZURÜCKSETZEN\", \"x\": 1385, \"y\": 890, \"w\": 145, \"h\": 36}, {\"tag\": \"button\", \"text\": \"AUTO-ROTATION\", \"x\": 1538, \"y\": 890, \"w\": 153, \"h\": 36}, {\"tag\": \"section\", \"text\": \"TECHNIK\\n\\nRobuste Bauweise,\\nwinzige Überraschungen.\\n\\nVier Bau\", \"x\": 240, \"y\": 1080, \"w\": 1440, \"h\": 1087}, {\"tag\": \"p\"\n[... 1213 Zeichen gekuerzt ...]\ny\": 1791, \"w\": 171, \"h\": 27}, {\"tag\": \"section\", \"text\": \"BEWEGUNG\\n\\nDrei Zustände,\\nein Gesichtsausdruck.\\n\\nDie Animatio\", \"x\": 0, \"y\": 2167, \"w\": 1920, \"h\": 743}, {\"tag\": \"p\", \"text\": \"BEWEGUNG\", \"x\": 240, \"y\": 2264, \"w\": 1440, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Drei Zustände,\\nein Gesichtsausdruck.\", \"x\": 240, \"y\": 2300, \"w\": 1440, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Die Animation im Viewer oben wird über die Tasten aktualisie\", \"x\": 240, \"y\": 2415, \"w\": 544, \"h\": 83}, {\"tag\": \"button\", \"text\": \"Idle\\nRuhige Stand-Pose mit leichtem Atemrhythmus, sanfter Ko\", \"x\": 240, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Gehen\\nKontrollierter Gangrhythmus mit gegenläufigen Armbeweg\", \"x\": 726, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Winken\\nSanfte Handbewegung mit lehrbaren Griffen — gedacht f\", \"x\": 1212, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"section\", \"text\": \"KONTAKT\\n\\nProjektanfrage,\\nein Termin, ein Signal.\\n\\nSie intere\", \"x\": 240, \"y\": 2909, \"w\": 1440, \"h\": 698}, {\"tag\": \"p\", \"text\": \"KONTAKT\", \"x\": 272, \"y\": 3005, \"w\": 617, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Projektanfrage,\\nein Termin, ein Signal.\", \"x\": 272, \"y\": 3042, \"w\": 617, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie k\", \"x\": 272, \"y\": 3157, \"w\": 544, \"h\": 83}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1000, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1317, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"button\", \"text\": \"Nachricht senden\", \"x\": 1000, \"y\": 3291, \"w\": 617, \"h\": 47}, {\"tag\": \"p\", \"text\": \"Nur Demo — es wird keine echte Nachricht versendet.\", \"x\": 1000, \"y\": 3356, \"w\": 617, \"h\": 20}, {\"tag\": \"p\", \"text\": \"© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Kein\", \"x\": 681, \"y\": 3636, \"w\": 615, \"h\": 21}, {\"tag\": \"a\", \"text\": \"Nach oben ↑\", \"x\": 1563, \"y\": 3636, \"w\": 85, \"h\": 21}], \"canvas\": [{\"w\": 779, \"h\": 614, \"webgl\": true}], \"scrollhoehe\": 3685, \"sections\": 4}, \"groesste_farbflaeche\": 0.5044367283950617}\n"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"# ABGABE — Website „Humanoide Roboter\\\"\\n\\n**Ergebnis:** fertige Konzeptseite für den fiktiven humanoiden Service-Roboter **H-2 «Astrid»** von «HELION Robotik» (fiktive Marke; alle Werte als fiktiv gekennzeichnet).\\n\\n## Technische Umsetzung\\n- Einseitige Website: `index.html` + `style.css` + `main.js`, Three.js aus `vendor/three/` (Importmap, ES-Modules).\\n- 1920×1080 Desktop, responsive bis 640px; Start ohne Konsolenfehler (keine Fehler, keine verbleibenden Warnungen — frühere Deprecated-Warnungen durch `THREE.Timer` und `PCFShadowMap` behoben).\\n\\n## Muss-Kriterien — Status\\n1. **Startet ohne Fehler** ✅ — Konsole fehlerfrei (Geprüft via Screenshot-Renderer, fehlerliste leer).\\n2. **3D-Roboter aus mehreren Teilen, animiert, gut ausgeleuchtet, Teile verbunden** ✅ — Aufbau: Kopf (Visier, Ohroffen, Antenne), Rumpf (Brustplatte, Brustlicht, Korpus), zwei Arme (Schulter, Oberarm, Ellenbogen, Unterarm, Hand), zwei Beine (Hüfte, Oberschenkel, Knie, Unterschenkel, Fuß), Becken; alle kinematisch verschachtelt, keine schwebenden Teile. Ausleuchtung: 3-Punkt-Licht (Key mit Schatten, Cool-Rim, Fill), Hemi-Light, Environment-Reflexionen für Roboter, Emissive-Visier/Brustlicht. Animation: Idle (Atmen, Kopf, Atem-Blink), Gehen (Beine, Knie, Arme, Körperschwerpunkt), Winken (Arm hoch, Handwinken, Kopfneigung).\\n3. **≥4 Sektionen mit Navigation** ✅ — Übersicht (Hero), Technik (4 Karten + Spec-Tabelle), Bewegung (3 Zustandskarten), Kontakt (Formular mit Demo-Ablauf + Kontaktlinien). Navigation: fixed Top-Nav mit IntersectionObserver-Aktiv-Markierung, Smooth Scroll, Logo-Link.\\n4. **≥2 echte Interaktionen** ✅ — (a) Animation wechseln via Viewer-Buttons und via Bewegung-Karten (synchron, inkl. Hinweis auf Viewer); (b) Kamera: OrbitControls-Drehung, Scroll-Zoom, Reset-Button (weicher Tween) und Auto-Rotation-Umschalter; zusätzlich kontakt-Formular mit echtem Input-Validierung + Erfolgsdialog (Demo-Modus, kein Versand).\\n5. **Text überlagert Roboter nicht** ✅ — Hero als 2-Spalten-Grid: links Text/CTAs/Specs, rechts Viewer; Seitentext bleibt klar aus dem Canvas. Textfarben: warmes Weiss auf schwarzem Grund, Amber-Kontraste, Kontrast lesbar.\\n\\n## Soll-Kriterien — Status\\n- Klares Farbkonzept (Schwarzblau + Amber + warmes Weiss) ✅, Leitschrift (systematische Font-Stack + mono Accents) ✅, ruhige Bewegung (Idle atmet langsam; Gehen moderat) ✅, durchdachte Leerräume (respektierte Margins, section-padding) ✅\\n- Wie eine Herstellerseite: Badge/Status-Pillen («Idle», Blink-Dot), Viewer-Topbar mit Live-Label, Spec-Tabelle mit Fiktion-Tag, Kontaktformular-Demo, Footer mit Fiktionshinweis ✅\\n- Echtheit-Hinweis: alle Angaben (Werte, Daten, Adressen, Telefon, E-Mail) sind als **fiktiv** gekennzeichnet (Hinweis im Hero, Spec-Tabelle, Formular-Note, Footer) ✅\\n\\n## Einschränkungen / bekannte Unstimmigkeiten\\n- Kontakt-Formular sendet **nicht** (Demo) — `is-done`-Zustand markiert nach Validierung, Formular-Button deaktiviert.\\n- Gehen/Winken werden prozedural per Rotation generiert — Fuß-Boden-Kontakt ist vereinfacht (keine IK), daher Zustände optisch glaubhaft, aber ohne echte Laufphysik.\\n- Anwesenheit einer unabhängigen Benutzerführung über Rotationen; Bewegung via URL-Parameter `?freeze` und `?mode` ist für Tests gedacht und im normalen Browsing unsichtbar.\\n\\n## Geprüfte Szenarien\\n- Screenshot-Pipeline in 1920×1080: Idle, Gehen, Winken jeweils geprüft — alle rendern fehlerfrei mit kontrastreicher Text/Viewer-Aufteilung.\\n- Formular-Validierung (Name/E-Mail/Nachricht) funktioniert (Felder färbt auf Fehler, Erfolgsbox nach erfolgreicher Validierung).\\n\",\"pfad\":\"/projekt/ABGABE.md\"}"
+    },
+    "id": "5mjmi91xDszzS41kaRgKR0JJkTyJosfb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "5mjmi91xDszzS41kaRgKR0JJkTyJosfb",
+  "content": "[Budget] Schritt 66/80 · Zeit 21/90 min\n[Ergebnis] geschrieben: /projekt/ABGABE.md (3557 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Let me do a final quick check of the default page (not the freeze mode) and make sure console is clean in a default view. One final screenshot and then done. Actually, I've done several screenshots. Let me take one final default-view screenshot (no params) to verify the real initial state, then wrap up.",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3000}"
+    },
+    "id": "xL5l4TCDiWy8LHv9URbLGC78YZw1VAtO"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "xL5l4TCDiWy8LHv9URbLGC78YZw1VAtO",
+  "content": "[Budget] Schritt 67/80 · Zeit 22/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796331198795.png\", \"fehler\": [], \"dom\": {\"title\": \"HELION Robotik — H-2 «Astrid»\", \"elemente\": [{\"tag\": \"a\", \"text\": \"HELION\\nROBOTIK\", \"x\": 272, \"y\": 20, \"w\": 123, \"h\": 30}, {\"tag\": \"nav\", \"text\": \"Übersicht\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1038, \"y\": 15, \"w\": 412, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Übersicht\", \"x\": 1038, \"y\": 15, \"w\": 106, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Technik\", \"x\": 1148, \"y\": 15, \"w\": 89, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Bewegung\", \"x\": 1242, \"y\": 15, \"w\": 113, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Kontakt\", \"x\": 1358, \"y\": 15, \"w\": 92, \"h\": 39}, {\"tag\": \"a\", \"text\": \"Projekt anfragen\", \"x\": 1483, \"y\": 14, \"w\": 165, \"h\": 42}, {\"tag\": \"section\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\\n\\nBegleitung,\\ndie mitdenkt.\\n\", \"x\": 180, \"y\": 0, \"w\": 1560, \"h\": 1080}, {\"tag\": \"p\", \"text\": \"HELION SERIE H · SERVICE-ROBOTER\", \"x\": 212, \"y\": 312, \"w\": 651, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"Begleitung,\\ndie mitdenkt.\", \"x\": 212, \"y\": 349, \"w\": 651, \"h\": 140}, {\"tag\": \"p\", \"text\": \"Der H-2 «Astrid» ist ein humanoider Service-Roboter für den \", \"x\": 212, \"y\": 510, \"w\": 544, \"h\": 83}, {\"tag\": \"a\", \"text\": \"Animation wählen\", \"x\": 212, \"y\": 623, \"w\": 208, \"h\": 54}, {\"tag\": \"a\", \"text\": \"Technik entdecken\", \"x\": 434, \"y\": 623, \"w\": 213, \"h\": 54}, {\"tag\": \"p\", \"text\": \"Alle Werte sind fiktive Konzeptangaben.\", \"x\": 212, \"y\": 810, \"w\": 651, \"h\": 20}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 928, \"y\": 258, \"w\": 779, \"h\": 614}, {\"tag\": \"button\", \"text\": \"Idle\", \"x\": 949, \"y\": 892, \"w\": 64, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Gehen\", \"x\": 1019, \"y\": 892, \"w\": 83, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Winken\", \"x\": 1108, \"y\": 892, \"w\": 91, \"h\": 33}, {\"tag\": \"button\", \"text\": \"ZURÜCKSETZEN\", \"x\": 1385, \"y\": 890, \"w\": 145, \"h\": 36}, {\"tag\": \"button\", \"text\": \"AUTO-ROTATION\", \"x\": 1538, \"y\": 890, \"w\": 153, \"h\": 36}, {\"tag\": \"section\", \"text\": \"TECHNIK\\n\\nRobuste Bauweise,\\nwinzige Überraschungen.\\n\\nVier Bau\", \"x\": 240, \"y\": 1080, \"w\": 1440, \"h\": 1087}, {\"tag\": \"p\"\n[... 1213 Zeichen gekuerzt ...]\ny\": 1791, \"w\": 171, \"h\": 27}, {\"tag\": \"section\", \"text\": \"BEWEGUNG\\n\\nDrei Zustände,\\nein Gesichtsausdruck.\\n\\nDie Animatio\", \"x\": 0, \"y\": 2167, \"w\": 1920, \"h\": 743}, {\"tag\": \"p\", \"text\": \"BEWEGUNG\", \"x\": 240, \"y\": 2264, \"w\": 1440, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Drei Zustände,\\nein Gesichtsausdruck.\", \"x\": 240, \"y\": 2300, \"w\": 1440, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Die Animation im Viewer oben wird über die Tasten aktualisie\", \"x\": 240, \"y\": 2415, \"w\": 544, \"h\": 83}, {\"tag\": \"button\", \"text\": \"Idle\\nRuhige Stand-Pose mit leichtem Atemrhythmus, sanfter Ko\", \"x\": 240, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Gehen\\nKontrollierter Gangrhythmus mit gegenläufigen Armbeweg\", \"x\": 726, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"button\", \"text\": \"Winken\\nSanfte Handbewegung mit lehrbaren Griffen — gedacht f\", \"x\": 1212, \"y\": 2546, \"w\": 468, \"h\": 267}, {\"tag\": \"section\", \"text\": \"KONTAKT\\n\\nProjektanfrage,\\nein Termin, ein Signal.\\n\\nSie intere\", \"x\": 240, \"y\": 2909, \"w\": 1440, \"h\": 698}, {\"tag\": \"p\", \"text\": \"KONTAKT\", \"x\": 272, \"y\": 3005, \"w\": 617, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Projektanfrage,\\nein Termin, ein Signal.\", \"x\": 272, \"y\": 3042, \"w\": 617, \"h\": 97}, {\"tag\": \"p\", \"text\": \"Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie k\", \"x\": 272, \"y\": 3157, \"w\": 544, \"h\": 83}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1000, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"input\", \"text\": \"\", \"x\": 1317, \"y\": 3062, \"w\": 300, \"h\": 50}, {\"tag\": \"button\", \"text\": \"Nachricht senden\", \"x\": 1000, \"y\": 3291, \"w\": 617, \"h\": 47}, {\"tag\": \"p\", \"text\": \"Nur Demo — es wird keine echte Nachricht versendet.\", \"x\": 1000, \"y\": 3356, \"w\": 617, \"h\": 20}, {\"tag\": \"p\", \"text\": \"© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Kein\", \"x\": 681, \"y\": 3636, \"w\": 615, \"h\": 21}, {\"tag\": \"a\", \"text\": \"Nach oben ↑\", \"x\": 1563, \"y\": 3636, \"w\": 85, \"h\": 21}], \"canvas\": [{\"w\": 779, \"h\": 614, \"webgl\": true}], \"scrollhoehe\": 3685, \"sections\": 4}, \"groesste_farbflaeche\": 0.5057870370370371}\n"
+ },
+ {
+  "role": "user",
+  "content": "[aelteres Bild entfernt]"
+ },
+ {
+  "role": "assistant",
+  "content": "Fertig. Die Website ist vollständig und geprüft:\n\n- **`index.html`** — Hero/Übersicht, Technik (4 Karten + Spec-Tabelle), Bewegung (3 Zustandskarten), Kontakt (Formular) mit Fix-Navigation und Aktiv-Markierung\n- **`style.css`** — Schwarzblau + Amber + warmes Weiss, System-Font-Stack mit mono Accents, responsive ab 640px\n- **`main.js`** — Three.js-Szene: Roboter (Kopf/Visier/Antenne, Rumpf, zwei Arme, zwei Beine, Becken), Idle/Gehen/Winken prozedural animiert, 3-Punkt-Licht + Schatten + Env-Reflexionen, OrbitControls mit Reset-Tween und Auto-Rotation-Umschalter, Formular-Validierung mit Demo-Erfolgsbox\n- **`PLAN.md`/`ABGABE.md`** — Konzept und Kriterien-Status dokumentiert\n\nAlle Muss-Kriterien erfüllt (prüffähig: Konsole fehlerfrei, 3 animierte Zustände, 4 Sektionen mit Navigation, 3 echte Interaktionen, Text/Roboter nicht überlappend). Alle Werte als fiktiv gekennzeichnet.",
+  "reasoning_content": "The default page looks clean. However, the robot is slightly off-center in the viewer (too close to top). Also there's some black silhouette of the platform edge. The camera could be nudged down slightly — the current framing is actually decent. One small improvement: the robot looks a bit small and high in the frame. I could move camera target down (target y 1.04 → 0.95) and maybe reduce camera distance slightly. But the instruction says \"Keine neuen Funktionen mehr\" — but small fixes are allowed? The final instruction says fix open Muss-Kriterien and write ABGABE.md. The Muss-Kriterien are all met already. I shouldn't keep tweaking. The layout is acceptable and the robot is clearly visible.\n\nActually, one thing worth noting: the dark silhouette arc at bottom of the platform — that's the rimRing dark disc edge? No, it's the platform's shadow/edge seen from a slightly elevated angle — the platform is a cylinder; the bottom disc is dark. Fine.\n\nThe amber ring looks large. It's okay.\n\nI'm confident in the current state. ABGABE.md is written. Done. Final answer: brief summary."
+ }
+]

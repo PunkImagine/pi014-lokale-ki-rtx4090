@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bliks' Rettungs-Sprint</title>
+<meta name="viewport" content="width=1280,height=720">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0b0c1a;overflow:hidden;font-family:system-ui,Segoe UI,Arial,sans-serif}
+canvas{display:block;margin:0 auto;image-rendering:auto}
+</style>
+<script>
+window.onerror=function(e,src,line,col,err){
+  var s=e.stack||'';
+  if(err&&err.stack)s=err.stack;
+  console.error('WINERROR '+e.message+' | '+(s? s.slice(0,2000):''));
+};
+</script>
+</head>
+<body>
+<script src="vendor/phaser/phaser.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

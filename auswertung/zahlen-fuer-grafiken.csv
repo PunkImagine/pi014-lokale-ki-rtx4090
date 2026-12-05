@@ -1,0 +1,35 @@
+﻿thema;bezeichnung;wert;einheit;quelle
+tempo;Bonsai PTQ1_0 schreibt (neuer Aufbau);112.8;tok/s;ergebnisse\2026-12-03\TEMPOTEST.md T1
+tempo;Bonsai PTQ1_0 schreibt (alter Aufbau wie Runde 1);93.4;tok/s;TEMPOTEST.md R1-Bonsai
+tempo;Bonsai PQ2_0 schreibt;98.6;tok/s;TEMPOTEST.md T2
+tempo;Qwen3.8 27B schreibt (neuer Aufbau);50.0;tok/s;TEMPOTEST.md T3
+tempo;Qwen3.8 27B schreibt (Ollama wie Runde 1);48.1;tok/s;TEMPOTEST.md R1-Qwen
+tempo;Qwen3.8 27B mit MTP, Code;125.2;tok/s;TEMPOTEST.md T4
+tempo;Qwen3.8 27B mit MTP, deutscher Text;83.7;tok/s;TEMPOTEST.md T4
+tempo;MTP-Annahmequote Code;86;%;TEMPOTEST.md T4
+tempo;MTP-Annahmequote Text;46;%;TEMPOTEST.md T4
+tempo;Inkling 2 Mini schreibt;95.4;tok/s;TEMPOTEST.md T7
+tempo;Inkling 2 Mini liest ein (4K);5214;tok/s;TEMPOTEST.md T7
+tempo;Flash-Next IQ3_S schreibt;35.5;tok/s;TEMPOTEST.md T6
+wartezeit;32K-Fenster erstes Token Bonsai PTQ;10.2;s;TEMPOTEST.md T1
+wartezeit;32K-Fenster erstes Token Qwen 27B;10.4;s;TEMPOTEST.md T3
+wartezeit;32K-Fenster erstes Token Inkling;10.8;s;TEMPOTEST.md T7
+wartezeit;32K-Fenster erstes Token Flash-Next;60.6;s;TEMPOTEST.md T6
+runde1;Bonsai schreibt Runde 1;89.9;tok/s;05_Media\YouTube\PI-014-lokale-ki\review\FAKTENCHECK.md Nr. 20
+runde1;Qwen 27B schreibt Runde 1;45.8;tok/s;FAKTENCHECK.md Nr. 20
+bau;Websites mit allen automatischen Muss-Kriterien;4 von 4;Teilnehmer;auswertung\BAUAUFTRAEGE.md
+bau;Spiele gewinnbar mit Neustart;2 von 4 (Qwen, Claude);Teilnehmer;BAUAUFTRAEGE.md
+bau;Raumschiff neu baubar;3 von 4 (Qwen, Inkling, Claude);Teilnehmer;BAUAUFTRAEGE.md
+bau;Bonsai Raumschiff: 80 Schritte in;9.6;min;bauauftraege.csv L1-A3
+bau;Qwen Raumschiff Bauzeit;58.6;min;bauauftraege.csv L2-A3
+bau;Claude Raumschiff Bauzeit;28.4;min;bauauftraege.csv F1-A3
+bau;Qwen Spiel Bauzeit;60.5;min;bauauftraege.csv L2-A2
+bau;Claude Spiel Bauzeit;41.9;min;bauauftraege.csv F1-A2
+bau;Teile im Raumschiff Qwen;184;Objekte;2026-12-03\block2\L2-A3-v1\pruefung.json
+bau;Teile im Raumschiff Inkling;125;Objekte;2026-12-03\block2\L5-A3-v1\pruefung.json
+bau;Materialien im Raumschiff Claude;34;Materialien;2026-12-03\block2\F1-A3-v1\pruefung.json
+kosten;Claude API-Gegenwert Website;5.36;USD;bauauftraege.csv F1-A1 (Angabe Claude Code CLI)
+kosten;Claude API-Gegenwert Spiel;5.27;USD;bauauftraege.csv F1-A2
+kosten;Claude API-Gegenwert Raumschiff;4.71;USD;bauauftraege.csv F1-A3
+kosten;Claude API-Gegenwert zusammen;15.34;USD;Summe der drei Werte
+aufbau;Wiederholte lokale Laeufe wegen Harness-Fehlern;5;Laeufe;BAUAUFTRAEGE.md Abschnitt Wiederholungen

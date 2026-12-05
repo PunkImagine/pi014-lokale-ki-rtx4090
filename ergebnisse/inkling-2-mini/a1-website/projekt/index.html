@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELION Robotik — H-2 «Astrid»</title>
+<meta name="description" content="HELION H-2 «Astrid» — humanoider Service-Roboter. Konzept-Website (fiktive Marke und Werte).">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="site-nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#uebersicht" aria-label="HELION Robotik — Start">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+          <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="4.5" fill="currentColor"/>
+          <path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">HELION<small>ROBOTIK</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#uebersicht" class="nav-link is-active">Übersicht</a>
+      <a href="#technik" class="nav-link">Technik</a>
+      <a href="#bewegung" class="nav-link">Bewegung</a>
+      <a href="#kontakt" class="nav-link">Kontakt</a>
+    </nav>
+    <a class="nav-cta" href="#kontakt">Projekt anfragen</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ÜBERSICHT / HERO ============ -->
+  <section class="hero" id="uebersicht">
+    <div class="hero-text">
+      <p class="eyebrow reveal">HELION Serie H · Service-Roboter</p>
+      <h1 class="reveal">Begleitung,<br>die <em>mitdenkt</em>.</h1>
+      <p class="lede reveal">
+        Der H-2 «Astrid» ist ein humanoider Service-Roboter für den sicheren Alltag
+        in Gebäuden — stabil, ruhig und ausgelegt für den Dauerbetrieb in Service,
+        Empfang und Logistik.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#bewegung">Animation wählen</a>
+        <a class="btn btn-ghost" href="#technik">Technik entdecken</a>
+      </div>
+      <dl class="hero-specs reveal">
+        <div><dt>Größe</dt><dd>1,72 m</dd></div>
+        <div><dt>Gewicht</dt><dd>64 kg</dd></div>
+        <div><dt>Freiheitsgrade</dt><dd>34</dd></div>
+      </dl>
+      <p class="fiction-note reveal">Alle Werte sind fiktive Konzeptangaben.</p>
+    </div>
+
+    <div class="hero-viewer reveal">
+      <div class="viewer-frame">
+        <div class="viewer-topbar">
+          <span class="viewer-title">H-2 «ASTRID» — LIVE-VORSCHAU</span>
+          <span class="viewer-badge" id="mode-badge"><i class="dot"></i>Idle</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="robot-canvas" aria-label="3D-Vorschau des Roboters H-2 «Astrid»"></canvas>
+          <div class="viewer-hint">Ziehen zum Drehen · Scrollen zum Zoomen</div>
+        </div>
+        <div class="viewer-controls">
+          <div class="anim-buttons" role="group" aria-label="Animation wählen">
+            <button class="anim-btn is-active" data-anim="idle" type="button">Idle</button>
+            <button class="anim-btn" data-anim="walk" type="button">Gehen</button>
+            <button class="anim-btn" data-anim="wave" type="button">Winken</button>
+          </div>
+          <div class="cam-buttons">
+            <button class="cam-btn" id="btn-reset" type="button" title="Kamera zurücksetzen">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              Zurücksetzen
+            </button>
+            <button class="cam-btn is-on" id="btn-rotate" type="button" aria-pressed="true" title="Auto-Rotation umschalten">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+              Auto-Rotation
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNIK ============ -->
+  <section class="section" id="technik">
+    <div class="section-head">
+      <p class="eyebrow">Technik</p>
+      <h2>Robuste Bauweise,<br>winzige Überraschungen.</h2>
+      <p class="section-lede">Vier Bauprinzipien — vom Aufbau bis zur Sensorik. Ingenieurskunst mit klaren Grenzen: sicher, reparierbar und dokumentiert.</p>
+    </div>
+
+    <div class="tech-grid">
+      <article class="tech-card">
+        <span class="tech-index">01</span>
+        <h3>Modulare Schranken</h3>
+        <p>Der Rumpf ist in drei wartungsfreundliche Module zerlegt — Schulter, Becken und Rumpf lassen sich am Tisch austauschen, ohne den Rahmen zu zerlegen.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-index">02</span>
+        <h3>Sensorik statt Gefühl</h3>
+        <p>Stereo-Kameras und ein Dreh-Scanner erfassen die Umgebung in Echtzeit. Objekte, Menschen und Hindernisse werden erfasst, bevor der Arm losfährt.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-index">03</span>
+        <h3>Sicherheit durch Design</h3>
+        <p>Softwarebremsen vor dem Motor, gekapselte Kraftauswirkung und Not-Stop-Blöcke, die den Haltemechanismus in Echtzeit unterbrechen.</p>
+      </article>
+      <article class="tech-card">
+        <span class="tech-index">04</span>
+        <h3>Kompakte Energiezentrale</h3>
+        <p>Eine integrierte Batterien-Zelle für rund 6,5 Stunden Betrieb im Büro-Einsatz. Schnellwechselbar, nachrüstbar, wartungsarm.</p>
+      </article>
+    </div>
+
+    <div class="spec-panel">
+      <div class="spec-panel-head">
+        <h3>Technische Daten</h3>
+        <span class="tag">Fiktiv — Konzept</span>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><span>Gesamtgröße</span><strong>1,72 m</strong></div>
+        <div class="spec-row"><span>Leergewicht</span><strong>64 kg</strong></div>
+        <div class="spec-row"><span>Nutzlast</span><strong>40 kg</strong></div>
+        <div class="spec-row"><span>Freiheitsgrade</span><strong>34</strong></div>
+        <div class="spec-row"><span>Akkulaufzeit</span><strong>≈ 6,5 h</strong></div>
+        <div class="spec-row"><span>Betriebsort</span><strong>Hallen &amp; Büros</strong></div>
+        <div class="spec-row"><span>Lärmemission</span><strong>&lt; 62 dB</strong></div>
+        <div class="spec-row"><span>Freigang</span><strong>Sicherheits-Standard ISO 13482 (fiktiv)</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEWEGUNG ============ -->
+  <section class="section section-alt" id="bewegung">
+    <div class="section-head">
+      <p class="eyebrow">Bewegung</p>
+      <h2>Drei Zustände,<br>ein Gesichtsausdruck.</h2>
+      <p class="section-lede">Die Animation im Viewer oben wird über die Tasten aktualisiert. Wählen Sie einen Zustand — der Roboter passt seine Pose unmittelbar an.</p>
+    </div>
+
+    <div class="motion-grid">
+      <button class="motion-card is-active" data-motion="idle" type="button">
+        <span class="motion-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="7" r="2.6"/><path d="M12 9.5v4m0 0l-3 6m3-6l3 6m-6 3h6"/></svg>
+        </span>
+        <span class="motion-name">Idle</span>
+        <span class="motion-desc">Ruhige Stand-Pose mit leichtem Atemrhythmus, sanfter Kopfbewegung und langsamem Visier-Puls.</span>
+        <span class="motion-status">Aktiv</span>
+      </button>
+      <button class="motion-card" data-motion="walk" type="button">
+        <span class="motion-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2"/><path d="M13 6.5l-2.5 5 2 3-1 5m3.5-8l3 2.5 1.5 4M10.5 11.5l-3.5 1.5-2 3"/></svg>
+        </span>
+        <span class="motion-name">Gehen</span>
+        <span class="motion-desc">Kontrollierter Gangrhythmus mit gegenläufigen Armbewegungen und festem Stand — keine unsicheren Hubbewegungen.</span>
+        <span class="motion-status">Bereit</span>
+      </button>
+      <button class="motion-card" data-motion="wave" type="button">
+        <span class="motion-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="2.4"/><path d="M12 11.5v3.5m0 0l-3 5m3-5l3 5m-2-8.5l5.5-3.5m-5 4l-5 3.5"/></svg>
+        </span>
+        <span class="motion-name">Winken</span>
+        <span class="motion-desc">Sanfte Handbewegung mit lehrbaren Griffen — gedacht für Begrüßung, Eskort und Präsentation.</span>
+        <span class="motion-status">Bereit</span>
+      </button>
+    </div>
+
+    <p class="motion-hint" id="motion-hint" hidden>Animation angewählt — schauen Sie in den Viewer oben.</p>
+  </section>
+
+  <!-- ============ KONTAKT ============ -->
+  <section class="section" id="kontakt">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Projektanfrage,<br>ein Termin, ein Signal.</h2>
+        <p class="section-lede">Sie interessieren sich für den H-2 «Astrid»? Schreiben Sie kurz, wo er zum Einsatz kommen soll. Alle Angaben sind fiktiv, das Formular läuft im Demo-Modus.</p>
+        <ul class="contact-lines">
+          <li><span>Adresse</span><strong>HELION Robotik AG — Musterstraße 12, 20354 Hamburg</strong></li>
+          <li><span>E-Mail</span><strong>kontakt@helion-fiktiv.de</strong></li>
+          <li><span>Telefon</span><strong>+49 (0)40 00000000</strong></li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Max Mustermann" required>
+            <em class="field-error" id="e-name">Bitte geben Sie Ihren Namen an.</em>
+          </label>
+          <label class="field">
+            <span>E-Mail</span>
+            <input type="email" id="f-email" name="email" autocomplete="email" placeholder="max@firma.de" required>
+            <em class="field-error" id="e-email">Bitte geben Sie eine gültige E-Mail-Adresse an.</em>
+          </label>
+        </div>
+        <label class="field">
+          <span>Nachricht</span>
+          <textarea id="f-msg" name="message" rows="5" placeholder="Worum geht es? Einsatzzweck, Zeitraum, Wunschleistung …" required></textarea>
+          <em class="field-error" id="e-msg">Bitte schreiben Sie kurz, worum es geht.</em>
+        </label>
+        <button class="btn btn-primary" type="submit">Nachricht senden</button>
+        <p class="form-note">Nur Demo — es wird keine echte Nachricht versendet.</p>
+        <div class="form-success" id="form-success" hidden>
+          <strong>Vielen Dank.</strong>
+          <span>Ihre Demo-Anfrage wurde angenommen.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">HELION Robotik</span>
+    <p>© 2025 HELION Robotik — fiktive Marke und Konzeptseite. Keine realen Produkte oder Daten.</p>
+    <a href="#top">Nach oben ↑</a>
+  </div>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

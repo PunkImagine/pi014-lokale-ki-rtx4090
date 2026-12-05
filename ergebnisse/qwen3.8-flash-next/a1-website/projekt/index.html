@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics</title>
+<meta name="description" content="Novum T-9: humanoides Arbeitssystem aus Werkstrasse 4. Antrieb, Motion-Stack, Gangarten und Einsatzfelder. Alle Angaben sind fiktiv.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>
+  window.addEventListener('error', function (e) {
+    console.warn('ERRHOOK ' + e.message + ' @ ' + (e.filename || '?') + ':' + e.lineno + ':' + e.colno +
+      (e.error && e.error.stack ? ' | ' + String(e.error.stack).split('\n').slice(0, 4).join(' <- ') : ''));
+  });
+  document.documentElement.classList.add('js');
+</script>
+
+<header class="topbar">
+  <a class="brand" href="#uebersicht">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2 29 9v14L16 30 3 23V9Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16 9v14M11 11.5v9M21 11.5v9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+    <span class="brand-name">Novum<em>Robotics</em></span>
+  </a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#uebersicht" class="navlink"><span class="idx">00</span><span>Übersicht</span></a>
+    <a href="#technik"  class="navlink"><span class="idx">01</span><span>Technik</span></a>
+    <a href="#bewegung" class="navlink"><span class="idx">02</span><span>Bewegung</span></a>
+    <a href="#einsatz"  class="navlink"><span class="idx">03</span><span>Einsatz</span></a>
+    <a href="#kontakt"  class="navlink"><span class="idx">04</span><span>Kontakt</span></a>
+  </nav>
+  <a class="btn btn-ghost topcta" href="#kontakt">Kontakt aufnehmen</a>
+</header>
+
+<div class="stage" id="stage">
+  <div class="stage-glow" aria-hidden="true"></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+  <div class="stage-hud" aria-hidden="true">
+    <div class="hud-row"><span>Modell</span><b>NOVUM&nbsp;T-9</b></div>
+    <div class="hud-row"><span>Gangart</span><b id="hud-mode">Idle</b></div>
+    <div class="hud-row"><span>Kamera</span><b id="hud-cam">Az 0° · El 7°</b></div>
+    <div class="hud-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="stage-hint" id="hint">Ziehen zum Drehen · Scrollen zum Zoomen</div>
+</div>
+
+<main class="wrap">
+
+  <section id="uebersicht" class="sec sec-hero" data-anim="idle" data-cam="5.1|1.16">
+    <p class="eyebrow"><span class="dot"></span>Serie T · Generation 4 · Humanoides Arbeitssystem</p>
+    <h1 class="h-display">T-9</h1>
+    <p class="claim">Bewegung braucht Verstehen.</p>
+    <p class="lead">
+      Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er greift, geht und wartet
+      in Schichten, die niemand übernehmen will — leise, vorhersehbar und ohne Absperrung.
+      Jeder seiner 42 Antriebe wird 400&nbsp;Mal pro Sekunde nachgeregelt.
+    </p>
+    <ul class="ticker" aria-label="Kennzahlen (fiktiv)">
+      <li><b>1,78</b><span>m Höhe</span></li>
+      <li><b>62</b><span>kg Masse</span></li>
+      <li><b>42</b><span>Freiheitsgrade</span></li>
+      <li><b>8,5</b><span>h Akku</span></li>
+    </ul>
+    <div class="hero-card panel">
+      <div class="hc-top"><span>Werkstatus · Einheit 04</span><i class="led"></i></div>
+      <div class="hc-rows">
+        <div class="hc-row"><span>Akkustand</span><i class="bar"><b style="width:86%"></b></i><em>86&nbsp;%</em></div>
+        <div class="hc-row"><span>Gelenkteperatur</span><i class="bar"><b style="width:41%"></b></i><em>41&nbsp;°C</em></div>
+        <div class="hc-row"><span>Drehmoment rechts</span><i class="bar"><b style="width:63%"></b></i><em>63&nbsp;Nm</em></div>
+        <div class="hc-row"><span>Schrittfrequenz</span><i class="bar"><b style="width:54%"></b></i><em>0,96&nbsp;Hz</em></div>
+      </div>
+      <p class="hc-note">Telemetriebeispiel — fiktive Demonstrationswerte, kein realer Messlauf.</p>
+    </div>
+
+    <a class="scroll-hint" href="#technik"><span>Abwärts</span><i></i></a>
+  </section>
+
+  <section id="technik" class="sec" data-anim="calibrate" data-cam="4.15|1.34">
+    <p class="eyebrow"><span class="dot"></span>01 — Technik</p>
+    <h2 class="h2">Aufgebaut wie ein Werkzeug,<br>abgestimmt wie ein Instrument.</h2>
+    <p class="lead">
+      Der Rahmen ist eine geschmiedete Aluminiummonocoque. An ihr sitzen zwölf
+      Wellgetriebe-Aktoren, jeweils mit proprioaktivem Geber. Kein Teil endet im Leeren:
+      Jede Verbindung ist geführt, gelagert und auf Lebensdauer gerechnet.
+    </p>
+    <dl class="spec">
+      <div><dt>Baugruppe</dt><dd><span>Monocoque 6082-T6, kaltgeschmiedet</span></dd></div>
+      <div><dt>Aktoren</dt><dd><span>42 × Wellgetriebe, proprioaktiv</span></dd></div>
+      <div><dt>Hüfte / Knie</dt><dd><span>320 Nm / 210 Nm Spitze</span></dd></div>
+      <div><dt>Handgelenk</dt><dd><span>7 Freiheitsgrade, 12 Nm</span></dd></div>
+      <div><dt>Traglast je Arm</dt><dd><span>18 kg bei 0,6 m Hebel</span></dd></div>
+      <div><dt>Rechenlast</dt><dd><span>400 Hz Regelring, 2,1 kW</span></dd></div>
+      <div><dt>Energie</dt><dd><span>Wechselakku 1,6 kWh, Tausch in 40 s</span></dd></div>
+      <div><dt>Lautstärke</dt><dd><span>54 dB(A) im Gehen</span></dd></div>
+      <div><dt>Schutzhaut</dt><dd><span>Weichschaum, ISO 13849 Kat. 3</span></dd></div>
+      <div><dt>Temperaturbereich</dt><dd><span>5 bis 40 °C</span></dd></div>
+      <div><dt>Maße</dt><dd><span>1,78 × 0,62 × 0,34 m</span></dd></div>
+      <div><dt>Wartung</dt><dd><span>5 000 h, Modularität je Baugruppe</span></dd></div>
+    </dl>
+    <p class="hinweis">Alle Kennwerte sind erfundene Produktwerte dieses fiktiven Modells.</p>
+  </section>
+
+  <section id="bewegung" class="sec" data-anim="walk" data-cam="6.0|1.02">
+    <p class="eyebrow"><span class="dot"></span>02 — Bewegung</p>
+    <h2 class="h2">Vier Gangarten,<br>eine Balance.</h2>
+    <p class="lead">
+      Der Motion-Stack plant jede halbe Sekunde neu. Standphasen werden vorab gesetzt,
+      darum bleibt der Gang vorhersehbar — auch für Menschen, die neben ihm stehen.
+      Gangarten lassen sich per Hand umschalten, live am Modell auf dieser Seite.
+    </p>
+
+    <div class="control" role="group" aria-label="Animation wählen">
+      <div class="seg" role="radiogroup" aria-label="Gangart">
+        <button class="chip" role="radio" aria-checked="true"  data-mode="idle">Idle</button>
+        <button class="chip" role="radio" aria-checked="false" data-mode="walk">Gehen</button>
+        <button class="chip" role="radio" aria-checked="false" data-mode="wave">Winken</button>
+        <button class="chip" role="radio" aria-checked="false" data-mode="calibrate">Kalibrieren</button>
+      </div>
+      <div class="slider">
+        <label for="tempo">Tempo</label>
+        <input id="tempo" type="range" min="40" max="150" value="100" step="1" aria-label="Tempo in Prozent">
+        <output id="tempoOut"><span id="tempo-val">100</span> %</output>
+      </div>
+      <div class="cams">
+        <button data-view="front">Vorne</button>
+        <button data-view="side">Seite</button>
+        <button data-view="top">Vogel</button>
+        <button data-view="reset">Zurücksetzen</button>
+      </div>
+    </div>
+
+    <div class="gait">
+      <div class="gait-row" data-curve="idle"><span class="gait-name">Idle</span><i class="curve curve-idle"></i><span class="gait-val">0,3&nbsp;Hz</span></div>
+      <div class="gait-row" data-curve="walk"><span class="gait-name">Gehen</span><i class="curve curve-walk"></i><span class="gait-val">0,96&nbsp;Hz</span></div>
+      <div class="gait-row" data-curve="wave"><span class="gait-name">Winken</span><i class="curve curve-wave"></i><span class="gait-val">0,55&nbsp;Hz</span></div>
+      <div class="gait-row" data-curve="calibrate"><span class="gait-name">Kalibrieren</span><i class="curve curve-cal"></i><span class="gait-val">1,20&nbsp;Hz</span></div>
+    </div>
+  </section>
+
+  <section id="einsatz" class="sec" data-anim="walk" data-cam="5.4|1.10">
+    <p class="eyebrow"><span class="dot"></span>03 — Einsatz</p>
+    <h2 class="h2">Drei Schichten,<br>ein Körper.</h2>
+    <div class="usecases">
+      <article>
+        <h3>Logistik</h3>
+        <p>Umlagern, Kommissionieren, Leergut zurückführen. Der T-9 folgt Markierungen am Boden und weicht Personen seitlich aus, ohne stehen zu bleiben.</p>
+        <p class="uc-num"><b>340</b><span>Kisten / Schicht (Erprobungswert, fiktiv)</span></p>
+      </article>
+      <article>
+        <h3>Fertigung</h3>
+        <p>Bestücken, Nachziehen, Prüfen. Kraftgrenzen sind je Werkstück hinterlegt; bei Widerstand fährt der Arm weich zurück.</p>
+        <p class="uc-num"><b>±0,4</b><span>mm Wiederholgenauigkeit (fiktiv)</span></p>
+      </article>
+      <article>
+        <h3>Service</h3>
+        <p>Leiten, informieren, Räume vorbereiten. Die Grußgeste ist bewusst deutlich: Wer den T-9 sieht, weiß, was als Nächstes passiert.</p>
+        <p class="uc-num"><b>8,5</b><span>h akkubetrieben (fiktiv)</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="kontakt" class="sec sec-contact" data-anim="wave" data-cam="5.0|1.06">
+    <p class="eyebrow"><span class="dot"></span>04 — Kontakt</p>
+    <h2 class="h2">Anfragen für<br>Vorführungen.</h2>
+    <p class="lead">
+      Wir zeigen den T-9 in unserem Werk in Suhl — inklusive Gangarten, Not-Aus-Übung
+      und einem Rundgang durch die Fertigung der Monocoque.
+    </p>
+    <form class="form" novalidate>
+      <div class="grid2">
+        <label><span>Name</span><input type="text" id="f-name" name="name" placeholder="Vor- und Nachname" autocomplete="off"></label>
+        <label><span>E-Mail</span><input type="email" id="f-mail" name="mail" placeholder="name@firma.de" autocomplete="off"></label>
+      </div>
+      <label><span>Firma</span><input type="text" name="firma" placeholder="optional" autocomplete="off"></label>
+      <label><span>Anliegen</span><textarea id="f-msg" name="msg" rows="3" placeholder="Terminfenster, Ort, Anwendungsfall"></textarea></label>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit">Anfrage senden</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="contact-meta">
+      <div><span>Werk</span><p>Novum Robotics GmbH<br>Werkstrasse 4, 98527 Suhl</p></div>
+      <div><span>Sprechtag</span><p>Mittwoch, 10 – 16 Uhr<br>nach Vereinbarung</p></div>
+      <div><span>Anfragen</span><p>vorfuehrung@novum-robotics.example<br>+49&nbsp;3681&nbsp;000&nbsp;000</p></div>
+    </div>
+    <p class="hinweis">Fiktives Unternehmen. Absenden ist eine Demonstration und versendet nichts.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Novum Robotics GmbH · Werkstrasse 4, 98527 Suhl · fiktives Unternehmen</p>
+    <p id="foot-note">Alle Zahlen, Kennwerte und Angaben auf dieser Seite sind erfunden und zeigen ein ausgedachtes Produkt.</p>
+  </footer>
+
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js" } }
+</script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>

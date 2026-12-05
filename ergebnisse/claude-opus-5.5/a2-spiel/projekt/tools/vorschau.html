@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Vorschau</title>
+<style>body{margin:0;background:#000;display:grid;grid-template-columns:960px 960px;grid-auto-rows:540px}canvas{width:960px;height:540px}</style>
+</head><body>
+<script src="../js/level.js"></script>
+<script src="../js/sim.js"></script>
+<script src="../js/render.js"></script>
+<script src="pt_data.js"></script>
+<script>
+(async function () {
+  const Sim = window.LaternSim, R = window.LaternRender;
+  const q = new URLSearchParams(location.search);
+  const times = (q.get('t') || '6,14,22,30').split(',').map(Number);
+  const seq = window.PT;
+  for (const tt of times) {
+    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; document.body.appendChild(cv);
+    const S = Sim.newState('start');
+    let el = 0;
+    outer: for (const [k, ms] of seq) {
+      const n = Sim.msToSteps(ms), keys = Sim.parseKeys(k);
+      let prev = { left: false, right: false, jump: false, enter: false };
+      for (let i = 0; i < n; i++) {
+        if (el >= tt * 1000) break outer;
+        Sim.runTask(S, keys, 1, i === 0, prev); prev = keys;
+        el += 1000 / 60;
+      }
+    }
+    R.init(cv.getContext('2d'));
+    R.onEvents([{ type: 'start' }], S);
+    R.draw(S, 1 / 60);
+  }
+})();
+</script>
+</body></html>

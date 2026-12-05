@@ -1,0 +1,352 @@
+/* FERROLUND – Produktseite ASTER
+   Farbkonzept: Graphit · Elfenbein · Messing
+   Leitschrift: Grotesk (Helvetica-Familie) */
+
+:root {
+  --nav: 76px;
+  --bg: #0e0f11;
+  --bg-2: #141518;
+  --bg-3: #1a1c20;
+  --linie: rgba(236, 231, 222, 0.11);
+  --linie-stark: rgba(236, 231, 222, 0.22);
+  --text: #ece7de;
+  --leise: #aba59b;
+  --messing: #c9a46a;
+  --messing-hell: #e0c08c;
+  --fehler: #e59a8a;
+  --schrift: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif;
+  --radius: 22px;
+  --rand-l: 120px;
+  --rand-r: 48px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { font-weight: 400; margin: 0; letter-spacing: -0.022em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--messing); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: var(--messing); color: #111; padding: 10px 16px; border-radius: 8px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--nav);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--rand-r) 0 var(--rand-l);
+  background: rgba(14, 15, 17, 0.72);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.nav.is-scrolled { border-bottom-color: var(--linie); background: var(--bg); }
+
+.marke { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.marke__zeichen { width: 22px; height: 22px; fill: var(--messing); }
+.marke__wort { font-size: 15px; font-weight: 700; letter-spacing: 0.34em; }
+
+.nav__links { list-style: none; margin: 0; padding: 0; display: flex; gap: 44px; }
+.nav__links a {
+  position: relative; text-decoration: none; font-size: 15px; color: var(--leise);
+  padding: 8px 0; transition: color 0.3s var(--ease);
+}
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--messing); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.nav__links a:hover, .nav__links a.is-active { color: var(--text); }
+.nav__links a.is-active::after { transform: scaleX(1); }
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 50px; padding: 0 26px; border-radius: 999px;
+  font-size: 15px; letter-spacing: 0.01em; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.knopf--voll { background: var(--messing); color: #15130f; font-weight: 700; }
+.knopf--voll:hover { background: var(--messing-hell); }
+.knopf--rand { border-color: var(--linie-stark); color: var(--text); background: transparent; }
+.knopf--rand:hover { border-color: var(--messing); }
+.nav__cta { height: 42px; padding: 0 20px; font-size: 14px; }
+
+/* ---------- Produktbereich mit Bühne ---------- */
+main { padding-top: var(--nav); }
+
+.produkt {
+  display: grid;
+  grid-template-columns: 640px minmax(0, 1fr);
+  column-gap: 96px;
+  padding: 0 var(--rand-r) 0 var(--rand-l);
+}
+
+
+.produkt__text .abschnitt {
+  min-height: calc(100vh - var(--nav));
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 96px 0;
+}
+
+.vorzeile {
+  font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--messing); margin-bottom: 28px;
+  display: flex; align-items: center; gap: 14px;
+}
+.vorzeile .nr { color: var(--leise); letter-spacing: 0.1em; }
+.vorzeile .nr::after { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--linie-stark); margin-left: 14px; vertical-align: middle; }
+
+h1 { font-size: 76px; line-height: 1.02; margin-bottom: 32px; }
+h2 { font-size: 50px; line-height: 1.08; margin-bottom: 24px; max-width: 15em; }
+h3 { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--messing); margin-bottom: 20px; }
+
+.einleitung { font-size: 20px; line-height: 1.6; color: var(--leise); max-width: 34em; }
+.text { font-size: 18px; color: var(--leise); max-width: 34em; }
+
+.knopfreihe { display: flex; gap: 14px; margin: 44px 0 72px; }
+
+.kennzahlen {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0;
+  border-top: 1px solid var(--linie);
+}
+.kennzahlen > div { padding: 24px 24px 0 0; }
+.kennzahlen > div + div { padding-left: 24px; border-left: 1px solid var(--linie); }
+.kennzahlen dt { font-size: 13px; color: var(--leise); letter-spacing: 0.06em; margin-bottom: 6px; }
+.kennzahlen dd { margin: 0; font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; }
+.kennzahlen dd span { font-size: 18px; color: var(--leise); }
+
+.fussnote { font-size: 13px; color: #8e897f; margin-top: 22px; }
+
+/* ---------- Bühne ---------- */
+.buehne {
+  position: sticky;
+  top: calc(var(--nav) + 20px);
+  height: calc(100vh - var(--nav) - 40px);
+  margin: 20px 0;
+  align-self: start;
+  display: flex; flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--linie);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(201, 164, 106, 0.10), transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 45%, #202228 0%, #15161a 55%, #0f1013 100%);
+}
+.buehne__canvas { position: relative; flex: 1; min-height: 0; cursor: grab; }
+.buehne__canvas.is-dragging { cursor: grabbing; }
+.buehne__canvas canvas { display: block; }
+
+.buehne__leiste {
+  flex: 0 0 76px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 26px;
+  border-top: 1px solid var(--linie);
+  background: rgba(14, 15, 17, 0.55);
+  font-size: 14px;
+}
+.leiste__gruppe { display: flex; align-items: center; gap: 14px; }
+.leiste__gruppe:last-child { justify-content: flex-end; }
+.leiste__mitte { gap: 10px; }
+.leiste__label { color: var(--leise); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.leiste__wert { color: var(--text); min-width: 70px; }
+.leiste__hinweis { color: var(--leise); font-size: 13px; margin-right: 6px; }
+
+.farben { display: flex; gap: 8px; }
+.farbe {
+  width: 24px; height: 24px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 0 var(--messing);
+  transition: box-shadow 0.3s var(--ease);
+}
+.farbe[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 3.5px var(--messing); }
+.farbe--elfenbein { background: #e7e2d8; }
+.farbe--graphit { background: #3a3d42; }
+.farbe--salbei { background: #a3ae9c; }
+
+.icon-knopf {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--linie-stark); color: var(--text); font-size: 13px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.icon-knopf svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon-knopf:hover { border-color: var(--messing); }
+.icon-knopf[aria-pressed="true"] { background: rgba(201, 164, 106, 0.14); border-color: var(--messing); }
+
+/* ---------- Technik: Bauteile ---------- */
+.bauteile { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--linie); }
+.bauteil {
+  width: 100%; display: grid; grid-template-columns: 52px 1fr 28px; gap: 8px; align-items: start;
+  text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--linie);
+  padding: 26px 8px 26px 0; cursor: pointer; position: relative;
+  transition: background 0.35s var(--ease);
+}
+.bauteil::before {
+  content: ""; position: absolute; left: -24px; top: 26px; bottom: 26px; width: 2px;
+  background: var(--messing); transform: scaleY(0); transition: transform 0.4s var(--ease);
+}
+.bauteil:hover { background: rgba(236, 231, 222, 0.025); }
+.bauteil[aria-pressed="true"]::before { transform: scaleY(1); }
+.bauteil__nr { font-size: 13px; color: var(--leise); padding-top: 6px; letter-spacing: 0.08em; }
+.bauteil__titel { display: block; font-size: 24px; letter-spacing: -0.01em; margin-bottom: 4px; transition: color 0.3s var(--ease); }
+.bauteil[aria-pressed="true"] .bauteil__titel { color: var(--messing-hell); }
+.bauteil__text {
+  display: block; font-size: 16px; color: var(--leise); line-height: 1.55;
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height 0.5s var(--ease), opacity 0.4s var(--ease), margin 0.4s var(--ease);
+}
+.bauteil[aria-pressed="true"] .bauteil__text,
+.bauteil:hover .bauteil__text { max-height: 120px; opacity: 1; margin-top: 8px; }
+.bauteil__pfeil {
+  width: 12px; height: 12px; margin-top: 12px;
+  border-right: 1.5px solid var(--leise); border-bottom: 1.5px solid var(--leise);
+  transform: rotate(-45deg); transition: transform 0.4s var(--ease), border-color 0.3s;
+}
+.bauteil[aria-pressed="true"] .bauteil__pfeil { transform: rotate(45deg); border-color: var(--messing); }
+
+/* ---------- Bewegung: Modi ---------- */
+.modi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+.modus {
+  position: relative; text-align: left; cursor: pointer;
+  padding: 24px 24px 22px; border-radius: 16px;
+  background: var(--bg-2); border: 1px solid var(--linie);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+.modus:hover { border-color: var(--linie-stark); }
+.modus[aria-pressed="true"] { border-color: var(--messing); background: #1b1913; }
+.modus__taste {
+  position: absolute; right: 18px; top: 18px;
+  width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--linie-stark);
+  display: grid; place-items: center; font-size: 12px; color: var(--leise);
+}
+.modus[aria-pressed="true"] .modus__taste { border-color: var(--messing); color: var(--messing); }
+.modus__titel { font-size: 22px; }
+.modus__text { font-size: 14px; color: var(--leise); line-height: 1.45; padding-right: 20px; }
+
+.tempo { display: flex; align-items: center; gap: 18px; margin-top: 32px; font-size: 14px; color: var(--leise); }
+.tempo label { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
+.tempo output { color: var(--text); min-width: 52px; }
+.tempo input[type="range"] { flex: 0 1 260px; accent-color: var(--messing); }
+
+/* ---------- Breite Abschnitte ---------- */
+.abschnitt--breit { padding: 150px var(--rand-r) 150px var(--rand-l); }
+.abschnitt--hell { background: var(--bg-2); border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+
+.breit__kopf { display: grid; grid-template-columns: 1fr 520px; gap: 96px; align-items: end; margin-bottom: 80px; }
+.breit__kopf h2 { margin-bottom: 0; }
+.hinweis-fiktiv {
+  font-size: 15px; color: var(--leise); line-height: 1.6;
+  padding: 18px 22px; border-left: 2px solid var(--messing); background: rgba(201, 164, 106, 0.05);
+}
+.hinweis-fiktiv strong { color: var(--text); font-weight: 700; }
+
+.datenraster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; }
+.datengruppe dl { margin: 0; border-top: 1px solid var(--linie-stark); }
+.datengruppe dl > div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--linie);
+}
+.datengruppe dt { color: var(--leise); font-size: 15px; }
+.datengruppe dd { margin: 0; font-size: 15px; text-align: right; }
+
+/* ---------- Einsatz ---------- */
+.einsatz__raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 80px; }
+.einsatz__karte { border-top: 1px solid var(--linie-stark); padding-top: 36px; }
+.einsatz__icon { width: 44px; height: 44px; fill: none; stroke: var(--messing); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 28px; }
+.einsatz__karte h3 { font-size: 26px; letter-spacing: -0.01em; text-transform: none; color: var(--text); margin-bottom: 14px; }
+.einsatz__karte p { color: var(--leise); font-size: 17px; max-width: 30em; }
+.einsatz__karte .einsatz__fakt { margin-top: 28px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leise); }
+.einsatz__karte .einsatz__fakt b { color: var(--text); font-weight: 400; letter-spacing: 0.02em; text-transform: none; font-size: 15px; margin-left: 8px; }
+
+/* ---------- Kontakt ---------- */
+.kontakt { display: grid; grid-template-columns: 1fr 820px; gap: 120px; align-items: start; }
+.kontakt__liste { list-style: none; padding: 0; margin: 48px 0 0; border-top: 1px solid var(--linie); }
+.kontakt__liste li { padding: 16px 0; border-bottom: 1px solid var(--linie); font-size: 16px; display: grid; grid-template-columns: 140px 1fr; }
+.kontakt__liste span { color: var(--leise); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 3px; }
+
+.formular {
+  background: var(--bg-2); border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: 48px; display: flex; flex-direction: column; gap: 24px;
+}
+.formular__reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.feld { display: flex; flex-direction: column; gap: 8px; }
+.feld label { font-size: 14px; color: var(--leise); }
+.optional { color: #8e897f; }
+.feld input:not([type="checkbox"]), .feld select, .feld textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--linie-stark); border-radius: 12px;
+  padding: 14px 16px; font-size: 16px; color: var(--text); outline: none;
+  transition: border-color 0.3s var(--ease);
+}
+.feld textarea { resize: vertical; min-height: 120px; }
+.feld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--leise) 50%), linear-gradient(135deg, var(--leise) 50%, transparent 50%); background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
+.feld input:focus, .feld select:focus, .feld textarea:focus { border-color: var(--messing); }
+.feld__fehler { display: none; font-size: 13px; color: var(--fehler); }
+.feld.is-fehler .feld__fehler { display: block; }
+.feld.is-fehler input, .feld.is-fehler textarea { border-color: var(--fehler); }
+
+.feld--check { display: grid; grid-template-columns: 22px 1fr; gap: 6px 12px; align-items: start; }
+.feld--check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--messing); }
+.feld--check label { font-size: 14px; line-height: 1.5; }
+.feld--check .feld__fehler { grid-column: 2; }
+
+.formular__fuss { display: flex; align-items: center; gap: 24px; margin-top: 8px; }
+.formular__fuss .fussnote { margin: 0; }
+.formular__ok {
+  padding: 16px 20px; border-radius: 12px; background: rgba(201, 164, 106, 0.1);
+  border: 1px solid rgba(201, 164, 106, 0.4); font-size: 15px;
+}
+.formular__ok strong { color: var(--messing-hell); margin-right: 6px; }
+
+/* ---------- Fuß ---------- */
+.fuss {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 40px var(--rand-r) 48px var(--rand-l);
+  border-top: 1px solid var(--linie); color: var(--leise); font-size: 14px;
+}
+.fuss__marke { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.fuss__hoch { text-decoration: none; }
+.fuss__hoch:hover { color: var(--text); }
+
+/* ---------- kleinere Desktops ---------- */
+@media (max-width: 1500px) {
+  :root { --rand-l: 64px; --rand-r: 32px; }
+  .produkt { grid-template-columns: 540px minmax(0, 1fr); column-gap: 56px; }
+  h1 { font-size: 64px; }
+  h2 { font-size: 42px; }
+  .kontakt { grid-template-columns: 1fr 1.3fr; gap: 64px; }
+  .datenraster { grid-template-columns: repeat(2, 1fr); }
+  .breit__kopf { grid-template-columns: 1fr; gap: 32px; }
+}

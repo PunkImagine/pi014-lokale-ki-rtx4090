@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sternenfänger – 2D-Plattformer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- Startbildschirm -->
+    <div class="overlay" id="screen-start">
+      <div class="panel">
+        <div class="badge">2D-PLATTFORMER</div>
+        <h1>Sternen<span>fänger</span></h1>
+        <p class="tagline">Sammle die Münzen, weiche Feinden und Spikes aus und erreiche das Sprungtor am fernen Rand!</p>
+        <div class="controls-grid">
+          <div class="ctrl"><span class="keys"><kbd>←</kbd><kbd>→</kbd> oder <kbd>A</kbd><kbd>D</kbd></span><span class="what">Laufen</span></div>
+          <div class="ctrl"><span class="keys"><kbd>Leertaste</kbd> / <kbd>↑</kbd> / <kbd>W</kbd></span><span class="what">Springen (Doppelsprung)</span></div>
+          <div class="ctrl"><span class="keys"><kbd>R</kbd></span><span class="what">Neustart</span></div>
+          <div class="ctrl"><span class="keys"><kbd>Enter</kbd></span><span class="what">Start / Weiter</span></div>
+        </div>
+        <button id="btn-start" class="btn">▶ &nbsp;Spielen</button>
+        <div class="hint">Ziel: Sprungtor am X erreichen · Münzen = 100 Punkte</div>
+      </div>
+    </div>
+
+    <!-- Gewinnbildschirm -->
+    <div class="overlay hidden" id="screen-win">
+      <div class="panel">
+        <div class="badge gold">ZIEL ERREICHT</div>
+        <h1 class="win-title">Geschafft!</h1>
+        <p class="tagline" id="win-text">Du hast das Sprungtor erreicht.</p>
+        <div class="stats" id="win-stats"></div>
+        <button id="btn-win-again" class="btn">↻ &nbsp;Nochmal spielen</button>
+        <div class="hint">Enter / R für einen Neustart</div>
+      </div>
+    </div>
+
+    <!-- Verlustbildschirm -->
+    <div class="overlay hidden" id="screen-lose">
+      <div class="panel">
+        <div class="badge red">GAME OVER</div>
+        <h1 class="lose-title">Verloren</h1>
+        <p class="tagline" id="lose-text">Dein Roboter ist ausgefallen.</p>
+        <div class="stats" id="lose-stats"></div>
+        <button id="btn-lose-again" class="btn">↻ &nbsp;Nochmal versuchen</button>
+        <div class="hint">Enter / R für einen Neustart</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

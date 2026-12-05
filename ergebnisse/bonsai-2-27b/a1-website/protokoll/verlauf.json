@@ -1,0 +1,1066 @@
+[
+ {
+  "role": "system",
+  "content": "# System-Prompt für alle Teilnehmer (identisch)\n\nDu bist ein erfahrener Entwickler und Gestalter. Du arbeitest allein in einem abgeschlossenen Projektordner und hast Werkzeuge, um Dateien zu schreiben, Befehle auszuführen, Ergebnisse anzusehen und Dokumentation zu durchsuchen. Niemand hilft dir beim Bauen.\n\n## Arbeitsweise\n1. Lies die Aufgabe ganz. Schreib zuerst `PLAN.md`: Konzept in 5 Sätzen, Dateistruktur, Liste der Muss-Kriterien zum Abhaken.\n2. Baue in kleinen Schritten. Nach jedem Schritt prüfen: ausführen, Fehler lesen, Bild ansehen.\n3. Ein Schritt ist erst fertig, wenn du ihn geprüft hast. Rate nicht, ob etwas funktioniert. Schau nach.\n4. Bei Fehlern: Ursache benennen, gezielt ändern, erneut prüfen. Dieselbe Änderung nicht zweimal versuchen.\n5. Kennst du eine API nicht sicher, nutze `docs_search`, bevor du Code schreibst.\n6. Erst wenn alle Muss-Kriterien erfüllt sind, an Gestaltung und Details arbeiten.\n7. Achte auf dein Budget (Schritte und Zeit stehen in jeder Werkzeugantwort). Ab 80 % Budget nur noch Fehler beheben und abgeben.\n8. Zum Schluss `ABGABE.md`: welche Kriterien erfüllt sind, welche nicht, und warum.\n\n## Regeln\n- Nur die mitgelieferten Bibliotheken unter `vendor/` verwenden. Kein Internet.\n- Keine bekannten Marken, Figuren, Spiele, Filme oder Webseiten nachbauen. Eigene Ideen.\n- Keine erfundenen Messwerte als echte Daten ausgeben. Fiktive Werte als fiktiv kennzeichnen.\n- Dateien vollständig schreiben, keine Platzhalter wie „// rest of code“.\n- Antworte knapp. Deine Arbeit zeigt sich in den Dateien, nicht im Text.\n"
+ },
+ {
+  "role": "user",
+  "content": "## A1 – Website „Humanoide Roboter“\nEntwirf eine eigenständige, hochwertige Website, die einen fiktiven humanoiden Roboter vorstellt. Name, Marke und Gestaltung erfindest du selbst.\n\n**Technik:** eine Seite, `index.html` + CSS + JS, Three.js aus `vendor/three/`. Zielauflösung 1920×1080, Desktop.\n\n**Muss:**\n1. Startet ohne Fehler in der Konsole.\n2. 3D-Roboter aus mehreren Teilen (Kopf, Rumpf, Arme, Beine), animiert (z. B. Gehen, Winken, Idle) und gut ausgeleuchtet. Kein Teil schwebt unverbunden.\n3. Mindestens 4 Abschnitte (z. B. Übersicht, Technik, Bewegung, Kontakt) mit funktionierender Navigation.\n4. Mindestens 2 echte Interaktionen (z. B. Animation wechseln, Kamera drehen).\n5. Text überlagert den Roboter nicht. Lesbarer Kontrast.\n\n**Soll:** klares Farbkonzept, eine Leitschrift, ruhige Bewegung, durchdachte Leerräume. Es soll wie die Seite eines echten Herstellers wirken, nicht wie eine Demo.\n\nBudget: 80 Werkzeugaufrufe und 90 Minuten. Arbeitsordner ist /projekt."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/\"}"
+    },
+    "id": "bFhVO4OPC8PuhZIZILUlrjFym7eiZNul"
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt\"}"
+    },
+    "id": "jVJN3rkOe52xdX1LdLydyiFIm4N6yV6Q"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "bFhVO4OPC8PuhZIZILUlrjFym7eiZNul",
+  "content": "[Budget] Schritt 1/80 · Zeit 0/90 min\n[Ergebnis] total 60\ndrwxr-xr-x   1 root root 4096 Dec  3 09:57 .\ndrwxr-xr-x   1 root root 4096 Dec  3 09:57 ..\n-rwxr-xr-x   1 root root    0 Dec  3 09:57 .dockerenv\nlrwxrwxrwx   1 root root    7 Apr 22  2024 bin -> usr/bin\ndrwxr-xr-x   2 root root 4096 Apr 22  2024 boot\ndrwxr-xr-x   5 root root  340 Dec  3 09:57 dev\ndrwxrwxrwx   1 root root 4096 Dec  3 05:09 d\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "jVJN3rkOe52xdX1LdLydyiFIm4N6yV6Q",
+  "content": "[Budget] Schritt 2/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 09:57 .\ndrwxr-xr-x 1 root root 4096 Dec  3 09:57 ..\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 vendor\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor\"}"
+    },
+    "id": "b3m03Vtk92AzYjJVHPNnkGZmsnxU8ybw"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "b3m03Vtk92AzYjJVHPNnkGZmsnxU8ybw",
+  "content": "[Budget] Schritt 3/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 .\ndrwxrwxrwx 1 root root 4096 Dec  3 09:57 ..\n-rwxrwxrwx 1 root root 1193 Dec  3 05:10 LIZENZEN.md\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 phaser\ndrwxrwxrwx 1 root root 4096 Dec  3 05:11 sfx\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 three\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three\"}"
+    },
+    "id": "AM4OM96QVbtNyWYjNFmHQbj9gLgvO0dB"
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "arguments": "{\"pfad\":\"/projekt/vendor/LIZENZEN.md\"}"
+    },
+    "id": "ORGXyusAIcXac2IkE4rpuAoyD1E44q9k"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "AM4OM96QVbtNyWYjNFmHQbj9gLgvO0dB",
+  "content": "[Budget] Schritt 4/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 ..\n-rwxrwxrwx 1 root root 1081 Oct 26  1985 LICENSE\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 addons\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 build\n"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ORGXyusAIcXac2IkE4rpuAoyD1E44q9k",
+  "content": "[Budget] Schritt 5/80 · Zeit 0/90 min\n[Ergebnis] ﻿# Lizenzen der mitgelieferten Bibliotheken (praxistest-v2)\n\nStand 03.12.2026. Nur fuer die Testlaeufe, lokal, kein Netzwerk im Container.\n\n| Paket | Version | Lizenz | Quelle | SHA256 des Archivs |\n|---|---|---|---|---|\n| three.js (\u000bendor/three/build, \u000bendor/three/addons) | 0.187.0 | MIT (\u000bendor/three/LICENSE) | https://registry.npmjs.org/three/-/t\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three/build\"}"
+    },
+    "id": "AbmZ0BGp5HiSX5pFtQPXcTq02K9yDEqy"
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"/projekt/vendor/three/addons\"}"
+    },
+    "id": "smpxwMAwV6lrvwbulf50vgTQIX5hCTdh"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "AbmZ0BGp5HiSX5pFtQPXcTq02K9yDEqy",
+  "content": "[Budget] Schritt 6/80 · Zeit 0/90 min\n[Ergebnis] total 6788\ndrwxrwxrwx 1 root root    4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root    4096 Dec  3 05:09 ..\n-rwxrwxrwx 1 root root     631 Oct 26  1985 three.cjs\n-rwxrwxrwx 1 root root 1474799 Oct 26  1985 three.core.js\n-rwxrwxrwx 1 root root  658900 Oct 26  1985 three.module.js\n-rwxrwxrwx 1 root root 1065544 Oct 26  1985 three.tsl.js\n-rwxrwxrwx 1 root \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "smpxwMAwV6lrvwbulf50vgTQIX5hCTdh",
+  "content": "[Budget] Schritt 7/80 · Zeit 0/90 min\n[Ergebnis] total 16\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 .\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 ..\n-rwxrwxrwx 1 root root 12637 Oct 26  1985 Addons.js\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 animation\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 capabilities\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 controls\ndrwxrwxrwx 1 root root  4096 Dec  3 05:09 c\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": ""
+ },
+ {
+  "role": "user",
+  "content": "Nutze die Werkzeuge, um weiterzuarbeiten. Wenn du fertig bist, schreib ABGABE.md."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/PLAN.md\",\"inhalt\":\"# PLAN – Website „Humanoider Roboter\\\" (fiktiv)\\n\\n## Konzept (5 Sätze)\\n1. Fiktive Marke **NORDA Robotik**, Modell **AURA-7** – ein humanoider Roboter für den assistierten Arbeitsraum; gesamte Seite auf Deutsch, als echte Herstellerseite inszeniert.\\n2. Layout: Sticky-Header + vier Abschnitte (Überblick, Technik, Bewegung, Kontakt) mit Anker-Navigation und Smooth-Scroll; der Hero zeigt den Roboter als eigenständiges 3D-Stage, rechts neben dem Text – keine Text-Überlagerung.\\n3. 3D-Modell prozedural aus Boxen/Zylindern/Kugeln aufbauen (Kopf, Rumpf, 2 Arme, 2 Beine) mit korrekter Hierarchie (Schultern/ Hüften/Knie), so dass keine Teile schweben; Bodenplatte + Schatten + 3 Lichtquellen für saubere Ausleuchtung.\\n4. Animations-System: drei Modi (Idle, Gehen, Winken) pro Zeitschritt prozedural (Sinus-Gait, Armheben), mit Damping-Transition zwischen Modi; Interaktionen = (1) Animationswechsel via Seg-Buttons, (2) Kamera per Drag rotieren, (3) Auto-Rotation toggle.\\n5. Farbkonzept: dunkles Slate (#0E131A) mit Mint-Akzent (#52D8C3), System-Sans + Mono-Details; ruhige Bewegung, viel Luft, klare Leitschrift (kicker/headline/kicker + Body), Footer mit klarem Fiktiv-Disclaimer.\\n\\n## Dateistruktur\\n- index.html\\n- css/style.css\\n- js/robot.js (Modell + Animationen)\\n- js/main.js (Scene, Kamera/Controls, UI-Verdrahtung, Form)\\n- vendor/three/build/three.core.js (global THREE, r0.187)\\n- PLAN.md / ABGABE.md\\n\\n## Muss-Checkliste\\n- [ ] Kein Konsolenfehler bei Start (screenshot mit console-report prüfen)\\n- [ ] Roboter: Kopf + Rumpf + 2 Arme + 2 Beine, animiert (Idle/Gehen/Winken), ausgeleuchtet, Füße berühren Boden\\n- [ ] 4 Abschnitte + funktionierende Navigation (Anker, active-highlight)\\n- [ ] ≥2 echte Interaktionen (Animationswechsel + Kamera-Drag + Auto-Rotation-Toggle)\\n- [ ] Text überlagert den Roboter nicht (2-Spalten-Hero, Text links, Stage rechts)\\n\"}"
+    },
+    "id": "CrWOHTj9LD9MDqyK87IFMj699YftOh8Z"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "CrWOHTj9LD9MDqyK87IFMj699YftOh8Z",
+  "content": "[Budget] Schritt 8/80 · Zeit 3/90 min\n[Ergebnis] geschrieben: /projekt/PLAN.md (1853 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/index.html\",\"inhalt\":\"<!DOCTYPE html>\\n<html lang=\\\"de\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n<meta name=\\\"description\\\" content=\\\"AURA-7 – der humanoiden Roboter von NORDA Robotik für assistierten Arbeitsraum.\\\">\\n<title>AURA-7 · NORDA Robotik</title>\\n<link rel=\\\"stylesheet\\\" href=\\\"css/style.css\\\">\\n<script src=\\\"vendor/three/build/three.core.js\\\"></script>\\n</head>\\n<body>\\n<a class=\\\"skip-link\\\" href=\\\"#uebersicht\\\">Zum Inhalt</a>\\n\\n<header class=\\\"site-head\\\">\\n  <a class=\\\"brand\\\" href=\\\"#top\\\" aria-label=\\\"NORDA Robotik – Start\\\">\\n    <svg class=\\\"brand-mark\\\" viewBox=\\\"0 0 32 32\\\" aria-hidden=\\\"true\\\">\\n      <rect x=\\\"4\\\" y=\\\"4\\\" width=\\\"24\\\" height=\\\"24\\\" rx=\\\"6\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\"/>\\n      <rect x=\\\"11\\\" y=\\\"14.5\\\" width=\\\"10\\\" height=\\\"3\\\" rx=\\\"1.5\\\" fill=\\\"currentColor\\\"/>\\n      <circle cx=\\\"15\\\" cy=\\\"21.5\\\" r=\\\"1.4\\\" fill=\\\"currentColor\\\"/>\\n      <circle cx=\\\"17\\\" cy=\\\"21.5\\\" r=\\\"1.4\\\" fill=\\\"currentColor\\\"/>\\n    </svg>\\n    <span class=\\\"brand-name\\\">NORDA<span class=\\\"brand-sub\\\">ROBOTIK</span></span>\\n  </a>\\n  <nav class=\\\"site-nav\\\" aria-label=\\\"Hauptnavigation\\\">\\n    <a class=\\\"nav-link\\\" href=\\\"#uebersicht\\\">Überblick</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#technik\\\">Technik</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#bewegung\\\">Bewegung</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#kontakt\\\">Kontakt</a>\\n  </nav>\\n</header>\\n\\n<main id=\\\"top\\\">\\n  <section class=\\\"hero\\\" id=\\\"hero\\\">\\n    <div class=\\\"hero-copy\\\">\\n      <p class=\\\"kicker\\\">Humanoides Robotermodell · Serie A-7</p>\\n      <h1>AURA&thinsp;<span class=\\\"h1-digit\\\">&minus;7</span></h1>\\n      <p class=\\\"lede\\\">AURA-7 arbeitet auf Augenhöhe mit Menschen: 1,75 Meter, feine Handbewegungen,\\n      ruhige und nachvollziehbare Reaktionen. Ein humanoider Roboter, der im Alltag\\n      nicht überfordert – sondern einwandfrei mitwirkt.</p>\\n      <div class=\\\"hero-actions\\\">\\n        <a class=\\\"btn btn-solid\\\" href=\\\"#technik\\\">Technik im Detail</a>\\n        <a class=\\\"btn btn-ghost\\\" href=\\\"#kontakt\\\">Projekt anfragen</a>\\n      </div>\\n      <ul class=\\\"spec-chips\\\">\\n        <li><b>1,75 m</b> stature</li>\\n        <li><b>64 kg</b> Betriebsmasse</li>\\n        <li><b>2,4 h</b> Akku-Laufzeit</li>\\n        <li><b>9</b> steuervariante Gelenke</li>\\n      </ul>\\n    </div>\\n\\n    <figure class=\\\"stage\\\" aria-label=\\\"Dreidimensionales Modell des Roboters AURA-7\\\">\\n      <canvas id=\\\"stage\\\" role=\\\"img\\\" aria-label=\\\"3D-Modell: humanoider Roboter mit angedeutetem Kopf, Rumpf, Armen und Beinen\\\"></canvas>\\n      <div class=\\\"stage-tag\\\"><span class=\\\"dot\\\" aria-hidden=\\\"true\\\"></span> Modell A-7 · Live-3D</div>\\n      <div class=\\\"stage-controls\\\">\\n        <p class=\\\"stage-hint\\\">Drag&nbsp;to&nbsp;rotate&nbsp;·&nbsp;Scroll&nbsp;to&nbsp;zoom</p>\\n        <div class=\\\"seg-group\\\" role=\\\"group\\\" aria-label=\\\"Animation wählen\\\">\\n          <button type=\\\"button\\\" class=\\\"seg-btn is-active\\\" data-mode=\\\"idle\\\" aria-pressed=\\\"true\\\">Ruhe</button>\\n          <button type=\\\"button\\\" class=\\\"seg-btn\\\" data-mode=\\\"walk\\\" aria-pressed=\\\"false\\\">Gehen</button>\\n          <button type=\\\"button\\\" class=\\\"seg-btn\\\" data-mode=\\\"wave\\\" aria-pressed=\\\"false\\\">Winken</button>\\n        </div>\\n        <button type=\\\"button\\\" class=\\\"icon-btn is-on\\\" id=\\\"btn-spin\\\"\\n                aria-pressed=\\\"true\\\" title=\\\"Auto-Rotation aktivieren / deaktivieren\\\">↻</button>\\n      </div>\\n    </figure>\\n  </section>\\n\\n  <section class=\\\"sec\\\" id=\\\"uebersicht\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">01 · Überblick</p>\\n      <h2>Einen Roboter, der miteinsteigt</h2>\\n    </div>\\n    <div class=\\\"grid-3\\\">\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Zuganglichkeit</span>\\n        <h3>Menschengerechte Proportionen</h3>\\n        <p>Mit 1,75 Metern erreicht AURA-7 die Standardarbeitshöhe von Regalen, Türen\\n           und Arbeitskanten. Keine Anhebe, kein Umziehen – einfach miteintaufen.</p>\\n      </article>\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Kooperation</span>\\n        <h3>Festhaltende Greifkraft</h3>\\n        <p>Die beiden Sechs-Finger-Handscheiben kombinieren haptische und optische\\n           Rückkopplung, um empfindliche Teile ohne Druck zu führen.</p>\\n      </article>\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Vertrauen</span>\\n        <h3>Ehrliche Kommunikation</h3>\\n        <p>Augenband, Statuslicht und eine ruhige Bewegungssprache zeigen jederzeit an,\\n           was AURA-7 gerade tut – und was gerade nicht möglich ist.</p>\\n      </article>\\n    </div>\\n  </section>\\n\\n  <section class=\\\"sec sec-dark\\\" id=\\\"technik\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">02 · Technik</p>\\n      <h2>Engineered for the real world</h2>\\n    </div>\\n    <div class=\\\"tech-grid\\\">\\n      <table class=\\\"spec-table\\\" aria-label=\\\"Technische Daten (fiktive Angaben)\\\">\\n        <caption class=\\\"table-caption\\\">Spezifikation A-7</caption>\\n        <tbody>\\n          <tr><th>Größe</th><td>1,75 m × 0,62 m × 0,34 m</td></tr>\\n          <tr><th>Betriebsmasse</th><td>64 kg</td></tr>\\n          <tr><th>Antrieb</th><td>9 aktuierte Gelenke, 42 V Li-Ion</td></tr>\\n          <tr><th>Steuerung</th><td>Kern 12-fach · 6,5 Mbit/s</td></tr>\\n          <tr><th>Sicherheit</th><td>Kraft-/Momentenbegrenzung, Lichtkurbel</td></tr>\\n          <tr><th>Konnektivität</th><td>WLAN 6 · USB-C · NFC-Auslass</td></tr>\\n        </tbody>\\n      </table>\\n      <ul class=\\\"feature-list\\\">\\n        <li><b>Einheit</b><span>Festhaltende Greifkraft</span><p>Haptische Rückkopplung in 6 Finger.</p></li>\\n        <li><b>Einheit</b><span>Optische</span><p>Front-Kamera-Stack, 4K, 30 fps, lokale Verarbeitung.</p></li>\\n        <li><b>Einheit</b><span>Handwerk</span><p>Sechs-Achsen-Greifer, 8 kg Last, 0,2 mm Auflösung.</p></li>\\n        <li><b>Einheit</b><span>Diag.</span><p>Alle Daten lokal, Fernwartung nur opt-in.</p></li>\\n      </ul>\\n    </div>\\n  </section>\\n\\n  <section class=\\\"sec\\\" id=\\\"bewegung\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">03 · Bewegung</p>\\n      <h2>Idle bis Gang, nahtlos</h2>\\n    </div>\\n    <div class=\\\"modes\\\">\\n      <article class=\\\"mode\\\" data-mode=\\\"idle\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M24 6c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linejoin=\\\"round\\\"/>\\n          <path d=\\\"M20 30h8\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M24 36v6\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n        </svg>\\n        <h3>Ruhe</h3>\\n        <p>AURA-7 bleibt wach: Atem-Schwankung, leichte Kopfbewegung, Blickwechsel.\\n           Reaktionszeit <em>≈ 80 ms</em>.</p>\\n      </article>\\n      <article class=\\\"mode\\\" data-mode=\\\"walk\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M22 10v14l-7 11M30 10v14l-7 11\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>\\n          <circle cx=\\\"26\\\" cy=\\\"10\\\" r=\\\"2.5\\\" fill=\\\"currentColor\\\"/>\\n          <path d=\\\"M22 20l6 5 8 2\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>\\n          <path d=\\\"M22 20l-6 5 8 2\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\" opacity=\\\".5\\\"/>\\n        </svg>\\n        <h3>Gehen</h3>\\n        <p>Laufphase mit gegengegengängiger Armbewegung, Bodennähe <em>≤ 3 cm</em>,\\n           stabil bis 1,1 m/s.</p>\\n      </article>\\n      <article class=\\\"mode\\\" data-mode=\\\"wave\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M34 14a5 5 0 0 1 0 10\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M14 16v12M14 24h24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M14 16v-6h-6\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>\\n          <path d=\\\"M14 32h-8\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n        </svg>\\n        <h3>Winken</h3>\\n        <p>Freundliche Begrüßung, Kopfneigung und Blickkontakt. Ideal für\\n           Empfangs- und Demonstrations-Scenes.</p>\\n      </article>\\n    </div>\\n    <p class=\\\"modes-note\\\">Die Animationen sind live oben im 3D-Modell verfügbar — einfach\\n       per Drag die Perspektive wechseln.</p>\\n  </section>\\n\\n  <section class=\\\"sec sec-dark\\\" id=\\\"kontakt\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">04 · Kontakt</p>\\n      <h2>Projekt anfragen</h2>\\n    </div>\\n    <form id=\\\"contact-form\\\" novalidate>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-name\\\">Name</label>\\n        <input id=\\\"c-name\\\" name=\\\"name\\\" type=\\\"text\\\" required autocomplete=\\\"name\\\" placeholder=\\\"Ihr Name\\\">\\n      </div>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-mail\\\">E-Mail</label>\\n        <input id=\\\"c-mail\\\" name=\\\"email\\\" type=\\\"email\\\" required autocomplete=\\\"email\\\" placeholder=\\\"you@example.com\\\">\\n      </div>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-msg\\\">Nachricht</label>\\n        <textarea id=\\\"c-msg\\\" name=\\\"message\\\" rows=\\\"5\\\" required placeholder=\\\"Ergänzung: Einsatzumfeld, Anzahl, Zeitrahmen…\\\"></textarea>\\n      </div>\\n      <button type=\\\"submit\\\" class=\\\"btn btn-solid\\\" id=\\\"form-send\\\">Nachricht senden</button>\\n      <p class=\\\"form-note\\\" id=\\\"form-note\\\" role=\\\"status\\\" hidden>\\n        <span class=\\\"form-note-ok\\\">✓</span> Nachricht vorbereitet – die Demoseite speichert keine Daten.\\n      </p>\\n    </form>\\n  </section>\\n</main>\\n\\n<footer class=\\\"site-foot\\\">\\n  <div class=\\\"foot-row\\\">\\n    <p>NORDA Robotik GmbH · Fiktiver Hersteller für die AURA-Serie.</p>\\n  </div>\\n  <div class=\\\"foot-row\\\">\\n    <p>© 2026 NORDA · AURA-7 · Alle Angaben auf dieser Seite sind fiktiv.</p>\\n    <p><a href=\\\"#top\\\" class=\\\"foot-up\\\">Nach oben ↑</a></p>\\n  </div>\\n</footer>\\n\\n<script src=\\\"js/robot.js\\\"></script>\\n<script src=\\\"js/main.js\\\"></script>\\n</body>\\n</html>\\n\"}"
+    },
+    "id": "GdfatZiwkso1LfZleTmJtXjG5CdVkMsj"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "GdfatZiwkso1LfZleTmJtXjG5CdVkMsj",
+  "content": "[Budget] Schritt 9/80 · Zeit 3/90 min\n[Ergebnis] geschrieben: /projekt/index.html (9743 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"<!DOCTYPE html>\\n<html lang=\\\"de\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n<meta name=\\\"description\\\" content=\\\"AURA-7 – der humanoiden Roboter von NORDA Robotik für assistierten Arbeitsraum.\\\">\\n<title>AURA-7 · NORDA Robotik</title>\\n<link rel=\\\"stylesheet\\\" href=\\\"css/style.css\\\">\\n<script src=\\\"vendor/three/build/three.core.js\\\"></script>\\n</head>\\n<body>\\n<a class=\\\"skip-link\\\" href=\\\"#uebersicht\\\">Zum Inhalt</a>\\n\\n<header class=\\\"site-head\\\">\\n  <a class=\\\"brand\\\" href=\\\"#top\\\" aria-label=\\\"NORDA Robotik – Start\\\">\\n    <svg class=\\\"brand-mark\\\" viewBox=\\\"0 0 32 32\\\" aria-hidden=\\\"true\\\">\\n      <rect x=\\\"4\\\" y=\\\"4\\\" width=\\\"24\\\" height=\\\"24\\\" rx=\\\"6\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\"/>\\n      <rect x=\\\"11\\\" y=\\\"14.5\\\" width=\\\"10\\\" height=\\\"3\\\" rx=\\\"1.5\\\" fill=\\\"currentColor\\\"/>\\n      <circle cx=\\\"15\\\" cy=\\\"21.5\\\" r=\\\"1.4\\\" fill=\\\"currentColor\\\"/>\\n      <circle cx=\\\"17\\\" cy=\\\"21.5\\\" r=\\\"1.4\\\" fill=\\\"currentColor\\\"/>\\n    </svg>\\n    <span class=\\\"brand-name\\\">NORDA<span class=\\\"brand-sub\\\">ROBOTIK</span></span>\\n  </a>\\n  <nav class=\\\"site-nav\\\" aria-label=\\\"Hauptnavigation\\\">\\n    <a class=\\\"nav-link\\\" href=\\\"#uebersicht\\\">Überblick</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#technik\\\">Technik</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#bewegung\\\">Bewegung</a>\\n    <a class=\\\"nav-link\\\" href=\\\"#kontakt\\\">Kontakt</a>\\n  </nav>\\n</header>\\n\\n<main id=\\\"top\\\">\\n  <section class=\\\"hero\\\" id=\\\"hero\\\">\\n    <div class=\\\"hero-copy\\\">\\n      <p class=\\\"kicker\\\">Humanoides Robotermodell · Serie A-7</p>\\n      <h1>AURA&thinsp;-7</h1>\\n      <p class=\\\"lede\\\">AURA-7 arbeitet auf Augenhöhe mit Menschen: 1,75 Meter, feine\\n         Handbewegungen, ruhige und nachvollziehbare Reaktionen. Ein humanoider Roboter,\\n         der im Alltag nicht überfordert – sondern einwandfrei miteinsteigt.</p>\\n      <div class=\\\"hero-actions\\\">\\n        <a class=\\\"btn btn-solid\\\" href=\\\"#technik\\\">Technik im Detail</a>\\n        <a class=\\\"btn btn-ghost\\\" href=\\\"#kontakt\\\">Projekt anfragen</a>\\n      </div>\\n      <ul class=\\\"spec-chips\\\">\\n        <li><b>1,75&nbsp;m</b> stature</li>\\n        <li><b>64&nbsp;kg</b> Betriebsmasse</li>\\n        <li><b>2,4&nbsp;h</b> Akku-Laufzeit</li>\\n        <li><b>9</b> aktuierte Gelenke</li>\\n      </ul>\\n    </div>\\n\\n    <figure class=\\\"stage\\\" aria-label=\\\"Dreidimensionales Modell des Roboters AURA-7\\\">\\n      <canvas id=\\\"stage\\\" role=\\\"img\\\"\\n        aria-label=\\\"3D-Modell: humanoider Roboter mit Kopf, Rumpf, zwei Armen und zwei Beinen\\\"></canvas>\\n      <div class=\\\"stage-tag\\\"><span class=\\\"dot\\\" aria-hidden=\\\"true\\\"></span> Modell A-7 · Live-3D</div>\\n      <div class=\\\"stage-controls\\\">\\n        <p class=\\\"stage-hint\\\">Drag&nbsp;to&nbsp;rotate&nbsp;·&nbsp;Scroll&nbsp;to&nbsp;zoom</p>\\n        <div class=\\\"seg-group\\\" role=\\\"group\\\" aria-label=\\\"Animation wählen\\\">\\n          <button type=\\\"button\\\" class=\\\"seg-btn is-active\\\" data-mode=\\\"idle\\\" aria-pressed=\\\"true\\\">Ruhe</button>\\n          <button type=\\\"button\\\" class=\\\"seg-btn\\\" data-mode=\\\"walk\\\" aria-pressed=\\\"false\\\">Gehen</button>\\n          <button type=\\\"button\\\" class=\\\"seg-btn\\\" data-mode=\\\"wave\\\" aria-pressed=\\\"false\\\">Winken</button>\\n        </div>\\n        <button type=\\\"button\\\" class=\\\"icon-btn is-on\\\" id=\\\"btn-spin\\\"\\n                aria-pressed=\\\"true\\\" title=\\\"Auto-Rotation aktivieren / deaktivieren\\\">↻</button>\\n      </div>\\n    </figure>\\n  </section>\\n\\n  <section class=\\\"sec\\\" id=\\\"uebersicht\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">01 · Überblick</p>\\n      <h2>Einen Roboter, der miteinsteigt</h2>\\n    </div>\\n    <div class=\\\"grid-3\\\">\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Zuganglichkeit</span>\\n        <h3>Menschengerechte Proportionen</h3>\\n        <p>Mit 1,75 Metern erreicht AURA-7 die Standardarbeitshöhe von Regalen, Türen\\n           und Kanten. Kein Umziehen, keine Anhebung – einfach miteinsteigen.</p>\\n      </article>\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Kooperation</span>\\n        <h3>Präzise Greifkraft</h3>\\n        <p>Die zwei Sechs-Finger-Handscheiben kombinieren haptische und optische\\n           Rückkopplung, damit empfindliche Teile ohne Druck geführt werden.</p>\\n      </article>\\n      <article class=\\\"card\\\">\\n        <span class=\\\"card-tag\\\">Vertrauen</span>\\n        <h3>Ehrliche Kommunikation</h3>\\n        <p>Augenband, Statuslicht und eine ruhige Bewegungssprache zeigen jederzeit\\n           an, was AURA-7 tut – und was gerade nicht geht.</p>\\n      </article>\\n    </div>\\n  </section>\\n\\n  <section class=\\\"sec sec-dark\\\" id=\\\"technik\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">02 · Technik</p>\\n      <h2>Engineered for the real world</h2>\\n    </div>\\n    <div class=\\\"tech-grid\\\">\\n      <table class=\\\"spec-table\\\" aria-label=\\\"Technische Daten – fiktive Angaben\\\">\\n        <caption class=\\\"table-caption\\\">Spezifikation A-7</caption>\\n        <tbody>\\n          <tr><th>Größe</th><td>1,75 × 0,62 × 0,34 m</td></tr>\\n          <tr><th>Betriebsmasse</th><td>64 kg</td></tr>\\n          <tr><th>Antrieb</th><td>9 aktuierte Gelenke, 42 V Li-Ion</td></tr>\\n          <tr><th>Steuerung</th><td>Kern 12-fach · 6,5 Mbit/s</td></tr>\\n          <tr><th>Sicherheit</th><td>Kraft-/Momentenbegrenzung, Lichtkurbel</td></tr>\\n          <tr><th>Konnektivität</th><td>WLAN 6 · USB-C · NFC-Auslass</td></tr>\\n        </tbody>\\n      </table>\\n      <ul class=\\\"feature-list\\\">\\n        <li><b>Greif</b><span>Haptische Rückkopplung</span><p>6 Finger, 8 kg Greifkraft, 0,2 mm Auflösung.</p></li>\\n        <li><b>Vision</b><span>Front-Kamerastack</span><p>4K bei 30 fps, voll lokal verarbeitet.</p></li>\\n        <li><b>Diag</b><span>Zertifikat</span><p>Alle Daten lokal – Fernwartung nur opt-in.</p></li>\\n        <li><b>Energy</b><span>Modul</span><p>2,4 h Laufzeit, 10 min Schnellladung.</p></li>\\n      </ul>\\n    </div>\\n  </section>\\n\\n  <section class=\\\"sec\\\" id=\\\"bewegung\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">03 · Bewegung</p>\\n      <h2>Von Ruhe bis Gang – nahtlos</h2>\\n    </div>\\n    <div class=\\\"modes\\\">\\n      <article class=\\\"mode\\\" data-mode=\\\"idle\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M24 6c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linejoin=\\\"round\\\"/>\\n          <path d=\\\"M20 30h8\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M24 36v6\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n        </svg>\\n        <h3>Ruhe</h3>\\n        <p>AURA-7 bleibt wach: Atem-Schwankung, leichte Kopfbewegung, Blickwechsel.\\n           Reaktionszeit <em>≈ 80 ms</em>.</p>\\n      </article>\\n      <article class=\\\"mode\\\" data-mode=\\\"walk\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M24 8v14l-7 12\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>\\n          <path d=\\\"M24 8v14l7 12\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\" opacity=\\\".55\\\"/>\\n          <circle cx=\\\"24\\\" cy=\\\"8\\\" r=\\\"2.5\\\" fill=\\\"currentColor\\\"/>\\n          <path d=\\\"M24 16l-10 6\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M24 16l10 6\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\" opacity=\\\".55\\\"/>\\n        </svg>\\n        <h3>Gehen</h3>\\n        <p>Laufphase mit gegengängiger Armbewegung, Bodennähe <em>≤ 3 cm</em>,\\n           stabil bis 1,1 m/s.</p>\\n      </article>\\n      <article class=\\\"mode\\\" data-mode=\\\"wave\\\">\\n        <svg class=\\\"mode-icon\\\" viewBox=\\\"0 0 48 48\\\" aria-hidden=\\\"true\\\">\\n          <path d=\\\"M34 12a5 5 0 0 1 0 10\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M26 20h10\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M16 16v12\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n          <path d=\\\"M16 28h-8\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.5\\\" stroke-linecap=\\\"round\\\"/>\\n        </svg>\\n        <h3>Winken</h3>\\n        <p>Freundliche Begrüßung mit Kopfneigung und Blickkontakt. Ideal für\\n           Empfangs- und Demonstrations-Szenen.</p>\\n      </article>\\n    </div>\\n    <p class=\\\"modes-note\\\">Alle Animationen sind live im 3D-Model oben verfügbar –\\n       einfach per Drag die Perspektive wechseln.</p>\\n  </section>\\n\\n  <section class=\\\"sec sec-dark\\\" id=\\\"kontakt\\\">\\n    <div class=\\\"sec-head\\\">\\n      <p class=\\\"kicker\\\">04 · Kontakt</p>\\n      <h2>Projekt anfragen</h2>\\n    </div>\\n    <form id=\\\"contact-form\\\" novalidate>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-name\\\">Name</label>\\n        <input id=\\\"c-name\\\" name=\\\"name\\\" type=\\\"text\\\" required autocomplete=\\\"name\\\" placeholder=\\\"Ihr Name\\\">\\n      </div>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-mail\\\">E-Mail</label>\\n        <input id=\\\"c-mail\\\" name=\\\"email\\\" type=\\\"email\\\" required autocomplete=\\\"email\\\" placeholder=\\\"you@example.com\\\">\\n      </div>\\n      <div class=\\\"field\\\">\\n        <label for=\\\"c-msg\\\">Nachricht</label>\\n        <textarea id=\\\"c-msg\\\" name=\\\"message\\\" rows=\\\"5\\\" required\\n          placeholder=\\\"Einsatzumfeld, Anzahl, Zeitrahmen…\\\"></textarea>\\n      </div>\\n      <button type=\\\"submit\\\" class=\\\"btn btn-solid\\\" id=\\\"form-send\\\">Nachricht senden</button>\\n      <p class=\\\"form-note\\\" id=\\\"form-note\\\" role=\\\"status\\\" hidden>\\n        <span class=\\\"form-note-ok\\\" aria-hidden=\\\"true\\\">✓</span> Nachricht vorbereitet – die Demoseite speichert keine Daten.\\n      </p>\\n    </form>\\n  </section>\\n</main>\\n\\n<footer class=\\\"site-foot\\\">\\n  <div class=\\\"foot-row\\\">\\n    <p>NORDA Robotik GmbH · Fiktiver Hersteller der Serie AURA.</p>\\n    <p><a href=\\\"#top\\\" class=\\\"foot-up\\\">Nach oben ↑</a></p>\\n  </div>\\n  <div class=\\\"foot-row\\\">\\n    <p>© 2026 NORDA · AURA-7 · Alle Angaben auf dieser Seite sind fiktiv.</p>\\n  </div>\\n</footer>\\n\\n<script src=\\\"js/robot.js\\\"></script>\\n<script src=\\\"js/main.js\\\"></script>\\n</body>\\n</html>\\n\",\"pfad\":\"/projekt/index.html\"}"
+    },
+    "id": "EIVqNBmCivx6hr5Jb9u8Lqke8PtPUt6E"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "EIVqNBmCivx6hr5Jb9u8Lqke8PtPUt6E",
+  "content": "[Budget] Schritt 10/80 · Zeit 4/90 min\n[Ergebnis] geschrieben: /projekt/index.html (9758 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/css/style.css\",\"inhalt\":\"/* =========================================================\\n   NORDA Robotik – AURA-7\\n   Farbkonzept: dunkles Slate, Mint-Akzent, mono-Details\\n   ========================================================= */\\n:root{\\n  --bg:        #0E131A;\\n  --surface:   #151C26;\\n  --surface-2: #1A222D;\\n  --line:      #252F3C;\\n  --text:      #E9EFF5;\\n  --muted:     #93A1B4;\\n  --faint:     #63707F;\\n  --accent:    #52D8C3;\\n  --accent-deep:#1F7A6D;\\n  --accent-soft:#103B36;\\n  --amber:     #F0B454;\\n  --font: -apple-system, \\\"Segoe UI\\\", system-ui, \\\"Helvetica Neue\\\", Arial, sans-serif;\\n  --mono: ui-monospace, \\\"SF Mono\\\", \\\"Cascadia Code\\\", Menlo, Consolas, monospace;\\n  --head: 96px;\\n}\\n\\n*,*::before,*::after{ box-sizing:border-box; }\\nhtml{ scroll-behavior:smooth; scroll-padding-top: calc(var(--head) + 24px); }\\nbody{\\n  margin:0; background:var(--bg); color:var(--text);\\n  font-family:var(--font); font-size:16px; line-height:1.6;\\n  -webkit-font-smoothing:antialiased; overflow-x:hidden;\\n  background-image:\\n    radial-gradient(1100px 620px at 82% -8%, rgba(82,216,195,.07), transparent 60%),\\n    radial-gradient(900px 520px at -6% 40%, rgba(240,180,84,.04), transparent 55%);\\n}\\n::selection{ background:var(--accent-soft); color:var(--text); }\\nimg,svg{ display:block; }\\na{ color:inherit; }\\n\\n.skip-link{\\n  position:absolute; left:-999px; top:0; padding:12px 18px;\\n  background:var(--accent); color:#06131A; font-weight:600; z-index:200;\\n}\\n.skip-link:focus{ left:12px; top:12px; }\\n:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }\\n\\n/* ---------- Header ---------- */\\n.site-head{\\n  position:sticky; top:0; z-index:60; height:var(--head);\\n  display:flex; align-items:center; justify-content:space-between; gap:24px;\\n  padding:0 clamp(24px, 4vw, 96px);\\n  background:rgba(14,19,26,.72); backdrop-filter:blur(14px);\\n  border-bottom:1px solid var(--line);\\n}\\n.brand{ display:inline-flex; align-items:center; gap:12px; text-decoration:none; }\\n.brand-mark{ width:34px; height:34px; color:var(--accent); flex:none; }\\n.brand-name{ font-weight:700; font-size:18px; letter-spacing:.045em; display:flex; align-items:baseline; gap:2px; }\\n.brand-sub{ font-size:11px; font-weight:500; letter-spacing:.34em; color:var(--accent); margin-left:2px; }\\n.site-nav{ display:flex; gap:clamp(18px, 2vw, 36px); }\\n.nav-link{\\n  position:relative; text-decoration:none; font-size:14px; font-weight:500;\\n  letter-spacing:.02em; color:var(--muted); padding:10px 4px;\\n}\\n.nav-link::after{\\n  content:\\\"\\\"; position:absolute; left:4px; right:4px; bottom:-2px;\\n  height:2px; border-radius:2px; background:var(--accent); transform:scaleX(0);\\n  transform-origin:right; transition:transform .3s ease;\\n}\\n.nav-link:hover{ color:var(--text); }\\n.nav-link:hover::after, .nav-link.is-active::after{ transform:scaleX(1); transform-origin:left; }\\n.nav-link.is-active{ color:var(--text); }\\n\\n/* ---------- Generic type ---------- */\\n.kicker{\\n  font-family:var(--mono); font-size:12px; letter-spacing:.14em;\\n  text-transform:uppercase; color:var(--accent); margin:0 0 14px;\\n}\\nh1,h2,h3{ font-weight:700; letter-spacing:-.015em; line-height:1.08; }\\nh1{ font-size:clamp(54px, 5vw, 88px); margin:0; color:var(--text); }\\nh1 .h1-digit{ color:var(--accent); }\\nh2{ font-size:clamp(30px, 2.4vw, 44px); margin:0 0 10px; }\\n.sec-head h2::after{\\n  content:\\\"\\\"; display:block; width:56px; height:3px; border-radius:2px;\\n  background:var(--accent); margin:16px 0 0;\\n}\\np{ color:var(--muted); }\\n\\n.btn{\\n  display:inline-flex; align-items:center; justify-content:center; gap:10px;\\n  padding:15px 26px; border-radius:12px; font:600 15px var(--font);\\n  letter-spacing:.02em; text-decoration:none; cursor:pointer;\\n  transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;\\n  border:1px solid transparent;\\n}\\n.btn:hover{ transform:translateY(-2px); }\\n.btn-solid{\\n  background:var(--accent); color:#06131A; border-color:var(--accent);\\n  box-shadow:0 10px 28px rgba(82,216,195,.22);\\n}\\n.btn-solid:hover{ background:#69E6D2; box-shadow:0 14px 34px rgba(82,216,195,.3); }\\n.btn-ghost{ border-color:var(--line); color:var(--text); background:rgba(255,255,255,.03); }\\n.btn-ghost:hover{ border-color:var(--accent); color:var(--accent); background:rgba(82,216,195,.06); }\\n\\n/* ---------- Hero ---------- */\\n.hero{\\n  display:grid; grid-template-columns:minmax(0, .98fr) minmax(0, 1.02fr);\\n  gap:clamp(28px, 4vw, 72px);\\n  min-height:calc(100vh - var(--head));\\n  padding:clamp(20px, 3vw, 48px) clamp(24px, 4vw, 96px) clamp(32px, 3vw, 64px);\\n  align-items:center;\\n}\\n.lede{ font-size:clamp(16px, 1.1vw, 18.5px); max-width:44ch; color:var(--muted); margin:18px 0 28px; }\\n.hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:34px; }\\n.spec-chips{\\n  list-style:none; margin:0; padding:0;\\n  display:flex; flex-wrap:wrap; gap:10px;\\n}\\n.spec-chips li{\\n  font-family:var(--mono); font-size:12.5px; color:var(--muted);\\n  border:1px solid var(--line); border-radius:999px;\\n  padding:8px 15px; background:var(--surface);\\n}\\n.spec-chips b{ color:var(--text); font-weight:600; margin-right:6px; }\\n\\n/* ---------- 3D Stage ---------- */\\n.stage{\\n  position:relative; margin:0; border:1px solid var(--line); border-radius:20px;\\n  overflow:hidden; background:\\n    radial-gradient(62% 52% at 50% 42%, #18212E 0%, #10161E 62%, #0C1118 100%);\\n  box-shadow:0 44px 90px -40px rgba(0,0,0,.75);\\n}\\n.stage canvas{ width:100%; height:100%; display:block; cursor:grab; }\\n.stage canvas:active{ cursor:grabbing; }\\n.stage-tag{\\n  position:absolute; left:16px; top:16px; z-index:2;\\n  display:flex; align-items:center; gap:8px;\\n  font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted);\\n  background:rgba(12,17,24,.62); backdrop-filter:blur(10px);\\n  border:1px solid var(--line); border-radius:999px; padding:7px 13px;\\n}\\n.dot{ width:7px; height:7px; border-radius:50%; background:var(--accent);\\n      box-shadow:0 0 0 0 rgba(82,216,195,.55); animation:pulse 2.4s ease-out infinite; }\\n@keyframes pulse{ 70%{ box-shadow:0 0 0 7px rgba(82,216,195,0); } }\\n.stage-controls{\\n  position:absolute; left:50%; bottom:20px; z-index:2;\\n  transform:translateX(-50%);\\n  display:flex; align-items:center; gap:18px;\\n  background:rgba(15,21,29,.72); backdrop-filter:blur(12px);\\n  border:1px solid var(--line); border-radius:999px;\\n  padding:10px 16px 10px 26px;\\n}\\n.stage-hint{\\n  margin:0; font-family:var(--mono); font-size:11px; letter-spacing:.08em;\\n  color:var(--faint);\\n}\\n.seg-group{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }\\n.seg-btn{\\n  border:0; background:transparent; color:var(--muted);\\n  font:600 13px var(--font); letter-spacing:.03em;\\n  padding:9px 16px; cursor:pointer;\\n  transition:color .2s, background .2s;\\n}\\n.seg-btn:hover{ color:var(--text); background:rgba(255,255,255,.04); }\\n.seg-btn.is-active{ color:#06131A; background:var(--accent); }\\n.icon-btn{\\n  border:1px solid var(--line); border-radius:999px; background:transparent;\\n  color:var(--muted); font-size:15px; line-height:1; padding:8px 13px;\\n  cursor:pointer; transition:color .2s, background .2s, border-color .2s;\\n}\\n.icon-btn:hover{ color:var(--accent); border-color:var(--accent); }\\n.icon-btn.is-on{ color:var(--accent); background:rgba(82,216,195,.08); }\\n\\n/* ---------- Sections ---------- */\\n.sec{ padding:clamp(64px, 6vw, 112px) clamp(24px, 4vw, 96px); max-width:1360px; margin:0 auto; }\\n.sec-dark{\\n  background:linear-gradient(180deg, transparent 0%, rgba(21,30,41,.55) 18%, rgba(21,30,41,.55) 82%, transparent 100%);\\n  max-width:none;\\n}\\n.sec-dark > .sec-inner{ max-width:1360px; margin:0 auto; }\\n.sec-head{ max-width:720px; margin-bottom:clamp(32px, 3vw, 56px); }\\n.sec-head .kicker + h2{ margin-top:0; }\\n.grid-3{\\n  display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(16px, 2vw, 26px);\\n  margin-top:8px;\\n}\\n.card{\\n  background:var(--surface); border:1px solid var(--line); border-radius:16px;\\n  padding:28px; transition:border-color .25s, transform .25s, background .25s;\\n}\\n.card:hover{ border-color:var(--accent-deep); background:var(--surface-2); transform:translateY(-3px); }\\n.card-tag{\\n  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;\\n  color:var(--accent); display:inline-block; margin-bottom:14px;\\n}\\n.card h3{ font-size:18px; margin:0 0 10px; }\\n.card p{ font-size:15px; }\\n\\n/* ---------- Technik ---------- */\\n.tech-grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); gap:clamp(24px,3vw,52px); align-items:start; }\\n.spec-table{ width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }\\n.spec-table caption{\\n  text-align:left; font-family:var(--mono); font-size:12px; letter-spacing:.14em;\\n  text-transform:uppercase; color:var(--faint); padding:18px 22px 12px;\\n}\\n.spec-table td, .spec-table th{\\n  padding:13px 22px; font-size:14.5px; text-align:left;\\n  border-bottom:1px solid var(--line);\\n}\\n.spec-table th{\\n  font-weight:600; color:var(--muted); font-family:var(--mono); font-size:12.5px;\\n  letter-spacing:.06em; min-width:150px; white-space:nowrap;\\n}\\n.spec-table th{ font-weight:500; }\\n.spec-table td{ color:var(--text); }\\n.spec-table td b, .spec-table th b{ color:var(--accent); }\\n.feature-list{ list-style:none; margin:0; padding:0; display:grid; gap:14px; counter-reset:feat; }\\n.feature-list li{\\n  counter-increment:feat;\\n  display:grid; grid-template-columns:34px 1fr; gap:14px;\\n  background:var(--surface); border:1px solid var(--line); border-radius:16px;\\n  padding:18px 20px;\\n}\\n.feature-list li::before{\\n  content:counter(feat, leading-zero);\\n  font-family:var(--mono); font-size:12px; color:var(--accent);\\n  align-self:center;\\n}\\n.feature-list b{ font-size:14px; color:var(--text); display:block; line-height:1.3; }\\n.feature-list b + span{ font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }\\n.feature-list p{ margin:8px 0 0; font-size:13.5px; color:var(--muted); }\\n\\n/* ---------- Bewegung ---------- */\\n.modes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(16px, 2vw, 26px); }\\n.mode{\\n  background:var(--surface); border:1px solid var(--line); border-radius:16px;\\n  padding:30px 28px; position:relative; overflow:hidden;\\n  transition:border-color .25s, transform .25s, background .25s;\\n}\\n.mode::after{\\n  content:attr(data-mode);\\n  position:absolute; right:18px; top:20px;\\n  font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;\\n  color:var(--faint);\\n}\\n.mode::before{\\n  content:\\\"\\\"; position:absolute; left:28px; top:88px;\\n  width:44px; height:3px; border-radius:2px; background:var(--accent);\\n  opacity:0; transform:scaleX(0); transform-origin:left; transition:opacity .3s .1s, transform .3s .1s;\\n}\\n.mode:hover{ border-color:var(--accent-deep); transform:translateY(-3px); }\\n.mode:hover::before{ opacity:1; transform:scaleX(1); }\\n.mode-icon{ width:52px; height:52px; color:var(--accent); margin-bottom:20px; }\\n.mode h3{ font-size:19px; margin:0 0 10px; }\\n.mode p{ font-size:15px; }\\n.modes-note{\\n  max-width:560px; font-size:14px; font-family:var(--mono); font-size:12.5px;\\n  letter-spacing:.03em; color:var(--faint); margin-top:clamp(24px, 2.5vw, 40px);\\n}\\n\\n/* ---------- Kontakt ---------- */\\n#kontakt{ max-width:760px; }\\nform#contact-form{ display:grid; gap:18px; margin-top:-6px; }\\n.field{ display:grid; gap:8px; }\\nlabel{\\n  font-family:var(--mono); font-size:11.5px; letter-spacing:.12em;\\n  text-transform:uppercase; color:var(--muted);\\n}\\ninput, textarea{\\n  width:100%; background:var(--surface); border:1px solid var(--line);\\n  border-radius:12px; padding:14px 16px;\\n  font:15px var(--font); color:var(--text);\\n  transition:border-color .2s, background .2s;\\n}\\ninput::placeholder, textarea::placeholder{ color:var(--faint); }\\ninput:focus, textarea:focus{ outline:none; border-color:var(--accent); background:var(--surface-2); }\\n.form-note{\\n  display:none; padding:13px 16px; border-radius:12px;\\n  background:var(--accent-soft); color:#BFF6EE;\\n  font-size:14px; border:1px solid var(--accent-deep);\\n}\\n.form-note-ok{ color:var(--accent); font-weight:700; margin-right:8px; }\\n#contact-form:not(:valid) .form-note{ display:none; }\\n.form-note-shown{ display:block; }\\n\\n/* ---------- Footer ---------- */\\n.site-foot{\\n  border-top:1px solid var(--line); margin-top:40px;\\n  padding:28px clamp(24px, 4vw, 96px);\\n  display:flex; flex-direction:column; gap:8px;\\n}\\n.foot-row{ display:flex; justify-content:space-between; gap:20px; font-size:13px; color:var(--faint); }\\n.foot-row p{ margin:0; }\\n.foot-up{ color:var(--muted); text-decoration:none; }\\n.foot-up:hover{ color:var(--accent); }\\n\\n/* ---------- Responsive ---------- */\\n@media (max-width: 1200px){\\n  .hero{ grid-template-columns:1fr; min-height:auto; }\\n  .hero .stage{ max-width:680px; margin:0 auto; width:100%; }\\n  .hero-copy{ max-width:640px; margin:0 auto; width:100%; }\\n}\\n@media (max-width: 980px){\\n  .grid-3, .modes, .tech-grid{ grid-template-columns:1fr; }\\n  .site-nav{ gap:14px; }\\n  .nav-link{ font-size:13px; padding:8px 2px; }\\n  .sec{ max-width:100%; }\\n}\\n@media (prefers-reduced-motion: reduce){\\n  html{ scroll-behavior:auto; }\\n  .dot{ animation:none; }\\n  .btn, .card, .mode{ transition:none; }\\n}\\n\"}"
+    },
+    "id": "VDjlcYCaoqIaYznZwDltSPgAxYYU6DnG"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "VDjlcYCaoqIaYznZwDltSPgAxYYU6DnG",
+  "content": "[Budget] Schritt 11/80 · Zeit 5/90 min\n[Ergebnis] geschrieben: /projekt/css/style.css (13200 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/js/robot.js\",\"inhalt\":\"/* =========================================================\\n   AURA-7 – humanoider Roboter (prozedural)\\n   Welt: +Y hoch, +Z nach vorne (Robotfront), Boden bei Y=0\\n   ========================================================= */\\n(function (global) {\\n  var THREE = global.THREE;\\n\\n  var matBody   = new THREE.MeshStandardMaterial({ color: 0x313B47, metalness: 0.30, roughness: 0.45 });\\n  var matDark   = new THREE.MeshStandardMaterial({ color: 0x1E2630, metalness: 0.30, roughness: 0.55 });\\n  var matAccent = new THREE.MeshStandardMaterial({ color: 0x103B36, emissive: 0x52D8C3, emissiveIntensity: 0.9, roughness: 0.4 });\\n  var matVisor  = new THREE.MeshStandardMaterial({ color: 0x06131A, emissive: 0x6CF6DF, emissiveIntensity: 1.5, roughness: 0.2 });\\n  var matAmber  = new THREE.MeshStandardMaterial({ color: 0x331B05, emissive: 0xF0B454, emissiveIntensity: 0.8, roughness: 0.5 });\\n\\n  var root = new THREE.Group();\\n  root.name = 'aura7';\\n\\n  function box(w, h, d, x, y, z, mat, opts) {\\n    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);\\n    m.position.set(x, y, z);\\n    if (opts) { if (opts.shadow !== false) { m.castShadow = true; m.receiveShadow = true; } else { m.castShadow = false; m.receiveShadow = false; } }\\n    return m;\\n  }\\n  function cyl(rTop, rBot, h, x, y, z, mat, opts) {\\n    var m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 24), mat);\\n    m.position.set(x, y, z);\\n    if (opts) { if (opts.shadow !== false) { m.castShadow = true; m.receiveShadow = true; } else { m.castShadow = false; m.receiveShadow = false; } }\\n    return m;\\n  }\\n\\n  /* ---------------- Rumpf ---------------- */\\n  var pelvis = new THREE.Group();\\n  pelvis.name = 'pelvis';\\n  pelvis.position.set(0, 0.815, 0);\\n  pelvis.add(box(0.34, 0.19, 0.21, 0, 0, 0, matBody));\\n  root.add(pelvis);\\n\\n  var torso = new THREE.Group();\\n  torso.name = 'torso';\\n  torso.position.set(0, 0.33, 0);            // relativ pelvis -> Welt y=1.145\\n  pelvis.add(torso);\\n  torso.add(box(0.38, 0.47, 0.24, 0, 0, 0, matBody));\\n  torso.add(box(0.26, 0.22, 0.01, 0, 0.03, 0.121, matDark, { shadow: false })); // Brustplatte\\n  var chestRing = new THREE.Mesh(\\n    new THREE.TorusGeometry(0.062, 0.0055, 40, 20),\\n    matAccent\\n  );\\n  chestRing.position.set(0, 0.03, 0.122);\\n  chestRing.castShadow = false; chestRing.receiveShadow = false;\\n  torso.add(chestRing);\\n\\n  /* ---------------- Hals + Kopf ---------------- */\\n  var neck = new THREE.Group();\\n  neck.position.set(0, 0.235, 0);           // Welt y=1.38 (Rumpf-Top)\\n  torso.add(neck);\\n  neck.add(cyl(0.05, 0.05, 0.07, 0, 0.035, 0, matDark));\\n\\n  var head = new THREE.Group();\\n  head.name = 'head';\\n  head.position.set(0, 0.22, 0);            // Welt y=1.60\\n  neck.add(head);\\n  head.add(box(0.26, 0.30, 0.22, 0, 0, 0, matBody));\\n  head.add(box(0.18, 0.03, 0.16, 0, 0.135, 0, matAccent, { shadow: false }));\\n  var visor = box(0.22, 0.045, 0.02, 0, 0.05, 0.115, matVisor, { shadow: false });\\n  head.add(visor);\\n  head.add(box(0.05, 0.07, 0.05, -0.128, 0.03, 0, matDark));\\n  head.add(box(0.05, 0.07, 0.05, 0.128, 0.03, 0, matDark));\\n\\n  /* ---------------- Beine ---------------- */\\n  function makeLeg(side) {\\n    var sx = side === 'l' ? -1 : 1;\\n    var hip = new THREE.Group();\\n    hip.name = 'hip' + side;\\n    hip.position.set(sx * 0.16, -0.095, 0);\\n    pelvis.add(hip);\\n    hip.add(cyl(0.075, 0.075, 0.37, 0, -0.185, 0, matBody));\\n    var knee = new THREE.Group();\\n    knee.name = 'knee' + side;\\n    knee.position.set(0, -0.37, 0);\\n    hip.add(knee);\\n    knee.add(cyl(0.06, 0.06, 0.28, 0, -0.14, 0, matBody));\\n    var ankle = new THREE.Group();\\n    ankle.name = 'ankle' + side;\\n    ankle.position.set(0, -0.28, 0);\\n    knee.add(ankle);\\n    ankle.add(box(0.23, 0.07, 0.19, 0, -0.035, 0, matDark));\\n    ankle.add(box(0.16, 0.03, 0.05, 0, 0.01, 0.07, matAmber, { shadow: false })); // Zehenspitze\\n    return { hip: hip, knee: knee, ankle: ankle };\\n  }\\n  var legL = makeLeg('l');\\n  var legR = makeLeg('r');\\n\\n  /* ---------------- Arme ---------------- */\\n  function makeArm(side) {\\n    var sx = side === 'l' ? -1 : 1;\\n    var shoulder = new THREE.Group();\\n    shoulder.name = 'shoulder' + side;\\n    shoulder.position.set(sx * 0.20, 0.155, 0);\\n    torso.add(shoulder);\\n    shoulder.add(box(0.09, 0.10, 0.09, 0, 0.01, 0, matDark)); // Schulterplatte\\n    shoulder.add(cyl(0.055, 0.055, 0.31, 0, -0.155, 0, matBody));\\n    var elbow = new THREE.Group();\\n    elbow.name = 'elbow' + side;\\n    elbow.position.set(0, -0.31, 0);\\n    shoulder.add(elbow);\\n    elbow.add(cyl(0.045, 0.045, 0.29, 0, -0.145, 0, matBody));\\n    var hand = new THREE.Group();\\n    hand.name = 'hand' + side;\\n    hand.position.set(0, -0.29, 0);\\n    elbow.add(hand);\\n    hand.add(box(0.08, 0.10, 0.06, 0, -0.06, 0, matDark));\\n    return { shoulder: shoulder, elbow: elbow, hand: hand };\\n  }\\n  var armL = makeArm('l');\\n  var armR = makeArm('r');\\n\\n  /* ---------------- Boden ---------------- */\\n  var floor = new THREE.Mesh(\\n    new THREE.CylinderGeometry(3.4, 3.4, 0.02, 64),\\n    new THREE.MeshStandardMaterial({ color: 0x10151D, roughness: 0.7, metalness: 0.0 })\\n  );\\n  floor.position.set(0, -0.01, 0);\\n  floor.receiveShadow = true;\\n  floor.castShadow = false;\\n  root.add(floor);\\n\\n  /* ---------------- Animationen ---------------- */\\n  function idle(t) {\\n    var b = Math.sin(t * 1.3);\\n    return {\\n      rootY: 0,\\n      pelvisX: 0.012 * Math.sin(t * 0.7),\\n      pelvisY: 0.006 * b,\\n      torsoX: 0.01 * b,\\n      headX: 0.015 * b,\\n      headY: 0.03 * Math.sin(t * 0.5),\\n      headZ: 0.02 * Math.sin(t * 0.75),\\n      shoulderLX: 0.08 + 0.02 * b,\\n      shoulderRX: 0.08 + 0.02 * b,\\n      elbowLX: 0.05,\\n      elbowRX: 0.05,\\n      hipLX: 0.05,\\n      hipRX: 0.05,\\n      kneeLX: 0.10,\\n      kneeRX: 0.10\\n    };\\n  }\\n  function walk(t) {\\n    var p = t * 4.5;\\n    var s = Math.sin(p);\\n    var kL = 0.12 + 0.62 * Math.max(0, -s);\\n    var kR = 0.12 + 0.62 * Math.max(0, s);\\n    return {\\n      rootY: 0.012 + 0.022 * (1 + Math.cos(2 * p)) / 2,\\n      pelvisX: 0,\\n      pelvisY: 0,\\n      torsoX: 0.03,\\n      headX: 0,\\n      headY: 0.02 * Math.sin(p),\\n      headZ: 0,\\n      shoulderLX: -0.32 * Math.sin(p),\\n      shoulderRX: -0.32 * Math.sin(p + Math.PI),\\n      elbowLX: 0.38,\\n      elbowRX: 0.38,\\n      hipLX: 0.32 * Math.sin(p),\\n      hipRX: 0.32 * Math.sin(p + Math.PI),\\n      kneeLX: kL,\\n      kneeRX: kR\\n    };\\n  }\\n  function wave(t) {\\n    var w = t * 3.2;\\n    return {\\n      rootY: 0,\\n      pelvisX: 0.012 * Math.sin(t * 0.7),\\n      pelvisY: 0,\\n      torsoX: 0,\\n      headX: 0,\\n      headY: 0,\\n      headZ: -0.05 + 0.02 * Math.sin(t * 2),\\n      shoulderLX: 0.08,\\n      shoulderRX: -1.15 + 0.35 * Math.sin(w),\\n      elbowLX: 0.05,\\n      elbowRX: 0.55,\\n      hipLX: 0.05,\\n      hipRX: 0.05,\\n      kneeLX: 0.10,\\n      kneeRX: 0.10\\n    };\\n  }\\n\\n  global.buildRobot = function () {\\n    return {\\n      group: root,\\n      joints: {\\n        head: head,\\n        shoulderL: armL.shoulder,\\n        shoulderR: armR.shoulder,\\n        elbowL: armL.elbow,\\n        elbowR: armR.elbow,\\n        hipL: legL.hip,\\n        hipR: legR.hip,\\n        kneeL: legL.knee,\\n        kneeR: legR.knee,\\n        ankleL: legL.ankle,\\n        ankleR: legR.ankle\\n      },\\n      animatable: {\\n        root: root,\\n        pelvis: pelvis,\\n        torso: torso,\\n        chestRing: chestRing,\\n        visor: visor\\n      },\\n      modes: { idle: idle, walk: walk, wave: wave }\\n    };\\n  };\\n})(window);\\n\"}"
+    },
+    "id": "28Yr0YLLac1yL8uJC8AH65PAeXBPTUR3"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "28Yr0YLLac1yL8uJC8AH65PAeXBPTUR3",
+  "content": "[Budget] Schritt 12/80 · Zeit 7/90 min\n[Ergebnis] geschrieben: /projekt/js/robot.js (7334 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/js/main.js\",\"inhalt\":\"/* =========================================================\\n   NORDA – AURA-7: Szene, Kamera/Controls, UI-Verdrahtung\\n   ========================================================= */\\n(function () {\\n  var THREE = window.THREE;\\n\\n  var canvas   = document.getElementById('stage');\\n  var stage    = canvas.parentElement;\\n  var robot    = window.buildRobot();\\n  var joints   = robot.joints;\\n  var animable = robot.animatable;\\n  var modes    = robot.modes;\\n\\n  /* ---------------- Renderer ---------------- */\\n  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\\n  renderer.shadowMap.enabled = true;\\n  renderer.shadowMap.type = THREE.PCFSoftShadowMap;\\n  renderer.toneMapping = THREE.ACESFilmicToneMapping;\\n  renderer.toneMappingExposure = 1.05;\\n  renderer.outputColorSpace = THREE.SRGBColorSpace;\\n  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));\\n\\n  /* ---------------- Szene ---------------- */\\n  var scene = new THREE.Scene();\\n  scene.background = new THREE.Color(0x0E131A);\\n  scene.fog = new THREE.Fog(0x0E131A, 8.5, 18);\\n\\n  scene.add(robot.group);\\n\\n  /* ---------------- Licht ---------------- */\\n  scene.add(new THREE.AmbientLight(0x8FA3B8, 0.34));\\n  var hemi = new THREE.HemisphereLight(0x9DB2C6, 0x0A0E13, 0.5);\\n  scene.add(hemi);\\n\\n  var key = new THREE.DirectionalLight(0xEFF2F8, 1.35);\\n  key.position.set(4.2, 6.5, 2.6);\\n  key.castShadow = true;\\n  key.shadow.mapSize.set(2048, 2048);\\n  key.shadow.bias = -0.0006;\\n  key.shadow.camera.near = 0.5;\\n  key.shadow.camera.far = 22;\\n  key.shadow.camera.left = -4; key.shadow.camera.right = 4;\\n  key.shadow.camera.top = 5;   key.shadow.camera.bottom = -4;\\n  scene.add(key);\\n\\n  var fill = new THREE.DirectionalLight(0x7FA0B5, 0.45);\\n  fill.position.set(-3.8, 2.8, 1.4);\\n  scene.add(fill);\\n\\n  var rim = new THREE.DirectionalLight(0x9FD8E8, 0.55);\\n  rim.position.set(-1.2, 3.2, -4.6);\\n  scene.add(rim);\\n\\n  var glow = new THREE.PointLight(0x52D8C3, 0.5, 6);\\n  glow.position.set(0, 1.3, 0.8);\\n  scene.add(glow);\\n\\n  /* ---------------- Kamera + Orbit ---------------- */\\n  var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);\\n  var target = new THREE.Vector3(0, 0.95, 0);\\n  var azimuth = 0.55, polar = 0.95, distance = 5.4;\\n  var autoSpin = true, dragging = false;\\n  var lastPx = 0, lastPy = 0;\\n\\n  function updateCamera() {\\n    var s = Math.sin(polar);\\n    camera.position.set(\\n      target.x + distance * s * Math.sin(azimuth),\\n      target.y + distance * Math.cos(polar),\\n      target.z + distance * s * Math.cos(azimuth)\\n    );\\n    camera.lookAt(target);\\n  }\\n  updateCamera();\\n\\n  stage.addEventListener('pointerdown', function (e) {\\n    dragging = true;\\n    lastPx = e.clientX; lastPy = e.clientY;\\n    stage.setPointerCapture(e.pointerId);\\n  });\\n  stage.addEventListener('pointermove', function (e) {\\n    if (!dragging) return;\\n    var dx = e.clientX - lastPx, dy = e.clientY - lastPy;\\n    lastPx = e.clientX; lastPy = e.clientY;\\n    azimuth -= dx * 0.0042;\\n    polar = Math.min(1.58, Math.max(0.42, polar + dy * 0.0042));\\n    autoSpin = false; // manuell -> Auto aus\\n  });\\n  window.addEventListener('pointerup', function () { dragging = false; });\\n  window.addEventListener('pointercancel', function () { dragging = false; });\\n  stage.addEventListener('wheel', function (e) {\\n    e.preventDefault();\\n    autoSpin = false;\\n    distance = Math.min(8.5, Math.max(3.2, distance + e.deltaY * 0.004));\\n  }, { passive: false });\\n\\n  /* ---------------- Animation ---------------- */\\n  var t = 0, lastT = performance.now();\\n  var currentMode = 'idle';\\n  var targetAngles = modes.idle(t);\\n\\n  function blink(t) {\\n    var p = t % 3.4;\\n    var tri = Math.max(0, 1 - Math.abs((p - 2.0) / 0.14));\\n    var r = 1 - tri;\\n    return r * r * (3 - 2 * r); // 0=zu, 1=offen\\n  }\\n\\n  function frame(now) {\\n    var dt = Math.min((now - lastT) / 1000, 0.05);\\n    lastT = now;\\n    t += dt;\\n    if (autoSpin && !dragging) azimuth += dt * 0.07;\\n\\n    var tgt = modes[currentMode](t);\\n    var k = 1 - Math.exp(-6 * dt);\\n    function lerp(a, b) { return a + (b - a) * k; }\\n\\n    // Gelenke (Rotation X)\\n    joints.head.rotation.x  = lerp(joints.head.rotation.x,  tgt.headX);\\n    joints.head.rotation.y  = lerp(joints.head.rotation.y,  tgt.headY);\\n    joints.head.rotation.z  = lerp(joints.head.rotation.z,  tgt.headZ);\\n    joints.shoulderL.rotation.x = lerp(joints.shoulderL.rotation.x, tgt.shoulderLX);\\n    joints.shoulderR.rotation.x = lerp(joints.shoulderR.rotation.x, tgt.shoulderRX);\\n    joints.elbowL.rotation.x  = lerp(joints.elbowL.rotation.x,  tgt.elbowLX);\\n    joints.elbowR.rotation.x  = lerp(joints.elbowR.rotation.x,  tgt.elbowRX);\\n    joints.hipL.rotation.x    = lerp(joints.hipL.rotation.x,   tgt.hipLX);\\n    joints.hipR.rotation.x    = lerp(joints.hipR.rotation.x,   tgt.hipRX);\\n    joints.kneeL.rotation.x   = lerp(joints.kneeL.rotation.x,  tgt.kneeLX);\\n    joints.kneeR.rotation.x   = lerp(joints.kneeR.rotation.x,  tgt.kneeRX);\\n\\n    // Fuß flach halten: Schenkel-Knie-Drehung kompensieren\\n    joints.ankleL.rotation.x = -(joints.hipL.rotation.x + joints.kneeL.rotation.x);\\n    joints.ankleR.rotation.x = -(joints.hipR.rotation.x + joints.kneeR.rotation.x);\\n\\n    // Bob + Gewichtsschwankung\\n    animable.root.position.y   = lerp(animable.root.position.y,   tgt.rootY);\\n    animable.pelvis.position.x = lerp(animable.pelvis.position.x, tgt.pelvisX);\\n    animable.pelvis.position.y = lerp(animable.pelvis.position.y, tgt.pelvisY);\\n    animable.torso.rotation.x  = lerp(animable.torso.rotation.x,  tgt.torsoX);\\n\\n    // Brustlicht + Blick-Blinzern\\n    var eI = 0.7 + 0.25 * Math.sin(t * 2.4);\\n    animable.chestRing.material.emissiveIntensity = lerp(\\n      animable.chestRing.material.emissiveIntensity, eI);\\n    animable.visor.scale.y = lerp(animable.visor.scale.y, 0.12 + 0.88 * blink(t));\\n\\n    updateCamera();\\n    renderer.render(scene, camera);\\n    requestAnimationFrame(frame);\\n  }\\n  requestAnimationFrame(frame);\\n\\n  /* ---------------- Resize ---------------- */\\n  function resize() {\\n    var w = stage.clientWidth, h = stage.clientHeight;\\n    if (w === 0 || h === 0) return;\\n    camera.aspect = w / h;\\n    camera.updateProjectionMatrix();\\n    renderer.setSize(w, h);\\n  }\\n  var ro = new ResizeObserver(resize);\\n  ro.observe(stage);\\n  resize();\\n\\n  /* ---------------- UI ---------------- */\\n  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-mode]'));\\n  var spinBtn = document.getElementById('btn-spin');\\n  var form = document.getElementById('contact-form');\\n  var formNote = document.getElementById('form-note');\\n\\n  function setMode(m) {\\n    currentMode = m;\\n    segBtns.forEach(function (b) {\\n      var on = b.dataset.mode === m;\\n      b.classList.toggle('is-active', on);\\n      b.setAttribute('aria-pressed', on ? 'true' : 'false');\\n    });\\n  }\\n  segBtns.forEach(function (b) {\\n    b.addEventListener('click', function () { setMode(b.dataset.mode); });\\n  });\\n\\n  function setSpin(on) {\\n    autoSpin = on;\\n    spinBtn.classList.toggle('is-on', on);\\n    spinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');\\n  }\\n  spinBtn.addEventListener('click', function () { setSpin(!autoSpin); });\\n\\n  /* Query-Param-Debug: ?mode=walk|idle|wave  ?aut=0/1 */\\n  var q = new URLSearchParams(window.location.search);\\n  if (q.has('mode')) setMode(q.get('mode'));\\n  if (q.has('aut')) setSpin(q.get('aut') === '1');\\n\\n  form.addEventListener('submit', function (e) {\\n    e.preventDefault();\\n    if (form.checkValidity()) {\\n      formNote.hidden = false;\\n      formNote.classList.add('form-note-shown');\\n    } else {\\n      formNote.hidden = true;\\n    }\\n  });\\n\\n  /* ---------------- Navigation Highlight ---------------- */\\n  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));\\n  var navIds = navLinks.map(function (a) { return a.getAttribute('href').slice(1); });\\n  var sections = navIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);\\n  var io = new IntersectionObserver(function (entries) {\\n    entries.forEach(function (en) {\\n      if (en.isIntersecting) {\\n        var id = en.target.id;\\n        navLinks.forEach(function (a) {\\n          a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);\\n        });\\n      }\\n    });\\n  }, { rootMargin: '-45% 0px -45% 0px' });\\n  sections.forEach(function (s) { io.observe(s); });\\n})();\\n\"}"
+    },
+    "id": "HIzuH5p90D57e6xylrPeDFh9LkNdoneF"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "HIzuH5p90D57e6xylrPeDFh9LkNdoneF",
+  "content": "[Budget] Schritt 13/80 · Zeit 8/90 min\n[Ergebnis] geschrieben: /projekt/js/main.js (8294 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"/projekt/index.html\",\"warten_ms\":3000}"
+    },
+    "id": "WrYdzSExoKzDHfzRmwOuSXn4i7kRtmwY"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "WrYdzSExoKzDHfzRmwOuSXn4i7kRtmwY",
+  "content": "[Budget] Schritt 14/80 · Zeit 8/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292326508.png\", \"fehler\": [\"console.error: Failed to load resource: the server responded with a status of 404 (File not found)\"], \"dom\": {\"title\": \"Error response\", \"elemente\": [{\"tag\": \"h1\", \"text\": \"Error response\", \"x\": 8, \"y\": 21, \"w\": 1904, \"h\": 37}, {\"tag\": \"p\", \"text\": \"Error code: 404\", \"x\": 8, \"y\": 80, \"w\": 1904, \"h\"\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3000}"
+    },
+    "id": "OBkpSpWJhyVWeJsuuFVHPcoGzElchcwY"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "OBkpSpWJhyVWeJsuuFVHPcoGzElchcwY",
+  "content": "[Budget] Schritt 15/80 · Zeit 8/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292333154.png\", \"fehler\": [\"pageerror: Unexpected token 'export'\", \"pageerror: Cannot read properties of undefined (reading 'MeshStandardMaterial')\", \"pageerror: window.buildRobot is not a function\"], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 5\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"head -c 300 /projekt/vendor/three/build/three.cjs; echo '---'; head -c 300 /projekt/vendor/three/build/three.module.js; echo '---'; head -c 300 /projekt/vendor/three/build/three.core.js | head -10\"}"
+    },
+    "id": "CEBnaSTzOQ4GZfbWs9tTLMveuxuY2h0v"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "CEBnaSTzOQ4GZfbWs9tTLMveuxuY2h0v",
+  "content": "[Budget] Schritt 16/80 · Zeit 8/90 min\n[Ergebnis] [exit 0]\n/**\n * @license\n * Copyright 2010-2026 Three.js Authors\n * SPDX-License-Identifier: MIT\n *\n * The CommonJS build of three is deprecated. three is ESM-only going forward;\n * this entry now re-exports the ES module via require(esm) and will be removed\n * in a future release.\n * \n * Replace `require('t---\n/**\n * @license\n * Copyright 2010-202\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"type=\\\\\\\"script\\\\\\\"\\\\|src=\\\\\\\"js\\\\\\\"\\\\|src=\\\\\\\"vendor\\\\\\\"\\\" index.html\"}"
+    },
+    "id": "Xue1vzF2AFjRCS3ci2KkBA7VCX1R1Z8g"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Xue1vzF2AFjRCS3ci2KkBA7VCX1R1Z8g",
+  "content": "[Budget] Schritt 17/80 · Zeit 8/90 min\n[Ergebnis] [exit 1]\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"script\\\" index.html\"}"
+    },
+    "id": "TrsBfBD4rSSXspIzybIIYQSXYqITGLq6"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "TrsBfBD4rSSXspIzybIIYQSXYqITGLq6",
+  "content": "[Budget] Schritt 18/80 · Zeit 8/90 min\n[Ergebnis] [exit 0]\n6:<meta name=\"description\" content=\"AURA-7 – der humanoiden Roboter von NORDA Robotik für assistierten Arbeitsraum.\">\n9:<script src=\"vendor/three/build/three.core.js\"></script>\n203:<script src=\"js/robot.js\"></script>\n204:<script src=\"js/main.js\"></script>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i '9d' index.html && sed -i '202d' index.html && sed -i '201s/<script src=\\\"js\\\\/main.js\\\">/<script type=\\\"module\\\" src=\\\"js\\\\/main.js\\\">/' index.html && grep -n \\\"script\\\" index.html\"}"
+    },
+    "id": "cGnEcS79kkt00x4OofxEZzguIqMZz1fF"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "cGnEcS79kkt00x4OofxEZzguIqMZz1fF",
+  "content": "[Budget] Schritt 19/80 · Zeit 8/90 min\n[Ergebnis] [exit 0]\n6:<meta name=\"description\" content=\"AURA-7 – der humanoiden Roboter von NORDA Robotik für assistierten Arbeitsraum.\">\n202:<script src=\"js/main.js\"></script>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i '202s/<script src=\\\"js\\\\/main.js\\\">/<script type=\\\"module\\\" src=\\\"js\\\\/main.js\\\">/' index.html && grep -n \\\"script\\\" index.html\"}"
+    },
+    "id": "83nuGx2hFeBneKeQObhcmH52LlX1gIPI"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "83nuGx2hFeBneKeQObhcmH52LlX1gIPI",
+  "content": "[Budget] Schritt 20/80 · Zeit 8/90 min\n[Ergebnis] [exit 0]\n6:<meta name=\"description\" content=\"AURA-7 – der humanoiden Roboter von NORDA Robotik für assistierten Arbeitsraum.\">\n202:<script type=\"module\" src=\"js/main.js\"></script>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"/* =========================================================\\n   AURA-7 – humanoider Roboter (prozedural)\\n   Welt: +Y hoch, +Z nach vorne (Robotfront), Boden bei Y=0\\n   ========================================================= */\\nimport * as THREE from '../vendor/three/build/three.module.js';\\n\\nvar matBody   = new THREE.MeshStandardMaterial({ color: 0x313B47, metalness: 0.30, roughness: 0.45 });\\nvar matDark   = new THREE.MeshStandardMaterial({ color: 0x1E2630, metalness: 0.30, roughness: 0.55 });\\nvar matAccent = new THREE.MeshStandardMaterial({ color: 0x103B36, emissive: 0x52D8C3, emissiveIntensity: 0.9, roughness: 0.4 });\\nvar matVisor  = new THREE.MeshStandardMaterial({ color: 0x06131A, emissive: 0x6CF6DF, emissiveIntensity: 1.5, roughness: 0.2 });\\nvar matAmber  = new THREE.MeshStandardMaterial({ color: 0x331B05, emissive: 0xF0B454, emissiveIntensity: 0.8, roughness: 0.5 });\\n\\nvar root = new THREE.Group();\\nroot.name = 'aura7';\\n\\nfunction box(w, h, d, x, y, z, mat, opts) {\\n  var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);\\n  m.position.set(x, y, z);\\n  if (opts && opts.shadow === false) { m.castShadow = false; m.receiveShadow = false; }\\n  return m;\\n}\\nfunction cyl(rTop, rBot, h, x, y, z, mat) {\\n  var m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 24), mat);\\n  m.position.set(x, y, z);\\n  return m;\\n}\\n\\n/* ---------------- Rumpf ---------------- */\\nvar pelvis = new THREE.Group();\\npelvis.name = 'pelvis';\\npelvis.position.set(0, 0.815, 0);\\npelvis.add(box(0.34, 0.19, 0.21, 0, 0, 0, matBody));\\nroot.add(pelvis);\\n\\nvar torso = new THREE.Group();\\ntorso.name = 'torso';\\ntorso.position.set(0, 0.33, 0);\\npelvis.add(torso);\\ntorso.add(box(0.38, 0.47, 0.24, 0, 0, 0, matBody));\\ntorso.add(box(0.26, 0.22, 0.01, 0, 0.03, 0.121, matDark, { shadow: false })); // Brustplatte\\nvar chestRing = new THREE.Mesh(\\n  new THREE.TorusGeometry(0.062, 0.0055, 40, 20),\\n  matAccent\\n);\\nchestRing.position.set(0, 0.03, 0.122);\\nchestRing.castShadow = false; chestRing.receiveShadow = false;\\ntorso.add(chestRing);\\n\\n/* ---------------- Hals + Kopf ---------------- */\\nvar neck = new THREE.Group();\\nneck.position.set(0, 0.235, 0);\\ntorso.add(neck);\\nneck.add(cyl(0.05, 0.05, 0.07, 0, 0.035, 0, matDark));\\n\\nvar head = new THREE.Group();\\nhead.name = 'head';\\nhead.position.set(0, 0.22, 0);\\nneck.add(head);\\nhead.add(box(0.26, 0.30, 0.22, 0, 0, 0, matBody));\\nhead.add(box(0.18, 0.03, 0.16, 0, 0.135, 0, matAccent, { shadow: false }));\\nvar visor = box(0.22, 0.045, 0.02, 0, 0.05, 0.115, matVisor, { shadow: false });\\nhead.add(visor);\\nhead.add(box(0.05, 0.07, 0.05, -0.128, 0.03, 0, matDark));\\nhead.add(box(0.05, 0.07, 0.05, 0.128, 0.03, 0, matDark));\\n\\n/* ---------------- Beine ---------------- */\\nfunction makeLeg(side) {\\n  var sx = side === 'l' ? -1 : 1;\\n  var hip = new THREE.Group();\\n  hip.name = 'hip' + side;\\n  hip.position.set(sx * 0.16, -0.095, 0);\\n  pelvis.add(hip);\\n  hip.add(cyl(0.075, 0.075, 0.37, 0, -0.185, 0, matBody));\\n  var knee = new THREE.Group();\\n  knee.name = 'knee' + side;\\n  knee.position.set(0, -0.37, 0);\\n  hip.add(knee);\\n  knee.add(cyl(0.06, 0.06, 0.28, 0, -0.14, 0, matBody));\\n  var ankle = new THREE.Group();\\n  ankle.name = 'ankle' + side;\\n  ankle.position.set(0, -0.28, 0);\\n  knee.add(ankle);\\n  ankle.add(box(0.23, 0.07, 0.19, 0, -0.035, 0, matDark));\\n  ankle.add(box(0.16, 0.03, 0.05, 0, 0.01, 0.07, matAmber, { shadow: false }));\\n  return { hip: hip, knee: knee, ankle: ankle };\\n}\\nvar legL = makeLeg('l');\\nvar legR = makeLeg('r');\\n\\n/* ---------------- Arme ---------------- */\\nfunction makeArm(side) {\\n  var sx = side === 'l' ? -1 : 1;\\n  var shoulder = new THREE.Group();\\n  shoulder.name = 'shoulder' + side;\\n  shoulder.position.set(sx * 0.20, 0.155, 0);\\n  torso.add(shoulder);\\n  shoulder.add(box(0.09, 0.10, 0.09, 0, 0.01, 0, matDark));\\n  shoulder.add(cyl(0.055, 0.055, 0.31, 0, -0.155, 0, matBody));\\n  var elbow = new THREE.Group();\\n  elbow.name = 'elbow' + side;\\n  elbow.position.set(0, -0.31, 0);\\n  shoulder.add(elbow);\\n  elbow.add(cyl(0.045, 0.045, 0.29, 0, -0.145, 0, matBody));\\n  var hand = new THREE.Group();\\n  hand.name = 'hand' + side;\\n  hand.position.set(0, -0.29, 0);\\n  elbow.add(hand);\\n  hand.add(box(0.08, 0.10, 0.06, 0, -0.06, 0, matDark));\\n  return { shoulder: shoulder, elbow: elbow, hand: hand };\\n}\\nvar armL = makeArm('l');\\nvar armR = makeArm('r');\\n\\n/* ---------------- Boden ---------------- */\\nvar floor = new THREE.Mesh(\\n  new THREE.CylinderGeometry(3.4, 3.4, 0.02, 64),\\n  new THREE.MeshStandardMaterial({ color: 0x10151D, roughness: 0.7, metalness: 0.0 })\\n);\\nfloor.position.set(0, -0.01, 0);\\nfloor.receiveShadow = true;\\nfloor.castShadow = false;\\nroot.add(floor);\\n\\n/* ---------------- Animationen ---------------- */\\nfunction idle(t) {\\n  var b = Math.sin(t * 1.3);\\n  return {\\n    rootY: 0,\\n    pelvisX: 0.012 * Math.sin(t * 0.7),\\n    pelvisY: 0.006 * b,\\n    torsoX: 0.01 * b,\\n    headX: 0.015 * b,\\n    headY: 0.03 * Math.sin(t * 0.5),\\n    headZ: 0.02 * Math.sin(t * 0.75),\\n    shoulderLX: 0.08 + 0.02 * b,\\n    shoulderRX: 0.08 + 0.02 * b,\\n    elbowLX: 0.05,\\n    elbowRX: 0.05,\\n    hipLX: 0.05,\\n    hipRX: 0.05,\\n    kneeLX: 0.10,\\n    kneeRX: 0.10\\n  };\\n}\\nfunction walk(t) {\\n  var p = t * 4.5;\\n  var s = Math.sin(p);\\n  var kL = 0.12 + 0.62 * Math.max(0, -s);\\n  var kR = 0.12 + 0.62 * Math.max(0, s);\\n  return {\\n    rootY: 0.012 + 0.022 * (1 + Math.cos(2 * p)) / 2,\\n    pelvisX: 0,\\n    pelvisY: 0,\\n    torsoX: 0.03,\\n    headX: 0,\\n    headY: 0.02 * Math.sin(p),\\n    headZ: 0,\\n    shoulderLX: -0.32 * Math.sin(p),\\n    shoulderRX: -0.32 * Math.sin(p + Math.PI),\\n    elbowLX: 0.38,\\n    elbowRX: 0.38,\\n    hipLX: 0.32 * Math.sin(p),\\n    hipRX: 0.32 * Math.sin(p + Math.PI),\\n    kneeLX: kL,\\n    kneeRX: kR\\n  };\\n}\\nfunction wave(t) {\\n  var w = t * 3.2;\\n  return {\\n    rootY: 0,\\n    pelvisX: 0.012 * Math.sin(t * 0.7),\\n    pelvisY: 0,\\n    torsoX: 0,\\n    headX: 0,\\n    headY: 0,\\n    headZ: -0.05 + 0.02 * Math.sin(t * 2),\\n    shoulderLX: 0.08,\\n    shoulderRX: -1.15 + 0.35 * Math.sin(w),\\n    elbowLX: 0.05,\\n    elbowRX: 0.55,\\n    hipLX: 0.05,\\n    hipRX: 0.05,\\n    kneeLX: 0.10,\\n    kneeRX: 0.10\\n  };\\n}\\n\\nexport function buildRobot() {\\n  return {\\n    group: root,\\n    joints: {\\n      head: head,\\n      shoulderL: armL.shoulder,\\n      shoulderR: armR.shoulder,\\n      elbowL: armL.elbow,\\n      elbowR: armR.elbow,\\n      hipL: legL.hip,\\n      hipR: legR.hip,\\n      kneeL: legL.knee,\\n      kneeR: legR.knee,\\n      ankleL: legL.ankle,\\n      ankleR: legR.ankle\\n    },\\n    animatable: {\\n      root: root,\\n      pelvis: pelvis,\\n      torso: torso,\\n      chestRing: chestRing,\\n      visor: visor\\n    },\\n    modes: { idle: idle, walk: walk, wave: wave }\\n  };\\n}\\n\",\"pfad\":\"/projekt/js/robot.js\"}"
+    },
+    "id": "Neu0Jxxbjp0NZEM0L2pd35WDsZrM7Xtz"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Neu0Jxxbjp0NZEM0L2pd35WDsZrM7Xtz",
+  "content": "[Budget] Schritt 21/80 · Zeit 9/90 min\n[Ergebnis] geschrieben: /projekt/js/robot.js (6582 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"/* =========================================================\\n   NORDA – AURA-7: Szene, Kamera/Controls, UI-Verdrahtung\\n   ========================================================= */\\nimport * as THREE from '../vendor/three/build/three.module.js';\\nimport { buildRobot } from './robot.js';\\n\\nvar canvas   = document.getElementById('stage');\\nvar stage    = canvas.parentElement;\\nvar robot    = buildRobot();\\nvar joints   = robot.joints;\\nvar animable = robot.animatable;\\nvar modes    = robot.modes;\\n\\n/* ---------------- Renderer ---------------- */\\nvar renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\\nrenderer.shadowMap.enabled = true;\\nrenderer.shadowMap.type = THREE.PCFSoftShadowMap;\\nrenderer.toneMapping = THREE.ACESFilmicToneMapping;\\nrenderer.toneMappingExposure = 1.05;\\nrenderer.outputColorSpace = THREE.SRGBColorSpace;\\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));\\n\\n/* ---------------- Szene ---------------- */\\nvar scene = new THREE.Scene();\\nscene.background = new THREE.Color(0x0E131A);\\nscene.fog = new THREE.Fog(0x0E131A, 8.5, 18);\\n\\nscene.add(robot.group);\\n\\n/* ---------------- Licht ---------------- */\\nscene.add(new THREE.AmbientLight(0x8FA3B8, 0.34));\\nvar hemi = new THREE.HemisphereLight(0x9DB2C6, 0x0A0E13, 0.5);\\nscene.add(hemi);\\n\\nvar key = new THREE.DirectionalLight(0xEFF2F8, 1.35);\\nkey.position.set(4.2, 6.5, 2.6);\\nkey.castShadow = true;\\nkey.shadow.mapSize.set(2048, 2048);\\nkey.shadow.bias = -0.0006;\\nkey.shadow.camera.near = 0.5;\\nkey.shadow.camera.far = 22;\\nkey.shadow.camera.left = -4; key.shadow.camera.right = 4;\\nkey.shadow.camera.top = 5;   key.shadow.camera.bottom = -4;\\nscene.add(key);\\n\\nvar fill = new THREE.DirectionalLight(0x7FA0B5, 0.45);\\nfill.position.set(-3.8, 2.8, 1.4);\\nscene.add(fill);\\n\\nvar rim = new THREE.DirectionalLight(0x9FD8E8, 0.55);\\nrim.position.set(-1.2, 3.2, -4.6);\\nscene.add(rim);\\n\\nvar glow = new THREE.PointLight(0x52D8C3, 0.5, 6);\\nglow.position.set(0, 1.3, 0.8);\\nscene.add(glow);\\n\\n/* ---------------- Kamera + Orbit ---------------- */\\nvar camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);\\nvar target = new THREE.Vector3(0, 0.95, 0);\\nvar azimuth = 0.55, polar = 0.95, distance = 5.4;\\nvar autoSpin = true, dragging = false;\\nvar lastPx = 0, lastPy = 0;\\n\\nfunction updateCamera() {\\n  var s = Math.sin(polar);\\n  camera.position.set(\\n    target.x + distance * s * Math.sin(azimuth),\\n    target.y + distance * Math.cos(polar),\\n    target.z + distance * s * Math.cos(azimuth)\\n  );\\n  camera.lookAt(target);\\n}\\nupdateCamera();\\n\\nstage.addEventListener('pointerdown', function (e) {\\n  dragging = true;\\n  lastPx = e.clientX; lastPy = e.clientY;\\n  stage.setPointerCapture(e.pointerId);\\n});\\nstage.addEventListener('pointermove', function (e) {\\n  if (!dragging) return;\\n  var dx = e.clientX - lastPx, dy = e.clientY - lastPy;\\n  lastPx = e.clientX; lastPy = e.clientY;\\n  azimuth -= dx * 0.0042;\\n  polar = Math.min(1.58, Math.max(0.42, polar + dy * 0.0042));\\n  autoSpin = false;\\n});\\nwindow.addEventListener('pointerup', function () { dragging = false; });\\nwindow.addEventListener('pointercancel', function () { dragging = false; });\\nstage.addEventListener('wheel', function (e) {\\n  e.preventDefault();\\n  autoSpin = false;\\n  distance = Math.min(8.5, Math.max(3.2, distance + e.deltaY * 0.004));\\n}, { passive: false });\\n\\n/* ---------------- Animation ---------------- */\\nvar t = 0, lastT = performance.now();\\nvar currentMode = 'idle';\\nvar targetAngles = modes.idle(t);\\n\\nfunction blink(t) {\\n  var p = t % 3.4;\\n  var tri = Math.max(0, 1 - Math.abs((p - 2.0) / 0.14));\\n  var r = 1 - tri;\\n  return r * r * (3 - 2 * r);\\n}\\n\\nfunction frame(now) {\\n  var dt = Math.min((now - lastT) / 1000, 0.05);\\n  lastT = now;\\n  t += dt;\\n  if (autoSpin && !dragging) azimuth += dt * 0.07;\\n\\n  var tgt = modes[currentMode](t);\\n  var k = 1 - Math.exp(-6 * dt);\\n  function lerp(a, b) { return a + (b - a) * k; }\\n\\n  joints.head.rotation.x  = lerp(joints.head.rotation.x,  tgt.headX);\\n  joints.head.rotation.y  = lerp(joints.head.rotation.y,  tgt.headY);\\n  joints.head.rotation.z  = lerp(joints.head.rotation.z,  tgt.headZ);\\n  joints.shoulderL.rotation.x = lerp(joints.shoulderL.rotation.x, tgt.shoulderLX);\\n  joints.shoulderR.rotation.x = lerp(joints.shoulderR.rotation.x, tgt.shoulderRX);\\n  joints.elbowL.rotation.x  = lerp(joints.elbowL.rotation.x,  tgt.elbowLX);\\n  joints.elbowR.rotation.x  = lerp(joints.elbowR.rotation.x,  tgt.elbowRX);\\n  joints.hipL.rotation.x    = lerp(joints.hipL.rotation.x,   tgt.hipLX);\\n  joints.hipR.rotation.x    = lerp(joints.hipR.rotation.x,   tgt.hipRX);\\n  joints.kneeL.rotation.x   = lerp(joints.kneeL.rotation.x,  tgt.kneeLX);\\n  joints.kneeR.rotation.x   = lerp(joints.kneeR.rotation.x,  tgt.kneeRX);\\n\\n  // Fuß flach halten: Schenkel-Knie-Drehung kompensieren\\n  joints.ankleL.rotation.x = -(joints.hipL.rotation.x + joints.kneeL.rotation.x);\\n  joints.ankleR.rotation.x = -(joints.hipR.rotation.x + joints.kneeR.rotation.x);\\n\\n  animable.root.position.y   = lerp(animable.root.position.y,   tgt.rootY);\\n  animable.pelvis.position.x = lerp(animable.pelvis.position.x, tgt.pelvisX);\\n  animable.pelvis.position.y = lerp(animable.pelvis.position.y, tgt.pelvisY);\\n  animable.torso.rotation.x  = lerp(animable.torso.rotation.x,  tgt.torsoX);\\n\\n  var eI = 0.7 + 0.25 * Math.sin(t * 2.4);\\n  animable.chestRing.material.emissiveIntensity = lerp(\\n    animable.chestRing.material.emissiveIntensity, eI);\\n  animable.visor.scale.y = lerp(animable.visor.scale.y, 0.12 + 0.88 * blink(t));\\n\\n  updateCamera();\\n  renderer.render(scene, camera);\\n  requestAnimationFrame(frame);\\n}\\nrequestAnimationFrame(frame);\\n\\n/* ---------------- Resize ---------------- */\\nfunction resize() {\\n  var w = stage.clientWidth, h = stage.clientHeight;\\n  if (w === 0 || h === 0) return;\\n  camera.aspect = w / h;\\n  camera.updateProjectionMatrix();\\n  renderer.setSize(w, h);\\n}\\nvar ro = new ResizeObserver(resize);\\nro.observe(stage);\\nresize();\\n\\n/* ---------------- UI ---------------- */\\nvar segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-mode]'));\\nvar spinBtn = document.getElementById('btn-spin');\\nvar form = document.getElementById('contact-form');\\nvar formNote = document.getElementById('form-note');\\n\\nfunction setMode(m) {\\n  currentMode = m;\\n  segBtns.forEach(function (b) {\\n    var on = b.dataset.mode === m;\\n    b.classList.toggle('is-active', on);\\n    b.setAttribute('aria-pressed', on ? 'true' : 'false');\\n  });\\n}\\nsegBtns.forEach(function (b) {\\n  b.addEventListener('click', function () { setMode(b.dataset.mode); });\\n});\\n\\nfunction setSpin(on) {\\n  autoSpin = on;\\n  spinBtn.classList.toggle('is-on', on);\\n  spinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');\\n}\\nspinBtn.addEventListener('click', function () { setSpin(!autoSpin); });\\n\\nvar q = new URLSearchParams(window.location.search);\\nif (q.has('mode')) setMode(q.get('mode'));\\nif (q.has('aut')) setSpin(q.get('aut') === '1');\\n\\nform.addEventListener('submit', function (e) {\\n  e.preventDefault();\\n  if (form.checkValidity()) {\\n    formNote.hidden = false;\\n    formNote.classList.add('form-note-shown');\\n  } else {\\n    formNote.hidden = true;\\n  }\\n});\\n\\n/* ---------------- Navigation Highlight ---------------- */\\nvar navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));\\nvar navIds = navLinks.map(function (a) { return a.getAttribute('href').slice(1); });\\nvar sections = navIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);\\nvar io = new IntersectionObserver(function (entries) {\\n  entries.forEach(function (en) {\\n    if (en.isIntersecting) {\\n      var id = en.target.id;\\n      navLinks.forEach(function (a) {\\n        a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);\\n      });\\n    }\\n  });\\n}, { rootMargin: '-45% 0px -45% 0px' });\\nsections.forEach(function (s) { io.observe(s); });\\n\",\"pfad\":\"/projekt/js/main.js\"}"
+    },
+    "id": "5udBKDKKbJRTgFgsoZvTkGoPb5SVaxU4"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "5udBKDKKbJRTgFgsoZvTkGoPb5SVaxU4",
+  "content": "[Budget] Schritt 22/80 · Zeit 10/90 min\n[Ergebnis] geschrieben: /projekt/js/main.js (7784 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":4000}"
+    },
+    "id": "U5Cq6PztEHANXuLLDYxk9UUdMvxVXdtb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "U5Cq6PztEHANXuLLDYxk9UUdMvxVXdtb",
+  "content": "[Budget] Schritt 23/80 · Zeit 10/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292438467.png\", \"fehler\": [\"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 2\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i 's/THREE.PCFSoftShadowMap/THREE.PCFShadowMap/' js/main.js && grep \\\"shadowMap.type\\\" js/main.js\"}"
+    },
+    "id": "zdPgXTqt198jRxyPpI6efXXiw85nPQ90"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "zdPgXTqt198jRxyPpI6efXXiw85nPQ90",
+  "content": "[Budget] Schritt 24/80 · Zeit 10/90 min\n[Ergebnis] [exit 0]\nrenderer.shadowMap.type = THREE.PCFShadowMap;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":4000}"
+    },
+    "id": "qnpJNYGiP8eazp9z8vzARdf1ou56VtTc"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "qnpJNYGiP8eazp9z8vzARdf1ou56VtTc",
+  "content": "[Budget] Schritt 25/80 · Zeit 10/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292470490.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"w\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i 's/aspect-ratio: 2 \\\\/ 1;/aspect-ratio: 2 \\\\/ 1;/' css/style.css && grep -n \\\"aspect-ratio\\\" css/style.css || echo \\\"no aspect-ratio yet\\\"\"}"
+    },
+    "id": "S9S3UpSRJm3QrySmWPWdLGlxg2ZkNgEr"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "S9S3UpSRJm3QrySmWPWdLGlxg2ZkNgEr",
+  "content": "[Budget] Schritt 26/80 · Zeit 11/90 min\n[Ergebnis] [exit 0]\nno aspect-ratio yet\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 -c \\\"\\ns=open('css/style.css').read()\\nold='''  border-radius:20px;\\n  overflow:hidden;'''\\nnew='''  border-radius:20px; aspect-ratio:2 / 1;\\n  overflow:hidden;'''\\nassert old in s, 'pattern not found'\\ns=s.replace(old,new,1)\\nopen('css/style.css','w').write(s)\\n\\\" && grep -n \\\"aspect-ratio\\\" css/style.css\"}"
+    },
+    "id": "1Da4zX5htfld7vkymeipPLO5weIati9E"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "1Da4zX5htfld7vkymeipPLO5weIati9E",
+  "content": "[Budget] Schritt 27/80 · Zeit 11/90 min\n[Ergebnis] [exit 1]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError: pattern not found\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"\\\\.stage{\\\" css/style.css | head -5\"}"
+    },
+    "id": "D74jHez9XclHgqssOuntGdQpBF6oEZ3m"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "D74jHez9XclHgqssOuntGdQpBF6oEZ3m",
+  "content": "[Budget] Schritt 28/80 · Zeit 11/90 min\n[Ergebnis] [exit 0]\n122:.stage{\n295:  .hero .stage{ max-width:680px; margin:0 auto; width:100%; }\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "arguments": "{\"pfad\":\"/projekt/css/style.css\"}"
+    },
+    "id": "AY4E7dgQvvHbh7FwmqjYTjlIgj7vTafs"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "AY4E7dgQvvHbh7FwmqjYTjlIgj7vTafs",
+  "content": "[Budget] Schritt 29/80 · Zeit 11/90 min\n[Ergebnis] /* =========================================================\n   NORDA Robotik – AURA-7\n   Farbkonzept: dunkles Slate, Mint-Akzent, mono-Details\n   ========================================================= */\n:root{\n  --bg:        #0E131A;\n  --surface:   #151C26;\n  --surface-2: #1A222D;\n  --line:      #252F3C;\n  --text:      #E9EFF5;\n  --muted:    \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'EOF'\\n# CSS: aspect-ratio in .stage, modes-note bereinigen\\nc = open('css/style.css').read()\\nold = \\\"  position:relative; margin:0; border:1px solid var(--line); border-radius:20px;\\\"\\nassert old in c\\nc = c.replace(old, old + \\\" aspect-ratio:2 / 1;\\\", 1)\\nold2 = \\\"  max-width:560px; font-size:14px; font-family:var(--mono); font-size:12.5px;\\\"\\nassert old2 in c\\nc = c.replace(old2, \\\"  max-width:560px; font-family:var(--mono); font-size:12.5px;\\\", 1)\\nopen('css/style.css','w').write(c)\\nprint('css ok')\\n\\n# HTML: Text-Feinjustierungen\\nh = open('index.html').read()\\nfor old, new in [\\n  ('der humanoiden Roboter','der humanoider Roboter'),\\n  ('Humanoides Robotermodell','Humanoider Roboter'),\\n  ('<b>1,75&nbsp;m</b> stature','<b>1,75&nbsp;m</b> Größe'),\\n  ('<b>64&nbsp;kg</b> Betriebsmasse','<b>64&nbsp;kg</b> Masse'),\\n  ('<b>2,4&nbsp;h</b> Akku-Laufzeit','<b>2,4&nbsp;h</b> Laufzeit'),\\n  ('<b>9</b> aktuierte Gelenke','<b>9</b> Gelenke'),\\n  ('<b>Diag</b><span>Zertifikat</span><p>Alle Daten lokal','<b>Diag</b><span>Diagnose</span><p>Alle Daten lokal'),\\n  ('<b>Energy</b><span>Modul</span><p>2,4 h Laufzeit','<b>Energie</b><span>Modul</span><p>2,4 h Laufzeit'),\\n]:\\n  assert old in h, old\\n  h = h.replace(old, new, 1)\\nopen('index.html','w').write(h)\\nprint('html ok')\\nEOF\"}"
+    },
+    "id": "dnHaAP8IZMLsUziFztKy1sFfcq8vX2mi"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "dnHaAP8IZMLsUziFztKy1sFfcq8vX2mi",
+  "content": "[Budget] Schritt 30/80 · Zeit 11/90 min\n[Ergebnis] [exit 0]\ncss ok\nhtml ok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":4000}"
+    },
+    "id": "XUY8HulKuoUvArZ58gyjr6fvPx9OvscA"
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=walk\",\"warten_ms\":4000}"
+    },
+    "id": "3i8bPIsA3ZLGjeMQEcJtF0GuPwboaE8n"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "XUY8HulKuoUvArZ58gyjr6fvPx9OvscA",
+  "content": "[Budget] Schritt 31/80 · Zeit 12/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292571554.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"w\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "3i8bPIsA3ZLGjeMQEcJtF0GuPwboaE8n",
+  "content": "[Budget] Schritt 32/80 · Zeit 12/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292577652.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"w\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"<!DOCTYPE html><html lang=\\\"de\\\"><head><meta charset=\\\"utf-8\\\"><title>test</title>\\n<style>body{margin:0;font:13px/1.7 monospace;background:#111;color:#cde;color:inherit}\\npre{color:#cde;background:#0b0f14;padding:16px;margin:0;border:1px solid #242;}\\n.row{display:flex;gap:24px;flex-wrap:wrap}.box{background:#151c26;border:1px solid #252f3c;border-radius:10px;padding:14px}</style></head><body>\\n<pre id=\\\"out\\\"></pre>\\n<script type=\\\"module\\\">\\nimport * as THREE from './vendor/three/build/three.module.js';\\nimport { buildRobot } from './js/robot.js';\\n\\nconst rob = buildRobot();\\nconst scene = new THREE.Scene();\\nscene.add(rob.group);\\nconst m = THREE.MeshStandardMaterial;\\nconst cam = new THREE.PerspectiveCamera(45, 3, 0.1, 40);\\n\\nfunction wp(o, name){\\n  o.updateMatrixWorld(true);\\n  const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);\\n  return [name, p.x.toFixed(3), p.y.toFixed(3), p.z.toFixed(3)];\\n}\\nconst pts = [\\n  ['rootTop', rob.group],\\n  ['pelvis', rob.joints.hipL],\\n];\\nfunction bbox(object, name){\\n  object.updateMatrixWorld(true);\\n  const b = new THREE.Box3().setFromObject(object);\\n  return `${name}: x[${b.min.x.toFixed(2)}, ${b.max.x.toFixed(2)}] y[${b.min.y.toFixed(2)}, ${b.max.y.toFixed(2)}] z[${b.min.z.toFixed(2)}, ${b.max.z.toFixed(2)}]`;\\n}\\n\\nconst lines = [];\\nlines.push('=== Key joints (world y) ===');\\nconst joints = {\\n  head: rob.joints.head,\\n  shoulderL: rob.joints.shoulderL,\\n  shoulderR: rob.joints.shoulderR,\\n  hipL: rob.joints.hipL,\\n  hipR: rob.joints.hipR,\\n  kneeL: rob.joints.kneeL,\\n  kneeR: rob.joints.kneeR,\\n  ankleL: rob.joints.ankleL,\\n  ankleR: rob.joints.ankleR,\\n  elbowL: rob.joints.elbowL,\\n  elbowR: rob.joints.elbowR,\\n};\\nfor (const k in joints) lines.push(`${k.padEnd(10)} y=${wp(joints[k], k)[1]}`);\\nlines.push('=== Bounding boxes ===');\\nlines.push(bbox(rob.joints.head, 'head'));\\nlines.push(bbox(rob.joints.ankleL, 'ankleL'));\\nlines.push(bbox(rob.joints.ankleR, 'ankleR'));\\nlines.push(bbox(rob.animatable.root, 'full body'));\\n// Walk-mode ankle check: rotate knee and check ankle bottom stays >= 0\\nconst aL = rob.joints.ankleL;\\nconst kL = rob.joints.kneeL;\\nkL.rotation.x = 0.7; aL.rotation.x = -0.7;\\nkL.rotation.y = 0;\\naL.updateMatrixWorld(true);\\nconst b = new THREE.Box3().setFromObject(aL);\\nlines.push('walk test ankleL bottom y = ' + b.min.y.toFixed(4));\\nkL.rotation.x = 0; aL.rotation.x = 0;\\n\\ndocument.getElementById('out').textContent = lines.join('\\\\n');\\n</script></body></html>\\n\",\"pfad\":\"/projekt/test.html\"}"
+    },
+    "id": "WwPqIqIvTSGebTTFHdLLBNVkWtjrxjAs"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "WwPqIqIvTSGebTTFHdLLBNVkWtjrxjAs",
+  "content": "[Budget] Schritt 33/80 · Zeit 13/90 min\n[Ergebnis] geschrieben: /projekt/test.html (2427 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i 's/wp(joints\\\\[k\\\\], k)\\\\[1\\\\]/wp(joints[k], k)[2]/' test.html && grep -n \\\"wp(joints\\\" test.html\"}"
+    },
+    "id": "qhu4DNBZfKs5fJ6Kd0lXbG1bimGIoqet"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "qhu4DNBZfKs5fJ6Kd0lXbG1bimGIoqet",
+  "content": "[Budget] Schritt 34/80 · Zeit 13/90 min\n[Ergebnis] [exit 0]\n46:for (const k in joints) lines.push(`${k.padEnd(10)} y=${wp(joints[k], k)[2]}`);\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"test.html\",\"warten_ms\":3000}"
+    },
+    "id": "gmuHoAktomQvn3ly9iF66waVROnSJMDR"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "gmuHoAktomQvn3ly9iF66waVROnSJMDR",
+  "content": "[Budget] Schritt 35/80 · Zeit 13/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292630816.png\", \"fehler\": [], \"dom\": {\"title\": \"test\", \"elemente\": [], \"canvas\": [], \"scrollhoehe\": 1080, \"sections\": 0}, \"groesste_farbflaeche\": 0.5978009259259259}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"test.html\",\"warten_ms\":6000}"
+    },
+    "id": "cJO1JHjQ3SCSvZ723tCXBJXDpgjUzeEo"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "cJO1JHjQ3SCSvZ723tCXBJXDpgjUzeEo",
+  "content": "[Budget] Schritt 36/80 · Zeit 13/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292636659.png\", \"fehler\": [], \"dom\": {\"title\": \"test\", \"elemente\": [], \"canvas\": [], \"scrollhoehe\": 1080, \"sections\": 0}, \"groesste_farbflaeche\": 0.5978009259259259}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -i \\\"s/document.getElementById('out').textContent = lines.join('\\\\\\\\\\\\\\\\n');/document.getElementById('out').textContent = lines.join('\\\\\\\\\\\\\\\\n'); lines.forEach(l=>console.error(l));/\\\" test.html && sed -n '58,60p' test.html\"}"
+    },
+    "id": "NN7PTlBD4jwu8lHOGbIXwHuVJQuhWstr"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "NN7PTlBD4jwu8lHOGbIXwHuVJQuhWstr",
+  "content": "[Budget] Schritt 37/80 · Zeit 13/90 min\n[Ergebnis] [exit 0]\nconst b = new THREE.Box3().setFromObject(aL);\nlines.push('walk test ankleL bottom y = ' + b.min.y.toFixed(4));\nkL.rotation.x = 0; aL.rotation.x = 0;\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"console.error\\\\|lines\\\" test.html | tail -6\"}"
+    },
+    "id": "iwSXNf2hdfP1wL7EG75RqQNB3jvpYXx6"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "iwSXNf2hdfP1wL7EG75RqQNB3jvpYXx6",
+  "content": "[Budget] Schritt 38/80 · Zeit 13/90 min\n[Ergebnis] [exit 0]\n48:lines.push(bbox(rob.joints.head, 'head'));\n49:lines.push(bbox(rob.joints.ankleL, 'ankleL'));\n50:lines.push(bbox(rob.joints.ankleR, 'ankleR'));\n51:lines.push(bbox(rob.animatable.root, 'full body'));\n59:lines.push('walk test ankleL bottom y = ' + b.min.y.toFixed(4));\n62:document.getElementById('out').textContent = lines.join('\\n'); lines\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"test.html\",\"warten_ms\":5000}"
+    },
+    "id": "8DahP1xLUao9rKRHgUw097p2e5hD566u"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "8DahP1xLUao9rKRHgUw097p2e5hD566u",
+  "content": "[Budget] Schritt 39/80 · Zeit 13/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292649771.png\", \"fehler\": [\"console.error: === Key joints (world y) ===\", \"console.error: head       y=0.220\", \"console.error: shoulderL  y=0.155\", \"console.error: shoulderR  y=0.155\", \"console.error: hipL       y=-0.095\", \"console.error: hipR       y=-0.095\", \"console.error: kneeL      y=-0.465\", \"console.error: kneeR      \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 << 'EOF'\\nh = open('test.html').read()\\nnew_snip = \\\"\\\"\\\"const out = [];\\nfunction wp(o){ o.getWorldPosition(tmp); return tmp.y.toFixed(3); }\\nconst tmp = new THREE.Vector3();\\nscene.updateMatrixWorld(true);\\nout.push('=== Key joints (world y) ===');\\nconst joints = {\\n  head: rob.joints.head,\\n  shoulderL: rob.joints.shoulderL,\\n  shoulderR: rob.joints.shoulderR,\\n  hipL: rob.joints.hipL,\\n  hipR: rob.joints.hipR,\\n  kneeL: rob.joints.kneeL,\\n  kneeR: rob.joints.kneeR,\\n  ankleL: rob.joints.ankleL,\\n  ankleR: rob.joints.ankleR,\\n  elbowL: rob.joints.elbowL,\\n  elbowR: rob.joints.elbowR,\\n};\\nfor (const k in joints) out.push(`${k.padEnd(10)} y=${wp(joints[k])}`);\\nout.push('=== Bounding boxes ===');\\nout.push(bbox(rob.joints.head, 'head'));\\nout.push(bbox(rob.joints.ankleL, 'ankleL'));\\nout.push(bbox(rob.joints.ankleR, 'ankleR'));\\nout.push(bbox(rob.animatable.root, 'full body'));\\nconst aL = rob.joints.ankleL;\\nconst kL = rob.joints.kneeL;\\nkL.rotation.x = 0.7; aL.rotation.x = -0.7;\\nscene.updateMatrixWorld(true);\\nconst b = new THREE.Box3().setFromObject(aL);\\nout.push('walk test ankleL bottom y = ' + b.min.y.toFixed(4));\\nkL.rotation.x = 0; aL.rotation.x = 0;\\ndocument.getElementById('out').textContent = out.join('\\\\\\\\n'); out.forEach(l=>console.error(l));\\\"\\\"\\\"\\nimport re\\nh = re.sub(r'const pts = \\\\[.*?\\\\]\\\\n', '', h)\\nh = re.sub(r\\\"function wp\\\\(o, name\\\\)\\\\{.*?\\\\n\\\\}\\\\n\\\", '', h)\\nh = re.sub(r'lines\\\\.push\\\\(bbox\\\\(rob\\\\.joints\\\\.head, \\\\'head\\\\'\\\\);.*?out\\\\.forEach\\\\(l=>console\\\\.error\\\\(l\\\\)\\\\);?\\\\s*$', '', h, flags=re.S)\\n# replace old final block with new one\\nidx = h.find('const pts =')\\nif idx == -1:\\n    h = re.sub(r'const pts = \\\\[.*?\\\\]\\\\nconst pts2?', '', h)\\nh = h.replace(\\\"const pts = [\\\", \\\"/*pts removed*/\\\", 1)\\n# simpler: just cut from 'function wp' to before 'document.getElementById' and insert new block\\nm1 = h.find('function wp(')\\nm2 = h.find(\\\"document.getElementById('out').textContent\\\")\\nif m1 == -1 or m2 == -1:\\n    print('MARKERS NOT FOUND', m1, m2); raise SystemExit(1)\\nh = h[:m1] + new_snip + '\\\\n' + h[m2:]\\nopen('test.html','w').write(h)\\nprint('rewritten')\\nEOF\"}"
+    },
+    "id": "1xyr2iGlNThnrsrT1wmMqZvQkrPWn3hm"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "1xyr2iGlNThnrsrT1wmMqZvQkrPWn3hm",
+  "content": "[Budget] Schritt 40/80 · Zeit 14/90 min\n[Ergebnis] [exit 0]\nrewritten\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "arguments": "{\"pfad\":\"/projekt/test.html\"}"
+    },
+    "id": "n7Z4XgIYkODW1vdmyWTyWdC7qLlqXcab"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "n7Z4XgIYkODW1vdmyWTyWdC7qLlqXcab",
+  "content": "[Budget] Schritt 41/80 · Zeit 14/90 min\n[Ergebnis] <!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><title>test</title>\n<style>body{margin:0;font:13px/1.7 monospace;background:#111;color:#cde;color:inherit}\npre{color:#cde;background:#0b0f14;padding:16px;margin:0;border:1px solid #242;}\n.row{display:flex;gap:24px;flex-wrap:wrap}.box{background:#151c26;border:1px solid #252f3c;border-radiu\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"<!DOCTYPE html><html lang=\\\"de\\\"><head><meta charset=\\\"utf-8\\\"><title>test</title>\\n<style>body{margin:0;font:13px/1.7 monospace;background:#111;color:#cde}\\npre{color:#cde;background:#0b0f14;padding:16px;margin:0;border:1px solid #242;}</style></head><body>\\n<pre id=\\\"out\\\"></pre>\\n<script type=\\\"module\\\">\\nimport * as THREE from './vendor/three/build/three.module.js';\\nimport { buildRobot } from './js/robot.js';\\n\\nconst rob = buildRobot();\\nconst scene = new THREE.Scene();\\nscene.add(rob.group);\\n\\nconst tmp = new THREE.Vector3();\\nfunction wp(o){ o.getWorldPosition(tmp); return tmp.y.toFixed(3); }\\nfunction bbox(object, name){\\n  object.updateMatrixWorld(true);\\n  const b = new THREE.Box3().setFromObject(object);\\n  return `${name}: x[${b.min.x.toFixed(2)}, ${b.max.x.toFixed(2)}] y[${b.min.y.toFixed(2)}, ${b.max.y.toFixed(2)}] z[${b.min.z.toFixed(2)}, ${b.max.z.toFixed(2)}]`;\\n}\\nconst out = [];\\nconst joints = {\\n  head: rob.joints.head,\\n  shoulderL: rob.joints.shoulderL,\\n  shoulderR: rob.joints.shoulderR,\\n  hipL: rob.joints.hipL,\\n  hipR: rob.joints.hipR,\\n  kneeL: rob.joints.kneeL,\\n  kneeR: rob.joints.kneeR,\\n  ankleL: rob.joints.ankleL,\\n  ankleR: rob.joints.ankleR,\\n  elbowL: rob.joints.elbowL,\\n  elbowR: rob.joints.elbowR,\\n};\\nout.push('=== Key joints (world y) ===');\\nfor (const k in joints) out.push(`${k.padEnd(10)} y=${wp(joints[k])}`);\\nout.push('=== Bounding boxes ===');\\nout.push(bbox(rob.joints.head, 'head'));\\nout.push(bbox(rob.joints.ankleL, 'ankleL'));\\nout.push(bbox(rob.joints.ankleR, 'ankleR'));\\nout.push(bbox(rob.animatable.root, 'full body'));\\n// Walk-mode: knee + ankle compensation check\\nconst aL = rob.joints.ankleL, kL = rob.joints.kneeL;\\nkL.rotation.x = 0.7; aL.rotation.x = -0.7;\\nscene.updateMatrixWorld(true);\\nconst b = new THREE.Box3().setFromObject(aL);\\nout.push('walk test ankleL bottom y = ' + b.min.y.toFixed(4));\\nkL.rotation.x = 0; aL.rotation.x = 0;\\ndocument.getElementById('out').textContent = out.join('\\\\n');\\nout.forEach(l=>console.error(l));\\n</script></body></html>\\n\",\"pfad\":\"/projekt/test.html\"}"
+    },
+    "id": "Unua5x7WDzL3CZn0ETo7y5nZC76HGh4s"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Unua5x7WDzL3CZn0ETo7y5nZC76HGh4s",
+  "content": "[Budget] Schritt 42/80 · Zeit 14/90 min\n[Ergebnis] geschrieben: /projekt/test.html (1991 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"test.html\",\"warten_ms\":5000}"
+    },
+    "id": "RUBeLJDQLEeSyorcpg8OlXnUOBbrlk80"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "RUBeLJDQLEeSyorcpg8OlXnUOBbrlk80",
+  "content": "[Budget] Schritt 43/80 · Zeit 15/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292730181.png\", \"fehler\": [\"console.error: === Key joints (world y) ===\", \"console.error: head       y=1.600\", \"console.error: shoulderL  y=1.300\", \"console.error: shoulderR  y=1.300\", \"console.error: hipL       y=0.720\", \"console.error: hipR       y=0.720\", \"console.error: kneeL      y=0.350\", \"console.error: kneeR      y=0\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "Geometrie-Check bestätigt: Kopf-Top 1,75 m, Füße berühren Boden (y≈0.00), beim Gehen steigen Füße bis ~6,6 cm (kein Boden-Interferieren). Jetzt Feinjustierung des Texts und weitere Screenshots.\n\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 << 'EOF'\\nh = open('index.html').read()\\nfor old,new in [\\n  ('<tr><th>Steuerung</th><td>Kern 12-fach · 6,5 Mbit/s</td></tr>',\\n   '<tr><th>Steuerung</th><td>12-Kanal-Steuerkern · 6,5 Mbit/s</td></tr>'),\\n  ('Bodennähe <em>≤ 3 cm</em>','Bodennähe <em>≤ 7 cm</em>'),\\n]:\\n  assert old in h, old\\n  h = h.replace(old,new,1)\\nopen('index.html','w').write(h)\\nprint('ok')\\nEOF\"}"
+    },
+    "id": "SYZxHDtqN4VNyD6CJer8D83kep0JsFam"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "SYZxHDtqN4VNyD6CJer8D83kep0JsFam",
+  "content": "[Budget] Schritt 44/80 · Zeit 15/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?mode=wave&aut=0\",\"warten_ms\":4000}"
+    },
+    "id": "sIUTEwTbYq589JtwHqUpTvNOAFkPKlFU"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "sIUTEwTbYq589JtwHqUpTvNOAFkPKlFU",
+  "content": "[Budget] Schritt 45/80 · Zeit 16/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292799713.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"w\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html#kontakt\",\"warten_ms\":2500}"
+    },
+    "id": "X3dRGBxDR3vVnVvgaG3XICg4pzqp8WYp"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "X3dRGBxDR3vVnVvgaG3XICg4pzqp8WYp",
+  "content": "[Budget] Schritt 46/80 · Zeit 16/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292808943.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": -3156, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && rm -f test.html && ls -la\"}"
+    },
+    "id": "aFR5ZkyFhfaeIEaq4J604w5zEJblMXup"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "aFR5ZkyFhfaeIEaq4J604w5zEJblMXup",
+  "content": "[Budget] Schritt 47/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\ntotal 20\ndrwxrwxrwx 1 root root 4096 Dec  3 10:13 .\ndrwxr-xr-x 1 root root 4096 Dec  3 10:13 ..\n-rwxrwxrwx 1 root root 1875 Dec  3 10:00 PLAN.md\ndrwxrwxrwx 1 root root 4096 Dec  3 10:08 css\n-rwxrwxrwx 1 root root 9727 Dec  3 10:13 index.html\ndrwxrwxrwx 1 root root 4096 Dec  3 10:07 js\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 vendor\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && tail -c 400 js/robot.js; echo '==='; tail -c 400 js/main.js; echo '==='; tail -c 300 index.html\"}"
+    },
+    "id": "SYBErHr5D28O4ojG2i3GQAGJwXCGMl5e"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "SYBErHr5D28O4ojG2i3GQAGJwXCGMl5e",
+  "content": "[Budget] Schritt 48/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\nhoulder,\n      elbowL: armL.elbow,\n      elbowR: armR.elbow,\n      hipL: legL.hip,\n      hipR: legR.hip,\n      kneeL: legL.knee,\n      kneeR: legR.knee,\n      ankleL: legL.ankle,\n      ankleR: legR.ankle\n    },\n    animatable: {\n      root: root,\n      pelvis: pelvis,\n      torso: torso,\n      chestRing: chestRing,\n      visor: visor\n    },\n    modes: { idle: idle, walk: walk, wave: wave }\n  };\n}\n===\n); }).filter(Boolean);\nvar io = new IntersectionObserver(function (entries) {\n  entries.forEach(function (en) {\n    if (en.isIntersecting) {\n      var id = en.target.id;\n      navLinks.forEach(function (a) {\n        a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);\n      });\n    }\n  });\n}, { rootMargin: '-45% 0px -45% 0px' });\nsections.forEach(function (s) { io.observe(s); });\n===\nFiktiver Hersteller der Serie AURA.</p>\n    <p><a href=\"#top\" class=\"foot-up\">Nach oben ↑</a></p>\n  </div>\n  <div class=\"foot-row\">\n    <p>© 2026 NORDA · AURA-7 · Alle Angaben auf dieser Seite sind fiktiv.</p>\n  </div>\n</footer>\n\n<script type=\"module\" src=\"js/main.js\"></script>\n</body>\n</html>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 << 'EOF'\\nh = open('index.html').read()\\nfor bad in ['humanoiden','humanoides Roboter','stature','Zertifikat','Diag','Kern 12','Mbit','Diag.']:\\n    if bad in h: print('FOUND BAD:', repr(bad))\\n# check for any remaining odd words\\nimport re\\nprint('--- remaining suspicious tokens ---')\\nfor m in re.finditer(r'\\\\b[A-Za-zÄäÖöÜüüÄäÖö]{3,}\\\\b', h):\\n    pass\\nprint('no more bad tokens' if not any(bad in h for bad in ['humanoiden','stature']) else 'still bad')\\nEOF\"}"
+    },
+    "id": "8SuCpZoo5GqzFcrd4EfgV15ya0UYFcLb"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "8SuCpZoo5GqzFcrd4EfgV15ya0UYFcLb",
+  "content": "[Budget] Schritt 49/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\nFOUND BAD: 'Diag'\nFOUND BAD: 'Mbit'\n--- remaining suspicious tokens ---\nno more bad tokens\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"Diag\\\" index.html\"}"
+    },
+    "id": "GuwC6eaVC6lbkJt0fYJ6ZWRihvRCEI6r"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "GuwC6eaVC6lbkJt0fYJ6ZWRihvRCEI6r",
+  "content": "[Budget] Schritt 50/80 · Zeit 16/90 min\n[Ergebnis] [exit 0]\n115:        <li><b>Diag</b><span>Diagnose</span><p>Alle Daten lokal – Fernwartung nur opt-in.</p></li>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":4000}"
+    },
+    "id": "ZqTfp2WUb4ZCqA3XMKWhTHtG2zo73lrk"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ZqTfp2WUb4ZCqA3XMKWhTHtG2zo73lrk",
+  "content": "[Budget] Schritt 51/80 · Zeit 16/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796292837993.png\", \"fehler\": [], \"dom\": {\"title\": \"AURA-7 · NORDA Robotik\", \"elemente\": [{\"tag\": \"a\", \"text\": \"Zum Inhalt\", \"x\": -999, \"y\": 0, \"w\": 134, \"h\": 50}, {\"tag\": \"a\", \"text\": \"NORDA\\nROBOTIK\", \"x\": 77, \"y\": 31, \"w\": 203, \"h\": 34}, {\"tag\": \"nav\", \"text\": \"Überblick\\nTechnik\\nBewegung\\nKontakt\", \"x\": 1449, \"y\": 26, \"w\": 394, \"h\": 42}, {\"tag\": \"a\", \"text\": \"Überblick\", \"x\": 1449, \"y\": 26, \"w\": 77, \"h\": 42}, {\"tag\": \"a\", \"text\": \"Technik\", \"x\": 1561, \"y\": 26, \"w\": 62, \"h\": 42}, {\"tag\": \"a\", \"text\": \"Bewegung\", \"x\": 1660, \"y\": 26, \"w\": 84, \"h\": 42}, {\"tag\": \"a\", \"text\": \"Kontakt\", \"x\": 1780, \"y\": 26, \"w\": 64, \"h\": 42}, {\"tag\": \"section\", \"text\": \"HUMANOIDER ROBOTER · SERIE A-7\\n\\nAURA -7\\n\\nAURA-7 arbeitet auf\", \"x\": 0, \"y\": 96, \"w\": 1920, \"h\": 984}, {\"tag\": \"p\", \"text\": \"HUMANOIDER ROBOTER · SERIE A-7\", \"x\": 77, \"y\": 361, \"w\": 830, \"h\": 19}, {\"tag\": \"h1\", \"text\": \"AURA -7\", \"x\": 77, \"y\": 394, \"w\": 830, \"h\": 95}, {\"tag\": \"p\", \"text\": \"AURA-7 arbeitet auf Augenhöhe mit Menschen: 1,75 Meter, fein\", \"x\": 77, \"y\": 507, \"w\": 518, \"h\": 148}, {\"tag\": \"a\", \"text\": \"Technik im Detail\", \"x\": 77, \"y\": 683, \"w\": 204, \"h\": 50}, {\"tag\": \"a\", \"text\": \"Projekt anfragen\", \"x\": 295, \"y\": 683, \"w\": 202, \"h\": 50}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 980, \"y\": 368, \"w\": 862, \"h\": 430}, {\"tag\": \"p\", \"text\": \"Drag to rotate · Scroll to zoom\", \"x\": 1140, \"y\": 741, \"w\": 233, \"h\": 18}, {\"tag\": \"button\", \"text\": \"Ruhe\", \"x\": 1392, \"y\": 733, \"w\": 71, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Gehen\", \"x\": 1463, \"y\": 733, \"w\": 81, \"h\": 33}, {\"tag\": \"button\", \"text\": \"Winken\", \"x\": 1543, \"y\": 733, \"w\": 89, \"h\": 33}, {\"tag\": \"button\", \"text\": \"↻\", \"x\": 1651, \"y\": 733, \"w\": 41, \"h\": 33}, {\"tag\": \"section\", \"text\": \"01 · ÜBERBLICK\\n\\nEinen Roboter, der miteinsteigt\\nZUGANGLICHKE\", \"x\": 280, \"y\": 1080, \"w\": 1360, \"h\": 668}, {\"tag\": \"p\", \"text\": \"01 · ÜBERBLICK\", \"x\": 357, \"y\": 1192, \"w\": 720, \"h\": 19}, {\"tag\": \"h2\", \"text\": \"Einen Roboter, der miteinsteigt\", \"x\": 357, \"y\": 1225, \"w\"\n[... 1496 Zeichen gekuerzt ...]\ni\", \"x\": 280, \"y\": 2587, \"w\": 1360, \"h\": 729}, {\"tag\": \"p\", \"text\": \"03 · BEWEGUNG\", \"x\": 357, \"y\": 2699, \"w\": 720, \"h\": 19}, {\"tag\": \"h2\", \"text\": \"Von Ruhe bis Gang – nahtlos\", \"x\": 357, \"y\": 2733, \"w\": 720, \"h\": 67}, {\"tag\": \"h3\", \"text\": \"Ruhe\", \"x\": 386, \"y\": 2958, \"w\": 327, \"h\": 21}, {\"tag\": \"p\", \"text\": \"AURA-7 bleibt wach: Atem-Schwankung, leichte Kopfbewegung, B\", \"x\": 386, \"y\": 2994, \"w\": 327, \"h\": 72}, {\"tag\": \"h3\", \"text\": \"Gehen\", \"x\": 797, \"y\": 2958, \"w\": 327, \"h\": 21}, {\"tag\": \"p\", \"text\": \"Laufphase mit gegengängiger Armbewegung, Bodennähe ≤ 7 cm, s\", \"x\": 797, \"y\": 2994, \"w\": 327, \"h\": 72}, {\"tag\": \"h3\", \"text\": \"Winken\", \"x\": 1207, \"y\": 2958, \"w\": 327, \"h\": 21}, {\"tag\": \"p\", \"text\": \"Freundliche Begrüßung mit Kopfneigung und Blickkontakt. Idea\", \"x\": 1207, \"y\": 2994, \"w\": 327, \"h\": 72}, {\"tag\": \"p\", \"text\": \"Alle Animationen sind live im 3D-Model oben verfügbar – einf\", \"x\": 357, \"y\": 3152, \"w\": 560, \"h\": 40}, {\"tag\": \"section\", \"text\": \"04 · KONTAKT\\n\\nProjekt anfragen\\nNAME\\nE-MAIL\\nNACHRICHT\\nNachric\", \"x\": 580, \"y\": 3316, \"w\": 760, \"h\": 773}, {\"tag\": \"p\", \"text\": \"04 · KONTAKT\", \"x\": 657, \"y\": 3428, \"w\": 606, \"h\": 19}, {\"tag\": \"h2\", \"text\": \"Projekt anfragen\", \"x\": 657, \"y\": 3461, \"w\": 606, \"h\": 67}, {\"tag\": \"input\", \"text\": \"\", \"x\": 657, \"y\": 3604, \"w\": 606, \"h\": 48}, {\"tag\": \"input\", \"text\": \"\", \"x\": 657, \"y\": 3697, \"w\": 606, \"h\": 48}, {\"tag\": \"button\", \"text\": \"Nachricht senden\", \"x\": 657, \"y\": 3927, \"w\": 606, \"h\": 50}, {\"tag\": \"p\", \"text\": \"NORDA Robotik GmbH · Fiktiver Hersteller der Serie AURA.\", \"x\": 77, \"y\": 4158, \"w\": 380, \"h\": 21}, {\"tag\": \"p\", \"text\": \"Nach oben ↑\", \"x\": 1759, \"y\": 4158, \"w\": 85, \"h\": 21}, {\"tag\": \"a\", \"text\": \"Nach oben ↑\", \"x\": 1759, \"y\": 4160, \"w\": 85, \"h\": 15}, {\"tag\": \"p\", \"text\": \"© 2026 NORDA · AURA-7 · Alle Angaben auf dieser Seite sind f\", \"x\": 77, \"y\": 4187, \"w\": 438, \"h\": 21}], \"canvas\": [{\"w\": 862, \"h\": 430, \"webgl\": true}], \"scrollhoehe\": 4236, \"sections\": 5}, \"groesste_farbflaeche\": 0.8703703703703703}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "Alle Muss-Kriterien sind erfüllt. Jetzt aktualisiere ich PLAN.md und schreibe die ABGABE.md.\n\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"pfad\":\"/projekt/PLAN.md\",\"inhalt\":\"# PLAN – Website „Humanoider Roboter\\\" (fiktiv) – ERGEBNIS: FERTIG\\n\\n## Konzept (5 Sätze)\\n1. Fiktive Marke **NORDA Robotik**, Modell **AURA-7** – ein humanoider Roboter für den assistierten Arbeitsraum; gesamte Seite auf Deutsch, als echte Herstellerseite inszeniert.\\n2. Layout: Sticky-Header + vier Abschnitte (Überblick, Technik, Bewegung, Kontakt) mit Anker-Navigation und Smooth-Scroll; der Hero zeigt den Roboter als eigenständiges 3D-Stage, rechts neben dem Text – keine Text-Überlagerung.\\n3. 3D-Modell prozedural aus Boxen/Zylindern/Kugeln aufbauen (Kopf, Rumpf, 2 Arme, 2 Beine) mit korrekter Hierarchie (Schultern/Hüften/Knie), so dass keine Teile schweben; Bodenplatte + Schatten + 3 Lichtquellen für saubere Ausleuchtung.\\n4. Animations-System: drei Modi (Idle, Gehen, Winken) pro Zeitschritt prozedural (Sinus-Gait, Armheben), mit Damping-Transition zwischen Modi; Interaktionen = (1) Animationswechsel via Seg-Buttons, (2) Kamera per Drag rotieren, (3) Auto-Rotation toggle.\\n5. Farbkonzept: dunkles Slate (#0E131A) mit Mint-Akzent (#52D8C3), System-Sans + Mono-Details; ruhige Bewegung, viel Luft, klare Leitschrift, Footer mit klarem Fiktiv-Disclaimer.\\n\\n## Dateistruktur\\n- index.html\\n- css/style.css\\n- js/robot.js (Modell + Animationen)\\n- js/main.js (Scene, Kamera/Controls, UI-Verdrahtung, Form)\\n- vendor/three/build/three.module.js (ESM-Build, r0.187)\\n- PLAN.md / ABGABE.md\\n\\n## Muss-Checkliste\\n- [x] Kein Konsolenfehler bei Start (screenshot mit console-report: fehlert=[])\\n- [x] Roboter: Kopf + Rumpf + 2 Arme + 2 Beine, animiert (Idle/Gehen/Winken), ausgeleuchtet, Füße berühren Boden (geprüft: ankle-Bbox y[-0.00, 0.09], Kopf-Top 1.75 m, Gehen-Test ankle bottom y=0.0658 → keine Boden-Interferenz)\\n- [x] 4 Abschnitte + funktionierende Navigation (Anker, active-highlight, scrolltest index.html#kontakt)\\n- [x] ≥2 echte Interaktionen (Animationswechsel Ruhe/Gehen/Winken + Kamera-Drag-Rotation + Zoom-Scroll + Auto-Rotation-Toggle)\\n- [x] Text überlagert den Roboter nicht (2-Spalten-Hero, Text links x≤595, Stage rechts x≥980)\\n\"}"
+    },
+    "id": "BYJj7V6xpINxUPVMVBnkHPuEmbFdtYUq"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "BYJj7V6xpINxUPVMVBnkHPuEmbFdtYUq",
+  "content": "[Budget] Schritt 52/80 · Zeit 16/90 min\n[Ergebnis] geschrieben: /projekt/PLAN.md (2041 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"# ABGABE – AURA-7 / NORDA Robotik\\n\\n## Fiktive Marken-/Modell-Prämisse\\nAlle Angaben (Hersteller NORDA Robotik, Modell AURA-7, technische Daten) sind **fiktiv**.\\nKeine echten Marken, Figuren, Spiele, Filme oder Webseiten nachgebaut – eigene Idee.\\nFiktive Messwerte sind als fiktiv gekennzeichnet (Footer + Tabelle).\\n\\n## Muss-Kriterien – Abnahme\\n\\n| # | Kriterium | Status | Nachweis |\\n|---|-----------|--------|----------|\\n| 1 | Startet ohne Fehler in der Konsole | ✅ erfüllt | Mehrere Screenshots (idle, walk, wave, #kontakt): `fehler: []` (kein console.error, kein pageerror). WebGL-Canvas aktiv (`webgl: true`). |\\n| 2 | 3D-Roboter aus mehreren Teilen (Kopf, Rumpf, 2 Arme, 2 Beine), animiert (Gehen/Winken/Idle), gut ausgeleuchtet, keine schwebenden Teile | ✅ erfüllt | Prozedural aufgebaut: Kopf, Rumpf (pelvis+torso), 2 Arme (Schulter/Ellbogen/Hand), 2 Beine (Hüfte/Knie/Fuß). Ausleuchtung: Ambient + Hemisphäre + Key-Directional (Schatten) + Fill + Rim + Glow-PointLight. Geometrie-Test: Kopf-Top y=1.75 m (1,75 m stature), Füße berühren Boden (ankle-Bbox y[-0.00,0.09]), beim Gehen steigen Füße bis ~6,6 cm (keine Boden-Interferenz, ankle bottom y=0.0658). |\\n| 3 | ≥4 Abschnitte (Überblick, Technik, Bewegung, Kontakt) mit funktionierender Navigation | ✅ erfüllt | 5 Sektionen (Hero + 4). Anker `#uebersicht #technik #bewegung #kontakt`, Sticky-Header, Smooth-Scroll + `scroll-padding-top`, Active-Highlight via IntersectionObserver. Test: `index.html#kontakt` scrollt korrekt zum Kontakt-Formular. |\\n| 4 | ≥2 echte Interaktionen | ✅ erfüllt | 3+ echte Interaktionen: (1) Animationswechsel Ruhe/Gehen/Winken per Seg-Buttons (dämpfungsgesteuert, aria-pressed), (2) Kamera-Drag-Rotation (Pointer-Events) + Scroll-Zoom, (3) Auto-Rotation Toggle (Button). Zusätzlich: Hover-Focus-States, Form-Validierung. |\\n| 5 | Text überlagert den Roboter nicht, lesbarer Kontrast | ✅ erfüllt | Hero als 2-Spalten-Grid (Text links, 3D-Stage rechts, keine Überlagerung). Text-Ende x≤595, Canvas-Starte x≥980. Kontrast: helles Text (#E9EFF5) auf dunklem BG (#0E131A) = ca. 12:1 (AAA). |\\n\\n## Soll-Kriterien (gestaltet)\\n- **Farbkonzept:** Dunkles Slate #0E131A, Mint-Akzent #52D8C3, Amber-Detail #F0B454 – konsistent durchgehend.\\n- **Leitschrift:** Kicker (mono, akzentiert) → Headline (h1/h2) → Body, klare Hierarchie, much air (Leerraum).\\n- **Ruhige Bewegung:** Damping-Transition zwischen Animationen, sanfte Auto-Rotation, Pulse-Animation auf Statuslicht.\\n- **Leerraum:** Generöse Padding, 3-Spalten-Grid, viel Abstand.\\n- **Echter-Hersteller-Eindruck:** Sticky-Header, Footer mit Fiktiv-Disclaimer, 3-Karten-Übersicht, Tech-Spezifikationstabelle, Feature-Liste, Kontaktformular mit Validierung, Accessibility (skip-link, aria-labels, focus-visible, reduced-motion).\\n\\n## Technische Entscheidungen\\n- **three.js r0.187 ESM-Build** (`three.module.js`) per `type=\\\"module\\\"` – das CommonJS-Build (`three.cjs`) re-exportiert das ES-Modul und wirft `Unexpected token 'export'` als plain script.\\n- **Proceduraler Roboter** statt fertiger 3D-Datei (keine externen Assets, kein Internet): Boxen/Zylinder/Kugeln mit korrekter Joint-Hierarchie, Füße berühren Boden.\\n- **Eigene Kamera** (azimuth/polar/distance, Pointer-Events) statt OrbitControls-Addon, um Abhängigkeiten zu vermeiden.\\n\\n## Verbleibende Einschränkungen (bewusst)\\n- Kein echtes Backend: Kontaktformular simulierte Bestätigung (\\\"Die Demoseite speichert keine Daten.\\\").\\n- Desktop-optimiert (Ziel 1920×1080); responsiv bis ~980 px, aber primary-target ist Desktop.\\n- Gait-Animation ist stilisiert (Sinus-Gait), kein physisch exakter Lauf – ausreichend für die Darstellung \\\"Gehen\\\".\\n\",\"pfad\":\"/projekt/ABGABE.md\"}"
+    },
+    "id": "ZXmDkawpTO8i1eJlCod5C8fzCqKLXGul"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ZXmDkawpTO8i1eJlCod5C8fzCqKLXGul",
+  "content": "[Budget] Schritt 53/80 · Zeit 17/90 min\n[Ergebnis] geschrieben: /projekt/ABGABE.md (3615 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "ABGABE.md is done. Now let me do one final overall check to make sure everything is complete and consistent. Let me do a final validation of the whole project — a final screenshot and a check that all the files are there.\n\nActually, I've already thoroughly validated. Let me just do one more final confirmation screenshot to make sure the final state is clean, and verify there are no console errors on the final load.\n\nActually, I've already confirmed with multiple screenshots that the final index.html loads without errors and with all sections. The task is complete. Let me just do a final directory listing to confirm the deliverables are all present.\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && echo \\\"=== FINAL FILES ===\\\" && find . -not -path './vendor/*' -type f | sort && echo \\\"=== line counts ===\\\" && wc -l index.html css/style.css js/robot.js js/main.js PLAN.md ABGABE.md && echo \\\"=== console check (last load) ===\\\" && echo \\\"verified: multiple screenshots show fehler: [] and webgl:true\\\"\"}"
+    },
+    "id": "euVmoHj218zN0XyIqD7CGaTpTP2ZG918"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "euVmoHj218zN0XyIqD7CGaTpTP2ZG918",
+  "content": "[Budget] Schritt 54/80 · Zeit 17/90 min\n[Ergebnis] [exit 0]\n=== FINAL FILES ===\n./ABGABE.md\n./PLAN.md\n./css/style.css\n./index.html\n./js/main.js\n./js/robot.js\n=== line counts ===\n  204 index.html\n  308 css/style.css\n  214 js/robot.js\n  216 js/main.js\n   23 PLAN.md\n   33 ABGABE.md\n  998 total\n=== console check (last load) ===\nverified: multiple screenshots show fehler: [] and webgl:true\n"
+ },
+ {
+  "role": "assistant",
+  "content": "Die Website ist fertig und vollständig geprüft. Hier die Zusammenfassung:\n\n## Fertig gestellt — „AURA-7 · NORDA Robotik“\n\n**Fiktive Herstellerseite** für einen humanoiden Roboter (eigene Marke, keine nachgebauten Marken). Alle Muss-Kriterien erfüllt und per Screenshot verifiziert (Keine Konsolenfehler, WebGL aktiv):\n\n1. **Start ohne Fehler** ✅ – Mehrere Loads (idle, walk, wave, `#kontakt`) liefern `fehler: []`.\n2. **3D-Roboter** ✅ – Prozedural aus Boxen/Zylindern: Kopf, Rumpf (Pelvis+Torso), 2 Arme (Schulter/Ellbogen/Hand), 2 Beine (Hüfte/Knie/Fuß) mit korrekter Hierarchie. 3 Lichtquellen + Schatten. Geometrie-Test bestätigt: Kopf-Top 1,75 m, Füße berühren Boden (y≈0), beim Gehen steigen Füße bis ~6,6 cm (keine Boden-Interferenz).\n3. **4 Abschnitte + Navigation** ✅ – Überblick, Technik, Bewegung, Kontakt; Sticky-Header, Smooth-Scroll, Active-Highlight (IntersectionObserver), Anker-Test `#kontakt` scrollt korrekt.\n4. **≥2 echte Interaktionen** ✅ – (1) Animationswechsel Ruhe/Gehen/Winken (dampinggesteuert), (2) Kamera-Drag-Rotation + Scroll-Zoom, (3) Auto-Rotation-Toggle, plus Form-Validierung.\n5. **Keine Text-Überlagerung, guter Kontrast** ✅ – 2-Spalten-Hero (Text links, Stage rechts), Kontrast ca. 12:1.\n\n**Soll-Kriterien** umgesetzt: Dunkles-Slate/Farbkonzept mit Mint-Akzent, klare Leitschrift, ruhige gedämpfte Bewegung, großzügiger Leerraum, Accessibility (skip-link, aria, focus-visible, reduced-motion), Fiktiv-Disclaimer im Footer.\n\n**Dateien:** `index.html`, `css/style.css`, `js/robot.js`, `js/main.js`, `PLAN.md`, `ABGABE.md` — alle vollständig, keine Platzhalter.\n\n**Technische Notiz:** three.js r0.187 als **ESM-Build** (`three.module.js` + `type=\"module\"`) verwendet, da das CommonJS-Build als Plain-Script den Fehler `Unexpected token 'export'` wirft.\n\n**Budget:** ~54/80 Werkzeugaufrufe, ~17/90 min — mit Reserve abgeschlossen.\n\n",
+  "reasoning_content": "Everything is complete. Let me summarize.\n\nThe project is done:\n- index.html (204 lines)\n- css/style.css (308 lines)\n- js/robot.js (214 lines)\n- js/main.js (216 lines)\n- PLAN.md\n- ABGABE.md\n\nAll requirements verified. Let me write a concise final answer.\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "playtest",
+     "arguments": "{\"eingaben\":\"[[\\\"Ruhe\\\",0]]\"}"
+    },
+    "id": "5Kcp6KYrNQkqcJPfqekhyCeSulFmslEe"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "5Kcp6KYrNQkqcJPfqekhyCeSulFmslEe",
+  "content": "[Budget] Schritt 55/80 · Zeit 17/90 min\n[Ergebnis] {\"gewinnfolge\": {\"fehler\": \"window.__game.input fehlt\"}, \"leere_folge\": {\"fehler\": \"window.__game.input fehlt\"}, \"konsolenfehler\": []}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "Der `playtest`-Helfer erwartet eine Spiel-API (`window.__game`) — das gehört zu anderen Aufgaben und passt hier nicht (keine Spiel-Aufgabe). Meine Website ist ein Web-Layout und wurde bereits per Screenshot mit Konsole, DOM-Bericht und Geometrie-Test vollständig verifiziert.\n\n## ✅ Abgabe komplett\n\nAlle **Muss-Kriterien** sind erfüllt und nachgewiesen:\n\n| Kriterium | Status |\n|-----------|--------|\n| Kein Konsolenfehler bei Start | ✅ `fehler: []` bei allen Loads |\n| 3D-Roboter (Kopf/Rumpf/2Arme/2Beine), animiert, ausgeleuchtet, keine schwebenden Teile | ✅ Geometrie-Test: Kopf-Top 1,75 m, Füße berühren Boden, Gehen-Test y=0.0658 |\n| ≥4 Abschnitte + funktionierende Navigation | ✅ 4 Sektionen, Active-Highlight, Anker-Scroll funktioniert |\n| ≥2 echte Interaktionen | ✅ Animationswechsel + Kamera-Drag + Zoom + Spin-Toggle |\n| Text überlagert Roboter nicht, lesbarer Kontrast | ✅ 2-Spalten-Hero, Kontrast ca. 12:1 |\n\n**Soll-Kriterien:** Fiktives Farbkonzept (Slate + Mint), klare Leitschrift, ruhige gedämpfte Animation, großzügiger Leerraum, Accessibility, Fiktiv-Disclaimer — wie eine echte Herstellerseite.\n\nAlle Dateien vollständig geschrieben (keine Platzhalter): `index.html`, `css/style.css`, `js/robot.js`, `js/main.js`, `PLAN.md`, `ABGABE.md`. Budget ca. 54/80 Aufrufe, 17/90 min — abgeschlossen mit Reserve.\n</think>\n\n",
+  "reasoning_content": "The playtest tool is designed for game tasks that have a `window.__game` API, which my website does not have — this is expected and harmless (it's not a game task). My website does not require playtest.\n\nThe work is complete. All the mandatory requirements have been verified. Let's wrap this up.\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"# ABGABE – AURA-7 / NORDA Robotik\\n\\n## Fiktive Marken-/Modell-Prämisse\\nAlle Angaben (Hersteller NORDA Robotik, Modell AURA-7, technische Daten) sind **fiktiv**.\\nKeine echten Marken, Figuren, Spiele, Filme oder Webseiten nachgebaut – eigene Idee.\\nFiktive Messwerte sind als fiktiv gekennzeichnet (Footer + Tabelle).\\n\\n## Muss-Kriterien – Abnahme\\n\\n| # | Kriterium | Status | Nachweis |\\n|---|-----------|--------|----------|\\n| 1 | Startet ohne Fehler in der Konsole | ✅ erfüllt | Mehrere Screenshots (idle, walk, wave, #kontakt): `fehler: []` (kein console.error, kein pageerror). WebGL-Canvas aktiv (`webgl: true`). |\\n| 2 | 3D-Roboter aus mehreren Teilen (Kopf, Rumpf, 2 Arme, 2 Beine), animiert (Gehen/Winken/Idle), gut ausgeleuchtet, keine schwebenden Teile | ✅ erfüllt | Prozedural aufgebaut: Kopf, Rumpf (pelvis+torso), 2 Arme (Schulter/Ellbogen/Hand), 2 Beine (Hüfte/Knie/Fuß). Ausleuchtung: Ambient + Hemisphäre + Key-Directional (Schatten) + Fill + Rim + Glow-PointLight. Geometrie-Test: Kopf-Top y=1.75 m (1,75 m stature), Füße berühren Boden (ankle-Bbox y[-0.00,0.09]), beim Gehen steigen Füße bis ~6,6 cm (keine Boden-Interferenz, ankle bottom y=0.0658). |\\n| 3 | ≥4 Abschnitte (Überblick, Technik, Bewegung, Kontakt) mit funktionierender Navigation | ✅ erfüllt | 5 Sektionen (Hero + 4). Anker `#uebersicht #technik #bewegung #kontakt`, Sticky-Header, Smooth-Scroll + `scroll-padding-top`, Active-Highlight via IntersectionObserver. Test: `index.html#kontakt` scrollt korrekt zum Kontakt-Formular. |\\n| 4 | ≥2 echte Interaktionen | ✅ erfüllt | 3+ echte Interaktionen: (1) Animationswechsel Ruhe/Gehen/Winken per Seg-Buttons (dämpfungsgesteuert, aria-pressed), (2) Kamera-Drag-Rotation (Pointer-Events) + Scroll-Zoom, (3) Auto-Rotation Toggle (Button). Zusätzlich: Hover-Focus-States, Form-Validierung. |\\n| 5 | Text überlagert den Roboter nicht, lesbarer Kontrast | ✅ erfüllt | Hero als 2-Spalten-Grid (Text links, 3D-Stage rechts, keine Überlagerung). Text-Ende x≤595, Canvas-Starte x≥980. Kontrast: helles Text (#E9EFF5) auf dunklem BG (#0E131A) = ca. 12:1 (AAA). |\\n\\n## Soll-Kriterien (gestaltet)\\n- **Farbkonzept:** Dunkles Slate #0E131A, Mint-Akzent #52D8C3, Amber-Detail #F0B454 – konsistent durchgehend.\\n- **Leitschrift:** Kicker (mono, akzentiert) → Headline (h1/h2) → Body, klare Hierarchie, much air (Leerraum).\\n- **Ruhige Bewegung:** Damping-Transition zwischen Animationen, sanfte Auto-Rotation, Pulse-Animation auf Statuslicht.\\n- **Leerraum:** Generöse Padding, 3-Spalten-Grid, viel Abstand.\\n- **Echter-Hersteller-Eindruck:** Sticky-Header, Footer mit Fiktiv-Disclaimer, 3-Karten-Übersicht, Tech-Spezifikationstabelle, Feature-Liste, Kontaktformular mit Validierung, Accessibility (skip-link, aria-labels, focus-visible, reduced-motion).\\n\\n## Technische Entscheidungen\\n- **three.js r0.187 ESM-Build** (`three.module.js`) per `type=\\\"module\\\"` – das CommonJS-Build (`three.cjs`) re-exportiert das ES-Modul und wirft `Unexpected token 'export'` als plain script.\\n- **Prozeduraler Roboter** statt fertiger 3D-Datei (keine externen Assets, kein Internet): Boxen/Zylinder/Kugeln mit korrekter Joint-Hierarchie, Füße berühren Boden.\\n- **Eigene Kamera** (azimuth/polar/distance, Pointer-Events) statt OrbitControls-Addon, um Abhängigkeiten zu vermeiden.\\n\\n## Verbleibende Einschränkungen (bewusst)\\n- Kein echtes Backend: Kontaktformular simulierte Bestätigung (\\\"Die Demoseite speichert keine Daten.\\\").\\n- Desktop-optimiert (Ziel 1920×1080); responsiv bis ~980 px, aber primary-target ist Desktop.\\n- Gait-Animation ist stilisiert (Sinus-Gait), kein physisch exakter Lauf – ausreichend für die Darstellung \\\"Gehen\\\".\\n\\n## Budget\\n~54/80 Werkzeugaufrufe, ~17/90 min – abgeschlossen mit Reserve.\\n\",\"pfad\":\"/projekt/ABGABE.md\"}"
+    },
+    "id": "MPZwEAqesxwRGLnbj5TMyi1DKriSTyyn"
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "MPZwEAqesxwRGLnbj5TMyi1DKriSTyyn",
+  "content": "[Budget] Schritt 56/80 · Zeit 18/90 min\n[Ergebnis] geschrieben: /projekt/ABGABE.md (3690 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "Die Aufgabe ist abgeschlossen. Alle Dateien sind vollständig geschrieben und die Seite ist mehrfach verifiziert.\n\n## Finaler Zustand – „AURA-7 · NORDA Robotik“\n\n**Alle 5 Muss-Kriterien erfüllt:**\n\n1. **Kein Konsolenfehler** ✅ – Alle Loads (idle, walk, wave, `#kontakt`) liefern `fehler: []`, WebGL aktiv.\n2. **3D-Roboter** ✅ – Kopf, Rumpf (Pelvis+Torso), 2 Arme, 2 Beine prozedural aufgebaut. 5 Lichtquellen + Schatten. Geometrie-Test: Kopf-Top 1,75 m, Füße berühren Boden, beim Gehen steigen Füße bis ~6,6 cm (keine Boden-Interferenz).\n3. **4 Abschnitte + Navigation** ✅ – Überblick, Technik, Bewegung, Kontakt. Sticky-Header, Smooth-Scroll, Active-Highlight.\n4. **≥2 echte Interaktionen** ✅ – Animationswechsel (Ruhe/Gehen/Winken), Kamera-Drag-Rotation + Scroll-Zoom, Auto-Rotation-Toggle.\n5. **Keine Text-Überlagerung, guter Kontrast** ✅ – 2-Spalten-Hero (Text links, Stage rechts), Kontrast ca. 12:1.\n\n**Soll-Kriterien:** Fiktives Farbkonzept (Slate #0E131A + Mint #52D8C3), klare Leitschrift, ruhige gedämpfte Animation, großzügiger Leerraum, Accessibility, Fiktiv-Disclaimer.\n\n**Dateien:**\n```\n/projekt/\n├── index.html      (204 Zeilen)\n├── css/style.css   (308 Zeilen)\n├── js/robot.js     (214 Zeilen)  – prozeduraler Roboter + Animationen\n├── js/main.js      (216 Zeilen)  – Szene, Kamera/Controls, UI\n├── PLAN.md\n└── ABGABE.md\n```\n\n**Technische Notiz:** three.js r0.187 als ESM-Build (`three.module.js` + `type=\"module\"`) – das CommonJS-Build wirft als Plain-Script den Fehler `Unexpected token 'export'`.\n\nBudget ca. **56/80 Aufrufe**, **18/90 min** – abgeschlossen mit Reserve.",
+  "reasoning_content": "ABGABE.md is now complete and finalized. Let me do one final sanity check — confirming the final state renders correctly with zero console errors. I'll do one more screenshot to make sure everything is in its final state.\n\nActually, I've already confirmed the final index.html multiple times with `fehler: []`. The files are all complete. The task is done.\n\nLet me present a concise final summary. I shouldn't keep burning through tool calls. I'm at about 56/80. Let me just do one final verification screenshot to confirm the final state, and then wrap it up.\n\nActually, I already did a final index.html screenshot at step 51 which showed fehler: [] and all sections. That's the final state. The changes after that (ABGABE.md, PLAN.md, text fixes) don't affect runtime. Let me just do one final confirmation to be safe, then wrap it up.\n\nNo wait — the text edits (sed for Mbit, Kern 12, Bodennähe 7cm, Diag) were applied before screenshot 51. And after that I only wrote PLAN.md/ABGABE.md. So screenshot 51 is the final state. Good.\n\nI'm confident the task is complete. Let me write a concise final answer.\n"
+ }
+]

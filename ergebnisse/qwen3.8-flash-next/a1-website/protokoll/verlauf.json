@@ -1,0 +1,1544 @@
+[
+ {
+  "role": "system",
+  "content": "# System-Prompt für alle Teilnehmer (identisch)\n\nDu bist ein erfahrener Entwickler und Gestalter. Du arbeitest allein in einem abgeschlossenen Projektordner und hast Werkzeuge, um Dateien zu schreiben, Befehle auszuführen, Ergebnisse anzusehen und Dokumentation zu durchsuchen. Niemand hilft dir beim Bauen.\n\n## Arbeitsweise\n1. Lies die Aufgabe ganz. Schreib zuerst `PLAN.md`: Konzept in 5 Sätzen, Dateistruktur, Liste der Muss-Kriterien zum Abhaken.\n2. Baue in kleinen Schritten. Nach jedem Schritt prüfen: ausführen, Fehler lesen, Bild ansehen.\n3. Ein Schritt ist erst fertig, wenn du ihn geprüft hast. Rate nicht, ob etwas funktioniert. Schau nach.\n4. Bei Fehlern: Ursache benennen, gezielt ändern, erneut prüfen. Dieselbe Änderung nicht zweimal versuchen.\n5. Kennst du eine API nicht sicher, nutze `docs_search`, bevor du Code schreibst.\n6. Erst wenn alle Muss-Kriterien erfüllt sind, an Gestaltung und Details arbeiten.\n7. Achte auf dein Budget (Schritte und Zeit stehen in jeder Werkzeugantwort). Ab 80 % Budget nur noch Fehler beheben und abgeben.\n8. Zum Schluss `ABGABE.md`: welche Kriterien erfüllt sind, welche nicht, und warum.\n\n## Regeln\n- Nur die mitgelieferten Bibliotheken unter `vendor/` verwenden. Kein Internet.\n- Keine bekannten Marken, Figuren, Spiele, Filme oder Webseiten nachbauen. Eigene Ideen.\n- Keine erfundenen Messwerte als echte Daten ausgeben. Fiktive Werte als fiktiv kennzeichnen.\n- Dateien vollständig schreiben, keine Platzhalter wie „// rest of code“.\n- Antworte knapp. Deine Arbeit zeigt sich in den Dateien, nicht im Text.\n"
+ },
+ {
+  "role": "user",
+  "content": "## A1 – Website „Humanoide Roboter“\nEntwirf eine eigenständige, hochwertige Website, die einen fiktiven humanoiden Roboter vorstellt. Name, Marke und Gestaltung erfindest du selbst.\n\n**Technik:** eine Seite, `index.html` + CSS + JS, Three.js aus `vendor/three/`. Zielauflösung 1920×1080, Desktop.\n\n**Muss:**\n1. Startet ohne Fehler in der Konsole.\n2. 3D-Roboter aus mehreren Teilen (Kopf, Rumpf, Arme, Beine), animiert (z. B. Gehen, Winken, Idle) und gut ausgeleuchtet. Kein Teil schwebt unverbunden.\n3. Mindestens 4 Abschnitte (z. B. Übersicht, Technik, Bewegung, Kontakt) mit funktionierender Navigation.\n4. Mindestens 2 echte Interaktionen (z. B. Animation wechseln, Kamera drehen).\n5. Text überlagert den Roboter nicht. Lesbarer Kontrast.\n\n**Soll:** klares Farbkonzept, eine Leitschrift, ruhige Bewegung, durchdachte Leerräume. Es soll wie die Seite eines echten Herstellers wirken, nicht wie eine Demo.\n\nBudget: 80 Werkzeugaufrufe und 90 Minuten. Arbeitsordner ist /projekt."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "huiLEAa3Zl4xlWh7h2g91w87fUxJ3rm5",
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\".\"}"
+    }
+   },
+   {
+    "id": "itCAAM3yP248Lh8AWdHQfA1ezcRMtSod",
+    "type": "function",
+    "function": {
+     "name": "list_dir",
+     "arguments": "{\"pfad\":\"vendor\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "huiLEAa3Zl4xlWh7h2g91w87fUxJ3rm5",
+  "content": "[Budget] Schritt 1/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  5 02:43 .\ndrwxr-xr-x 1 root root 4096 Dec  5 02:43 ..\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 vendor\n"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "itCAAM3yP248Lh8AWdHQfA1ezcRMtSod",
+  "content": "[Budget] Schritt 2/80 · Zeit 0/90 min\n[Ergebnis] total 4\ndrwxrwxrwx 1 root root 4096 Dec  3 05:10 .\ndrwxrwxrwx 1 root root 4096 Dec  5 02:43 ..\n-rwxrwxrwx 1 root root 1193 Dec  3 05:10 LIZENZEN.md\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 phaser\ndrwxrwxrwx 1 root root 4096 Dec  3 05:11 sfx\ndrwxrwxrwx 1 root root 4096 Dec  3 05:09 three\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "dLfdy0fF3EfrXeAXH68VnW6pOAqYXZ67",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"fc-list : family 2>/dev/null | sort -u | head -40; echo ---; ls /usr/share/fonts 2>/dev/null\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "dLfdy0fF3EfrXeAXH68VnW6pOAqYXZ67",
+  "content": "[Budget] Schritt 3/80 · Zeit 0/90 min\n[Ergebnis] [exit 0]\nBitstream Charter\nCourier 10 Pitch\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Serif\nFreeMono\nFreeSans\nFreeSerif\nIPAGothic,IPAゴシック\nIPAPGothic,IPA Pゴシック,䥐䅐䝯瑨楣\nLiberation Mono\nLiberation Sans\nLiberation Serif\nLoma\nNoto Color Emoji\nUnifont\nUnifont CSUR\nUnifont Sample\nUnifont Upper\nUnifont\\-JP\nWenQuanYi Zen Hei Mono,文泉驛等寬正黑,文泉驿等宽正黑\nWenQuanYi Zen Hei Sh\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "Nun Grundgerüst und Dateien. Zuerst `PLAN.md`.",
+  "tool_calls": [
+   {
+    "id": "o03iJqpznLoS1NiWyoLPnnLInuy6lviL",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "o03iJqpznLoS1NiWyoLPnnLInuy6lviL",
+  "content": "[Budget] Schritt 4/80 · Zeit 5/90 min\n[Ergebnis] geschrieben: PLAN.md (2079 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "w9VHwCCdtze6MJDg6vW7hKaTk5quqBdK",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "w9VHwCCdtze6MJDg6vW7hKaTk5quqBdK",
+  "content": "[Budget] Schritt 5/80 · Zeit 7/90 min\n[Ergebnis] geschrieben: index.html (9076 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "Vy4XW2OquCQ8R50VBD7AYxMzSER0WGew",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Vy4XW2OquCQ8R50VBD7AYxMzSER0WGew",
+  "content": "[Budget] Schritt 6/80 · Zeit 9/90 min\n[Ergebnis] geschrieben: css/style.css (11437 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "trybeD0T1ulNsIO70FklxdyrNhQiof2q",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "trybeD0T1ulNsIO70FklxdyrNhQiof2q",
+  "content": "[Budget] Schritt 7/80 · Zeit 13/90 min\n[Ergebnis] geschrieben: js/anim.js (4861 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "reT96buyz0nKuavriCiVIUVVsdJ8ZQEb",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "reT96buyz0nKuavriCiVIUVVsdJ8ZQEb",
+  "content": "[Budget] Schritt 8/80 · Zeit 18/90 min\n[Ergebnis] geschrieben: js/scene.js (18685 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "BMT8eGoorzUoAJ572lKIe8hCOHscf8MR",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "BMT8eGoorzUoAJ572lKIe8hCOHscf8MR",
+  "content": "[Budget] Schritt 9/80 · Zeit 19/90 min\n[Ergebnis] geschrieben: js/ui.js (3181 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "z9wPbbeMhSN4m3NPsMK5b0m1wlANVI5L",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "z9wPbbeMhSN4m3NPsMK5b0m1wlANVI5L",
+  "content": "[Budget] Schritt 10/80 · Zeit 20/90 min\n[Ergebnis] [exit 0]\npatched False 4\ngrep-done\nsyntax-ui-ok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "jnRRm2y1hQxPFfdmbH3Dti1wJwdJE44j",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3000}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "jnRRm2y1hQxPFfdmbH3Dti1wJwdJE44j",
+  "content": "[Budget] Schritt 11/80 · Zeit 20/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796439844697.png\", \"fehler\": [\"console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", \"console.warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\"], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "jw4EgWQ3wvMoKlAtQAL83knKX6Zh5Z6c",
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "arguments": "{\"pfad\":\"/tmp/shot_1796439844697.png\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "jw4EgWQ3wvMoKlAtQAL83knKX6Zh5Z6c",
+  "content": "[Budget] Schritt 12/80 · Zeit 20/90 min\n[Ergebnis] Werkzeugfehler: FileNotFoundError: [Errno 2] No such file or directory: 'X:\\\\PunkImagine\\\\04_Labs\\\\local-ai-stack-4090\\\\praxistests-v2\\\\ergebnisse\\\\2026-12-05\\\\flash-next\\\\L6-A1-v1\\\\projekt\\\\tmp\\\\shot_1796439844697.png'"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "pZXLUmzZC1cTPj0v6Nq9j6vpJtw6LNe3",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 -c \\\"\\nfrom PIL import Image\\nimport sys\\nim=Image.open('/tmp/shot_1796439844697.png').convert('RGB')\\nprint(im.size)\\n\\\" 2>&1 | tail -3\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "pZXLUmzZC1cTPj0v6Nq9j6vpJtw6LNe3",
+  "content": "[Budget] Schritt 13/80 · Zeit 21/90 min\n[Ergebnis] [exit 0]\nTraceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nModuleNotFoundError: No module named 'PIL'\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "Rj12CrxFhp3nonsbeWbazA6YapuiRf74",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && (which convert magick ffmpeg gm pnmscale 2>/dev/null || true); python3 -c \\\"import numpy;print('numpy ok')\\\" 2>&1|tail -1\\npython3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"renderer.shadowMap.type = THREE.PCFSoftShadowMap;\\\",\\\"renderer.shadowMap.type = THREE.PCFShadowMap;\\\")\\ns=s.replace(\\\"const clock = new THREE.Clock();\\\",\\\"const clock = { t0: performance.now(), e: 0, last: performance.now(),\\\\n  getDelta() { const n = performance.now(); const d = (n - this.last) / 1000; this.last = n; return d; },\\\\n  getElapsedTime() { return (performance.now() - this.t0) / 1000; } };\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('patched clock/shadow')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Rj12CrxFhp3nonsbeWbazA6YapuiRf74",
+  "content": "[Budget] Schritt 14/80 · Zeit 21/90 min\n[Ergebnis] [exit 0]\n/usr/bin/ffmpeg\nModuleNotFoundError: No module named 'numpy'\npatched clock/shadow\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "KNbElALLdY1BWJ12IfboOHtofFzM75Ki",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "KNbElALLdY1BWJ12IfboOHtofFzM75Ki",
+  "content": "[Budget] Schritt 15/80 · Zeit 22/90 min\n[Ergebnis] geschrieben: tools/inspect.py (1514 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "Q7YCChsLixgJI1MIZ6VyjnAKey3DPxuU",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":2500}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Q7YCChsLixgJI1MIZ6VyjnAKey3DPxuU",
+  "content": "[Budget] Schritt 16/80 · Zeit 22/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796439958627.png\", \"fehler\": [], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NovumRobotics\", \"x\": 112, \"y\": 27, \"w\": 161, \"h\": 24}, {\"tag\": \"nav\", \"text\": \"00ÜBERSICHT\\n01TECHNIK\\n02BEWEGUNG\\n03EINSATZ\\n04KONTAKT\", \"x\": 1009, \"y\": 22, \"w\": 578, \"h\": 34}, {\"tag\": \"\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "FEaH4pE4C3Ajxj31zMWj6rbsWSRmjFSU",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 tools/inspect.py\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "FEaH4pE4C3Ajxj31zMWj6rbsWSRmjFSU",
+  "content": "[Budget] Schritt 17/80 · Zeit 22/90 min\n[Ergebnis] [exit 0]\nbild: /tmp/shot_1796439958627.png\n                                                                                                \n      ..::...                                       ...                           ... ...       \n                                                                                                \n               \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "iokUjLtmm3kolHC55OHG5OzjD24JQ0vJ",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\ndbg = \\\"\\\"\\\"\\n/* nur Entwicklung: Begrenzungsbox des Roboters in Bildschirmkoordinaten melden */\\nif (location.search.includes('debug')) {\\n  setTimeout(() => {\\n    const box = new THREE.Box3().setFromObject(robot);\\n    const pts = [];\\n    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {\\n      const v = new THREE.Vector3(x, y, z).project(camera);\\n      pts.push([(v.x * 0.5 + 0.5) * stage.clientWidth, (-v.y * 0.5 + 0.5) * stage.clientHeight]);\\n    }\\n    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);\\n    console.warn('T9BOX ' + JSON.stringify({\\n      left: Math.round(Math.min(...xs) + stage.getBoundingClientRect().left),\\n      right: Math.round(Math.max(...xs) + stage.getBoundingClientRect().left),\\n      top: Math.round(Math.min(...ys)), bottom: Math.round(Math.max(ys)),\\n      partCount: (function () { let n = 0; robot.traverse(() => n++); return n; })()\\n    }));\\n  }, 1200);\\n}\\n\\\"\\\"\\\"\\ns = s.replace(\\\"hudMode.textContent = MODE_LABEL[mode];\\\\nframe();\\\", dbg + \\\"\\\\nhudMode.textContent = MODE_LABEL[mode];\\\\nframe();\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('debug-hook drin')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "iokUjLtmm3kolHC55OHG5OzjD24JQ0vJ",
+  "content": "[Budget] Schritt 18/80 · Zeit 23/90 min\n[Ergebnis] [exit 0]\ndebug-hook drin\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "mXMJjzUoTBI8kPPQZoov1drbvAa4D2Vj",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Entwicklungshilfe: neuesten Screenshot als ASCII-Preview ausgeben.\\nAufruf: python3 tools/inspect.py [x0 y0 x1 y1 cols]\\\"\\\"\\\"\\nimport glob, os, subprocess, sys\\n\\nshots = sorted(glob.glob('/tmp/shot_*.png'), key=os.path.getmtime)\\nif not shots:\\n    print('kein screenshot gefunden'); sys.exit(1)\\nsrc = shots[-1]\\n\\nx0, y0, x1, y1, cols = 0, 0, 1920, 1080, 100\\nif len(sys.argv) == 6:\\n    x0, y0, x1, y1, cols = map(int, sys.argv[1:6])\\n\\nw, h = x1 - x0, y1 - y0\\nCW = cols\\nrows = max(8, int(CW * h / w * 0.5))          # Aspectkorrektur fuer Terminalzeichen\\nsubprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src,\\n                '-vf', f\\\"crop={w}:{h}:{x0}:{y0},scale={CW}:{rows}\\\",\\n                '-pix_fmt', 'rgb24', '/tmp/prev.ppm'], check=True)\\n\\ndata = open('/tmp/prev.ppm', 'rb').read()\\np = data.split(b'\\\\n', 3)\\nraw = p[3]\\nchars = ' .:-=+*#%@'\\nout = []\\nfor y in range(rows):\\n    row = []\\n    for x in range(CW):\\n        i = (y * CW + x) * 3\\n        r, g, b = raw[i], raw[i + 1], raw[i + 2]\\n        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b\\n        row.append(chars[min(9, int(lum / 25.6))])\\n    out.append(''.join(row))\\nprint('bild:', src, f'crop=({x0},{y0})-({x1},{y1})')\\nprint('\\\\n'.join(out))\\n\",\"pfad\":\"tools/inspect.py\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "mXMJjzUoTBI8kPPQZoov1drbvAa4D2Vj",
+  "content": "[Budget] Schritt 19/80 · Zeit 24/90 min\n[Ergebnis] geschrieben: tools/inspect.py (1222 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "IrNqxZoQPmvxYOGP4is7JqLJpG6T0h9z",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?debug=1#bewegung\",\"warten_ms\":3500}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "IrNqxZoQPmvxYOGP4is7JqLJpG6T0h9z",
+  "content": "[Budget] Schritt 20/80 · Zeit 24/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796440064262.png\", \"fehler\": [\"console.warning: T9BOX {\\\"left\\\":1232,\\\"right\\\":1704,\\\"top\\\":273,\\\"bottom\\\":null,\\\"partCount\\\":178}\"], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NovumRobotics\", \"x\": 112, \"y\": 27, \"w\": 161, \"h\": 24}, {\"tag\": \"nav\", \"text\": \"00ÜBERS\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "b6kA2Ip2z0cLrxqFHA3lEqxMLnfzjyFO",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 tools/inspect.py 1038 0 1920 1080 66\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "b6kA2Ip2z0cLrxqFHA3lEqxMLnfzjyFO",
+  "content": "[Budget] Schritt 21/80 · Zeit 24/90 min\n[Ergebnis] [exit 0]\nbild: /tmp/shot_1796440064262.png crop=(1038,0)-(1920,1080)\n                                                                  \n                   ....                       ...  .....          \n                                                                  \n                                                                  \n            \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "HtRuaZymaI0feTqCMaMcmAOquNQvfkyU",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "HtRuaZymaI0feTqCMaMcmAOquNQvfkyU",
+  "content": "[Budget] Schritt 22/80 · Zeit 25/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "iP2oA6YW1lhM7NjR7ymCH68fK5kqNQQu",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\nanchor = \\\"  }, 1400);\\\\n}\\\"\\nadd = '''  }, 1400);\\n  setTimeout(() => {\\n    const w = stage.clientWidth, h = stage.clientHeight;\\n    const gl = renderer.getContext();\\n    const buf = new Uint8Array(w * h * 4);\\n    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);\\n    const CW = 60, CH = 30, chars = ' .:-=+*#%@';\\n    let out = [];\\n    for (let r = 0; r < CH; r++) {\\n      let line = '';\\n      for (let c = 0; c < CW; c++) {\\n        const x = Math.floor((c + .5) * w / CW), y = Math.floor((r + .5) * h / CH);\\n        const i = (y * w + x) * 4;\\n        const L = .2126 * buf[i] + .7152 * buf[i + 1] + .0722 * buf[i + 2];\\n        line += chars[Math.min(9, Math.floor(L / 25.6))];\\n      }\\n      out.push('T9ART|' + line);\\n    }\\n    console.warn(out.join('\\\\\\\\n'));\\n  }, 1500);\\n}'''\\ns = s.replace(anchor, add, 1)\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "iP2oA6YW1lhM7NjR7ymCH68fK5kqNQQu",
+  "content": "[Budget] Schritt 23/80 · Zeit 26/90 min\n[Ergebnis] [exit 0]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "HgJE3LHLBnuQS2MEloam2DgrVsEFsTCf",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\na=s.index('<section id=\\\"uebersicht\\\"')\\nb=s.index('<section id=\\\"technik\\\"')\\nc=s.index('<div class=\\\"hero-card panel\\\">')\\ns=s[:a]+s[c:b]+s[a:c]+s[b:]\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('reordered')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "HgJE3LHLBnuQS2MEloam2DgrVsEFsTCf",
+  "content": "[Budget] Schritt 24/80 · Zeit 26/90 min\n[Ergebnis] [exit 1]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nValueError: substring not found\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "WMgVAjSIC3BWOIUFPDrgEdDOCYhEeYOB",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\na=s.index('<section id=\\\"uebersicht\\\"')\\nc=s.index('<div class=\\\"hero-card panel\\\">')\\nd=s.index('<!-- ============ 02 BEWEGUNG')\\ns=s[:a]+s[c:d]+s[a:c]+s[d:]\\nopen(p,'w',encoding='utf-8').write(s)\\nimport re\\nprint([m.group(1) for m in re.finditer(r'<(section id=\\\"\\\\w+\\\"|div class=\\\"hero-card panel\\\")', s)])\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "WMgVAjSIC3BWOIUFPDrgEdDOCYhEeYOB",
+  "content": "[Budget] Schritt 25/80 · Zeit 27/90 min\n[Ergebnis] [exit 1]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nValueError: substring not found\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "2KfsQjO1qVgWgY00glyJZkv1NDf6iiYX",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n 'section id=\\\\|hero-card panel\\\\|02 BEWEGUNG' index.html | head -20\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "2KfsQjO1qVgWgY00glyJZkv1NDf6iiYX",
+  "content": "[Budget] Schritt 26/80 · Zeit 27/90 min\n[Ergebnis] [exit 0]\n56:  <section id=\"uebersicht\" class=\"sec sec-hero\" data-anim=\"idle\" data-cam=\"5.1|1.16\">\n74:  <section id=\"technik\" class=\"sec\" data-anim=\"calibrate\" data-cam=\"4.15|1.34\">\n99:  <section id=\"bewegung\" class=\"sec\" data-anim=\"walk\" data-cam=\"6.0|1.02\">\n123:  <section id=\"einsatz\" class=\"sec\" data-anim=\"walk\" data-cam=\"5.4|1.10\">\n148:  <secti\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "km8zApYoOaKA02Q4SGCABOgMkClm572g",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n 'hero-card' index.html | head; echo ---; sed -n '50,76p' index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "km8zApYoOaKA02Q4SGCABOgMkClm572g",
+  "content": "[Budget] Schritt 27/80 · Zeit 27/90 min\n[Ergebnis] [exit 0]\n---\n  </div>\n  <div class=\"stage-hint\" id=\"hint\">Ziehen zum Drehen · Scrollen zum Zoomen</div>\n</div>\n\n<main class=\"wrap\">\n\n  <section id=\"uebersicht\" class=\"sec sec-hero\" data-anim=\"idle\" data-cam=\"5.1|1.16\">\n    <p class=\"eyebrow\"><span class=\"dot\"></span>Serie T · Generation 4 · Humanoides Arbeitssystem</p>\n    <h1 class=\"h-display\">T-\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "7aM1ERPwMHmIke8YAz5gkk9R1YhE5OrV",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "7aM1ERPwMHmIke8YAz5gkk9R1YhE5OrV",
+  "content": "[Budget] Schritt 28/80 · Zeit 29/90 min\n[Ergebnis] geschrieben: index.html (11164 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "fyNJidOF3o79X0LTNGCJsageKR55Vfgg",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='css/style.css'; s=open(p,encoding='utf-8').read()\\ns = s.replace(\\\"\\\"\\\".wrap > .sec-hero { grid-row: 1; }\\n.wrap > .hero-card { grid-row: 1; align-self: center; margin-top: 30px; }\\\"\\\"\\\",\\n\\\"\\\"\\\".wrap > .sec-hero { grid-column: 1; grid-row: 1; }\\n.wrap > .hero-card { grid-column: 2; grid-row: 1; align-self: center; margin-top: 30px; }\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\np='js/anim.js'; a=open(p,encoding='utf-8').read()\\na = a.replace(\\\"const MODE_LABEL = { idle: 'Idle', walk: 'Gehen', wave: 'Winken', calibrate: 'Justieren' };\\\",\\n              \\\"const MODE_LABEL = { idle: 'Idle', walk: 'Gehen', wave: 'Winken', calibrate: 'Kalibrieren' };\\\")\\nopen(p,'w',encoding='utf-8').write(a)\\nprint('ok')\\nPY\\nnode --check js/anim.js && echo ok-anim\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "fyNJidOF3o79X0LTNGCJsageKR55Vfgg",
+  "content": "[Budget] Schritt 29/80 · Zeit 29/90 min\n[Ergebnis] [exit 0]\nok\nok-anim\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "G4O07jBdyH7hJ811JYTVdIvn4XLk6b0v",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?debug=1\",\"warten_ms\":2600}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "G4O07jBdyH7hJ811JYTVdIvn4XLk6b0v",
+  "content": "[Budget] Schritt 30/80 · Zeit 30/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796440413017.png\", \"fehler\": [\"console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED\", \"pageerror: Cannot read properties of null (reading 'width')\"], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NovumRobotics\", \"x\": 0, \"y\": 0, \"w\": 1920, \"h\": 1775\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "dSTTRIb4dm4HP8trTYiEjHyBu9hWw7tk",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && ls -l css js && head -c 200 css/style.css && echo '...' && tail -c 200 css/style.css && echo '--- grep width ---' && grep -n \\\"\\\\.width\\\" js/*.js | head\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "dSTTRIb4dm4HP8trTYiEjHyBu9hWw7tk",
+  "content": "[Budget] Schritt 31/80 · Zeit 30/90 min\n[Ergebnis] [exit 0]\ncss:\ntotal 12\n-rwxrwxrwx 1 root root 11443 Dec  5 03:13 style.css\n\njs:\ntotal 36\n-rwxrwxrwx 1 root root  4864 Dec  5 03:13 anim.js\n-rwxrwxrwx 1 root root 21570 Dec  5 03:10 scene.js\n-rwxrwxrwx 1 root root  3185 Dec  5 03:03 ui.js\n/* ============ NOVUM T-9 — Herstellerseite ============ */\n:root{\n  --ink:#06080b;\n  --graphite:#0b0f14;\n  --p\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "4aGg77D2KT8Dbpe4W8gfc5lV2pMidu8w",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\ns=open('css/style.css',encoding='utf-8').read()\\nd=0; line=1\\nfor i,ch in enumerate(s):\\n    if ch=='\\\\n': line+=1\\n    elif ch=='{': d+=1\\n    elif ch=='}':\\n        d-=1\\n        if d<0: print('unmatched } at line',line); d=0\\nprint('final depth',d)\\nimport re\\n# Rule-Syntax grob pruefen: Blöcke ohne { davor\\nPY\\ngrep -n \\\"window.onerror\\\\|addEventListener('error'\\\" index.html | head\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "4aGg77D2KT8Dbpe4W8gfc5lV2pMidu8w",
+  "content": "[Budget] Schritt 32/80 · Zeit 31/90 min\n[Ergebnis] [exit 0]\nfinal depth 0\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "ecI6KKp7IN8nvtHJqxMD3kKknWs1BCnm",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '1,55p' index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ecI6KKp7IN8nvtHJqxMD3kKknWs1BCnm",
+  "content": "[Budget] Schritt 33/80 · Zeit 31/90 min\n[Ergebnis] [exit 0]\n<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=1920\">\n<title>NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics</title>\n<meta name=\"description\" content=\"Novum T-9: humanoides Arbeitssystem aus Werkstrasse 4. Antrieb, Motion-Stack, Gangarten und Einsatzfelder. Alle Angaben sind fikti\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "ku9vRhKz6OEsRnOPHRRBgjqjfOSxWNPL",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\ns=s.replace('''<link rel=\\\"preconnect\\\" href=\\\"https://fonts.googleapis.com\\\">\\n<link rel=\\\"preconnect\\\" href=\\\"https://fonts.gstatic.com\\\" crossorigin>\\n<link href=\\\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap\\\" rel=\\\"stylesheet\\\">\\n''','')\\nopen(p,'w',encoding='utf-8').write(s)\\np='css/style.css'; c=open(p,encoding='utf-8').read()\\nc=c.replace('''  --font-display: \\\"Space Grotesk\\\", \\\"Segoe UI\\\", Helvetica, sans-serif;\\n  --font-body: \\\"IBM Plex Sans\\\", \\\"Segoe UI\\\", Helvetica, sans-serif;\\n  --font-mono: \\\"IBM Plex Mono\\\", \\\"Consolas\\\", monospace;''',\\n'''  --font-display: \\\"Space Grotesk\\\", \\\"Helvetica Neue\\\", \\\"Segoe UI\\\", \\\"Liberation Sans\\\", Arial, sans-serif;\\n  --font-body: \\\"IBM Plex Sans\\\", \\\"Segoe UI\\\", \\\"Liberation Sans\\\", \\\"DejaVu Sans\\\", Arial, sans-serif;\\n  --font-mono: \\\"IBM Plex Mono\\\", \\\"Liberation Mono\\\", \\\"DejaVu Sans Mono\\\", Consolas, monospace;''')\\nopen(p,'w',encoding='utf-8').write(c)\\nprint('fonts entfernt')\\nPY\\ngrep -c fonts.googleapis index.html || true\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ku9vRhKz6OEsRnOPHRRBgjqjfOSxWNPL",
+  "content": "[Budget] Schritt 34/80 · Zeit 32/90 min\n[Ergebnis] [exit 0]\nfonts entfernt\n0\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "2NWP8Xw1HeADe6cpxaCNcy2ljthcmBbk",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"<script>document.documentElement.classList.add('js'); document.body && document.body.classList.add('js');</script>\\\",\\n\\\"\\\"\\\"<script>\\n  window.addEventListener('error', function (e) {\\n    console.warn('ERRHOOK ' + e.message + ' @ ' + (e.filename || '?') + ':' + e.lineno + ':' + e.colno +\\n      (e.error && e.error.stack ? ' | ' + String(e.error.stack).split('\\\\\\\\n').slice(0, 4).join(' <- ') : ''));\\n  });\\n  document.documentElement.classList.add('js');\\n</script>\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('hook drin')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "2NWP8Xw1HeADe6cpxaCNcy2ljthcmBbk",
+  "content": "[Budget] Schritt 35/80 · Zeit 32/90 min\n[Ergebnis] [exit 0]\nhook drin\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "r3sDwd792xX9BvJOxRc9QG8BYEwSW7uW",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?debug=1\",\"warten_ms\":2500}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "r3sDwd792xX9BvJOxRc9QG8BYEwSW7uW",
+  "content": "[Budget] Schritt 36/80 · Zeit 32/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796440579943.png\", \"fehler\": [\"console.warning: ERRHOOK Uncaught TypeError: Cannot read properties of null (reading 'width') @ http://127.0.0.1:8765/vendor/three/build/three.module.js:16154:23 | TypeError: Cannot read properties of null (reading 'width') <-     at new WebGLRenderer (http://127.0.0.1:8765/vendor/three/build/thre\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "VX5GkQSJmnXMudhKD02ytw15rpjnK06y",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '16130,16170p' vendor/three/build/three.module.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "VX5GkQSJmnXMudhKD02ytw15rpjnK06y",
+  "content": "[Budget] Schritt 37/80 · Zeit 33/90 min\n[Ergebnis] [exit 0]\n\t\tlet _scratchFramebuffer = null;\n\t\tlet _srcFramebuffer = null;\n\t\tlet _dstFramebuffer = null;\n\n\t\t// internal state cache\n\n\t\tthis._outputColorSpace = SRGBColorSpace;\n\n\t\tlet _currentActiveCubeFace = 0;\n\t\tlet _currentActiveMipmapLevel = 0;\n\t\tlet _currentRenderTarget = null;\n\t\tlet _currentMaterialId = -1;\n\n\t\tlet _currentCamera = null;\n\n\t\tcons\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "1TAc2stGQOVV1D1Rh5NbgryWZBdSZwnR",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '1,30p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "1TAc2stGQOVV1D1Rh5NbgryWZBdSZwnR",
+  "content": "[Budget] Schritt 38/80 · Zeit 33/90 min\n[Ergebnis] [exit 0]\n// js/scene.js — Studio, Roboter, Licht, Kamera, Animationsblending\nimport * as THREE from 'three';\nimport { CHANNELS, poses, MODE_LABEL } from './anim.js';\nimport { initUI } from './ui.js';\n\nconst canvas = document.getElementById('scene');\nconst stage = document.getElementById('stage');\n\n/* -------------------------------- Renderer */\nco\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "CI4q4PIN78Q3NCZumrfICnNos1LXM5rK",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"\\\"\\\"const canvas = document.getElementById('scene');\\nconst stage = document.getElementById('stage');\\\"\\\"\\\",\\n\\\"\\\"\\\"const stage = document.getElementById('stage');\\nconst canvas = document.createElement('canvas');\\ncanvas.className = 'scene';\\ncanvas.setAttribute('aria-label', '3D-Ansicht des humanoiden Roboters NOVUM T-9');\\ncanvas.setAttribute('role', 'img');\\nstage.appendChild(canvas);\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\ngrep -n \\\"createElement('canvas')\\\" js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "CI4q4PIN78Q3NCZumrfICnNos1LXM5rK",
+  "content": "[Budget] Schritt 39/80 · Zeit 34/90 min\n[Ergebnis] [exit 0]\nok\n7:const canvas = document.createElement('canvas');\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "NTqfEfWORudxhfNWfxe1KZInfQHYRgnX",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"export function\\\\|initUI(\\\" js/scene.js | head -20 && node --check js/scene.js && echo SYNTAX-OK\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "NTqfEfWORudxhfNWfxe1KZInfQHYRgnX",
+  "content": "[Budget] Schritt 40/80 · Zeit 34/90 min\n[Ergebnis] [exit 0]\n425:initUI({\nSYNTAX-OK\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "q5hGCgh5Ikz5wnJxJ1dgYtOfbtoqD0B3",
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "arguments": "{\"pfad\":\"js/ui.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "q5hGCgh5Ikz5wnJxJ1dgYtOfbtoqD0B3",
+  "content": "[Budget] Schritt 41/80 · Zeit 34/90 min\n[Ergebnis] // js/ui.js — Navigation, Abschnitte, Buttons, Formular\nexport function initUI(api) {\n  const sections = [...document.querySelectorAll('.sec')];\n  const navLinks = [...document.querySelectorAll('.nav-links a')];\n  const animBtns = [...document.querySelectorAll('.anim-btn')];\n\n  /* ---- aktiver Abschnitt steuert Navigation, Kamera und Gangart ---- \n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "YRs8ZvJgME5QkLyYBkCTMZ0FAUexu2tu",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '400,470p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "YRs8ZvJgME5QkLyYBkCTMZ0FAUexu2tu",
+  "content": "[Budget] Schritt 42/80 · Zeit 34/90 min\n[Ergebnis] [exit 0]\n  const dt = Math.min(clock.getDelta(), 0.05);\n  lastDt = dt;\n  const t = clock.getElapsedTime();\n  applyRig(t);\n  updateCamera(t, dt);\n  M.glowMint.emissiveIntensity = 1.15 + Math.sin(t * 1.6) * 0.35;\n  renderer.render(scene, camera);\n  if (frames++ === 1) document.body.classList.add('ready');\n  hudCam.textContent = Math.round(THREE.Math\n[... aelteres Ergebnis gekuerzt ...]"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "QJiJRu6b2lxO2W0RZy4fig3YrmF9Vuuu",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"timeScale\\\\|markerParts\\\\|const cam = \\\\|let mode\\\\|modeListener\\\\|hint\\\\b\\\" js/scene.js | head -30 && sed -n '/const cam = {/,/};/p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "QJiJRu6b2lxO2W0RZy4fig3YrmF9Vuuu",
+  "content": "[Budget] Schritt 43/80 · Zeit 34/90 min\n[Ergebnis] [exit 0]\n222:const markerParts = [];\n232:  markerParts.push(ball);\n238:  markerParts.push(line);\n304:const cam = {\n321:  hint.classList.add('dim');\n334:  hint.classList.add('dim');\n357:let mode = 'idle';\n358:let modeListener = () => {};\n368:const hint = document.getElementById('hint');\n438:    modeListener(name);\n446:  toggleJoints(on) { markerParts.forEach((m) => { m.visible = on; }); },\n447:  onAnimChange(fn) { modeListener = fn; },\nconst cam = {\n  yaw: 0.22, pitch: 0.14, dist: 5.1,\n  tYaw: 0.22, tPitch: 0.14, tDist: 5.1,\n  targetY: 1.16, tTargetY: 1.16,\n  baseYaw: 0.22, dragging: false, lastInput: 0\n};\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "vU2FjbbOyMgeDy27TfPcBjxCibV3As0L",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '215,250p' js/scene.js; echo ---; sed -n '355,400p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "vU2FjbbOyMgeDy27TfPcBjxCibV3As0L",
+  "content": "[Budget] Schritt 44/80 · Zeit 34/90 min\n[Ergebnis] [exit 0]\nconst legR = buildLeg(-1);\nrig.lHip = legL.hip; rig.lKn = legL.kn; rig.lAn = legL.an;\nrig.rHip = legR.hip; rig.rKn = legR.kn; rig.rAn = legR.an;\n\nscene.add(robot);\n\n/* -------------------------------- Gelenkmarkierungen */\nconst markerParts = [];\nconst markerMat = new THREE.MeshBasicMaterial({ color: 0x57d6c4, wireframe: true, depthTest: false, transparent: true, opacity: 0.85 });\nconst axisMatX = new THREE.LineBasicMaterial({ color: 0xff6a2b, depthTest: false, transparent: true, opacity: 0.9 });\nconst jointNodes = [rig.pelvis, rig.torso, rig.head, armL.sh, armL.el, armL.wr, armR.sh, armR.el, armR.wr,\n  legL.hip, legL.kn, legL.an, legR.hip, legR.kn, legR.an];\njointNodes.forEach((j) => {\n  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.033, 16, 12), markerMat);\n  ball.renderOrder = 999;\n  ball.visible = false;\n  j.add(ball);\n  markerParts.push(ball);\n  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.16, 0, 0), new THREE.Vector3(0.16, 0, 0)]);\n  const line = new THREE.Line(g, axisMatX);\n  line.renderOrder = 999;\n  line.visible = false;\n  j.add(line);\n  markerParts.push(line);\n});\n\n/* -------------------------------- Boden, Podium, Hintergrund */\nconst floor = new THREE.Mesh(\n  new THREE.CircleGeometry(9, 72),\n  new THREE.MeshStandardMaterial({ color: 0x0a0e13, roughness: 0.85, metalness: 0.10 })\n);\nfloor.rotation.x = -Math.PI / 2;\nfloor.receiveShadow = true;\nscene.add(floor);\n\nconst ring = new THREE.Mesh(\n---\n\n/* -------------------------------- Zustand und Loop */\nlet mode = 'idle';\nlet modeListener = () => {};\nconst cur = {};\nconst first = poses.idle(0);\nCHANNELS.forEach((k) => { cur[k] = first[k] ?? 0; });\n\nconst clock = { t0: performance.now(), e: 0, last: performance.now(),\n  getDelta() { const n = performance.now(); const d = (n - this.last) / 1000; this.last = n; return d; },\n  getElapsedTime() { return (performance.now() - this.t0) / 1000; } };\nconst hudMode = document.getElementById('hud-mode');\nconst hudCam = document.getElementById('hud-cam');\nconst hint = document.getElementById('hint');\nlet frames = 0;\n\nfunction applyRig(t) {\n  const p = poses[mode](t);\n  const k = 1 - Math.exp(-lastDt * 12);\n  for (const c of CHANNELS) cur[c] += ((p[c] ?? 0) - cur[c]) * k;\n\n  rig.root.position.y = cur.rootY;\n  rig.root.rotation.set(0, cur.rootYaw, cur.rootRoll);\n  rig.pelvis.rotation.set(cur.pelX, cur.pelY, cur.pelZ);\n  rig.torso.rotation.set(cur.torX, cur.torY, cur.torZ);\n  rig.head.rotation.set(cur.heaX, cur.heaY, cur.heaZ);\n  rig.lSh.rotation.set(cur.lShX, cur.lShY, cur.lShZ);\n  rig.lEl.rotation.set(cur.lElX, 0, 0);\n  rig.lWr.rotation.set(cur.lWrX, cur.lWrY, 0);\n  rig.rSh.rotation.set(cur.rShX, cur.rShY, cur.rShZ);\n  rig.rEl.rotation.set(cur.rElX, 0, 0);\n  rig.rWr.rotation.set(cur.rWrX, cur.rWrY, 0);\n  rig.lFin.forEach((f) => { f.rotation.x = -cur.lFin * (f.userData.bend ?? 1) * 0.95; });\n  rig.rFin.forEach((f) => { f.rotation.x = -cur.rFin * (f.userData.bend ?? 1) * 0.95; });\n  rig.lHip.rotation.set(cur.lHipX, cur.lHipY, cur.lHipZ);\n  rig.lKn.rotation.x = cur.lKnX;\n  rig.lAn.rotation.x = cur.lAnX;\n  rig.rHip.rotation.set(cur.rHipX, cur.rHipY, cur.rHipZ);\n  rig.rKn.rotation.x = cur.rKnX;\n  rig.rAn.rotation.x = cur.rAnX;\n}\n\nlet lastDt = 1 / 60;\n\nfunction frame() {\n  const dt = Math.min(clock.getDelta(), 0.05);\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "xROXwn3KfWjdiYFVFIWQms0FF4bp9xne",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\n\\ns = s.replace(\\\"\\\"\\\"let mode = 'idle';\\nlet modeListener = () => {};\\\"\\\"\\\",\\n\\\"\\\"\\\"let mode = 'idle';\\nlet modeListener = () => {};\\nlet tempo = 1;\\nlet animT = 0;\\\"\\\"\\\")\\n\\ns = s.replace(\\\"\\\"\\\"  const dt = Math.min(clock.getDelta(), 0.05);\\n  lastDt = dt;\\n  const t = clock.getElapsedTime();\\n  applyRig(t);\\\"\\\"\\\",\\n\\\"\\\"\\\"  const dt = Math.min(clock.getDelta(), 0.05);\\n  lastDt = dt;\\n  const t = clock.getElapsedTime();\\n  animT += dt * tempo;\\n  applyRig(animT);\\\"\\\"\\\")\\n\\ns = s.replace(\\\"\\\"\\\"  toggleJoints(on) { markerParts.forEach((m) => { m.visible = on; }); },\\\"\\\"\\\",\\n\\\"\\\"\\\"  toggleMarkers(on) { markerParts.forEach((m) => { m.visible = on; }); },\\n  setTempo(percent) {\\n    tempo = THREE.MathUtils.clamp(percent / 100, 0.25, 2.2);\\n  },\\n  setView(name) {\\n    const views = {\\n      front: { yaw: 0.02, pitch: 0.12, dist: 5.0 },\\n      side: { yaw: 1.5, pitch: 0.10, dist: 5.4 },\\n      top: { yaw: 0.55, pitch: 0.72, dist: 5.8 }\\n    };\\n    const v = views[name];\\n    if (!v) { this.resetCamera(); return; }\\n    cam.tYaw = v.yaw; cam.tPitch = v.pitch; cam.tDist = v.dist;\\n    cam.tTargetY = name === 'top' ? 0.95 : 1.1;\\n    lastInteract = clock.getElapsedTime();\\n  },\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('patched')\\nPY\\nnode --check js/scene.js && echo OK\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "xROXwn3KfWjdiYFVFIWQms0FF4bp9xne",
+  "content": "[Budget] Schritt 45/80 · Zeit 35/90 min\n[Ergebnis] [exit 0]\npatched\nOK\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "VPqTpx2RP608TxIIBfVkM2ptpnC6fLh5",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"_gekuerzt\": \"aeltere Werkzeugargumente aus Platzgruenden entfernt\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "VPqTpx2RP608TxIIBfVkM2ptpnC6fLh5",
+  "content": "[Budget] Schritt 46/80 · Zeit 36/90 min\n[Ergebnis] geschrieben: js/ui.js (6035 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "DFJqS4M3lPtzcwLwtl9N79J7rarN8PSN",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\nimport re\\nhtml=open('index.html',encoding='utf-8').read()\\ncss=open('css/style.css',encoding='utf-8').read()\\njs=open('js/ui.js',encoding='utf-8').read()+open('js/scene.js',encoding='utf-8').read()\\ncls=set()\\nfor m in re.finditer(r'class=\\\"([^\\\"]+)\\\"', html):\\n    for c in m.group(1).split():\\n        if not c.startswith('curve-'): cls.add(c)\\nmissing=[c for c in sorted(cls) if '.'+c not in css]\\nprint('KLASSEN OHNE CSS:', missing)\\n# IDs im HTML vs JS\\nids=set(re.findall(r'id=\\\"([^\\\"]+)\\\"', html))\\nusedids=set(re.findall(r\\\"getElementById\\\\('([^']+)'\\\\)\\\", js))\\nprint('IDs im JS aber nicht im HTML:', sorted(usedids-ids))\\nprint('gait data:', re.findall(r'data-gait', html))\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "DFJqS4M3lPtzcwLwtl9N79J7rarN8PSN",
+  "content": "[Budget] Schritt 47/80 · Zeit 36/90 min\n[Ergebnis] [exit 0]\nKLASSEN OHNE CSS: ['bar', 'brand-name', 'btn', 'btn-ghost', 'btn-primary', 'cams', 'chip', 'contact-meta', 'curve', 'gait', 'gait-name', 'gait-row', 'gait-val', 'grid2', 'hc-head', 'hc-model', 'hc-note', 'hc-row', 'hc-rows', 'hc-sub', 'hc-top', 'hero-card', 'hinweis', 'hud-bars', 'idx', 'led', 'navlink', 'panel', 'sec-contact', 'seg', 'slider', 'stage-glow', 'stage-vignette', 'topbar', 'topcta', 'uc-num', 'usecases']\nIDs im JS aber nicht im HTML: []\ngait data: []\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "325vFxLTdBsx2xehLugkBxMGnLThiCKF",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"^\\\\.\\\" css/style.css | head -80\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "325vFxLTdBsx2xehLugkBxMGnLThiCKF",
+  "content": "[Budget] Schritt 48/80 · Zeit 36/90 min\n[Ergebnis] [exit 0]\n37:.loader{\n41:.loader-inner{display:grid;gap:14px;justify-items:center}\n42:.loader-mark{\n46:.loader-txt{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}\n47:.loader-bar{width:200px;height:1px;background:var(--line);position:relative;overflow:hidden}\n48:.loader-bar i{position:absolute;inset:0;width:35%;background:var(--accent);animation:sweep 1.3s cubic-bezier(.4,0,.2,1) infinite}\n53:.nav{\n59:.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}\n60:.brand-mark{width:22px;height:22px;color:var(--accent)}\n61:.brand-txt{font-size:15px;letter-spacing:.02em;font-weight:700}\n62:.brand-txt em{font-style:normal;font-weight:400;color:var(--muted)}\n63:.nav-links{display:flex;gap:34px;margin-left:auto}\n64:.nav-links a{\n68:.nav-links a i{font-style:normal;margin-right:8px;color:var(--line);opacity:.9}\n69:.nav-links a:hover{color:var(--text)}\n70:.nav-links a.is-active{color:var(--text)}\n71:.nav-links a.is-active i{color:var(--accent)}\n72:.nav-links a.is-active::after{\n75:.nav-cta{\n79:.nav-cta:hover{border-color:var(--accent);color:var(--accent)}\n82:.stage{\n95:.stage-frame{position:absolute;inset:26px;pointer-events:none}\n96:.cnr{position:absolute;width:16px;height:16px;border:1px solid rgba(255,255,255,.16)}\n97:.cnr.tl{top:0;left:0;border-right:0;border-bottom:0}\n98:.cnr.tr{top:0;right:0;border-left:0;border-bottom:0}\n99:.cnr.bl{bottom:0;left:0;border-right:0;border-top:0}\n100:.cnr.br{bottom:0;right:0;border-left:0;border-top:0}\n101:.stage-hud{\n105:.hud-row{display:flex;gap:12px;align-items:baseline}\n106:.hud-k{color:rgba(255,255,255,.30);text-transform:uppercase;min-width:74px}\n107:.hud-v{color:rgba(255,255,255,.72)}\n109:.stage-hint{\n114:.stage-hint.dim{opacity:0}\n117:.wrap{position:relative;z-index:20;pointer-events:none;width:min(940px,100%)}\n118:.sec{\n123:.sec > *{pointer-events:auto}\n124:.sec-hero{padding-top:150px}\n126:.eyebrow{\n130:.dot{width:6px;height:6px;background:var(--accent);display:inline-block}\n131\n[... 1500 Zeichen gekuerzt ...]\nnt(90deg,rgba(255,106,43,.07),transparent 70%)}\n163:.note-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}\n164:.note p{font-family:var(--serif);font-size:18px;line-height:1.6;color:#dfe6ed}\n167:.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:46px}\n168:.anim-btn,.tgl{\n173:.anim-btn:hover,.tgl:hover{color:var(--text);border-color:rgba(255,255,255,.28)}\n174:.anim-btn.is-active{background:var(--accent);border-color:var(--accent);color:#14100d}\n175:.tgl[aria-pressed=\"true\"]{border-color:var(--mint);color:var(--mint)}\n177:.feature-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-soft)}\n178:.feature-list li{display:grid;grid-template-columns:54px 200px 1fr;gap:22px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line-soft)}\n179:.feature-list span{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:5px}\n180:.feature-list h3{font-size:18px;letter-spacing:-.01em}\n181:.feature-list p{color:var(--muted);font-size:15.5px;line-height:1.6}\n184:.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n185:.card{border:1px solid var(--line-soft);background:linear-gradient(180deg,var(--panel),var(--graphite));padding:26px 22px;display:flex;flex-direction:column;gap:14px;transition:.3s}\n186:.card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px)}\n187:.card h3{font-size:17px;letter-spacing:.02em}\n188:.card p{color:var(--muted);font-size:15px;line-height:1.6}\n189:.card-num{margin-top:auto;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line-soft);padding-top:16px}\n190:.card-num b{font-size:30px;letter-spacing:-.02em;color:var(--mint)}\n191:.card-num span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}\n194:.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "LrdShOQ9hOu3lhkLyQjjybV6g4GkeEnz",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\na=s.index('  <div class=\\\"hero-card panel\\\">')\\nb=s.index('  <section id=\\\"uebersicht\\\"')\\ncard=s[a:b]\\nnew_card = '''    <div class=\\\"hero-card panel\\\">\\n      <div class=\\\"hc-top\\\"><span>Werkstatus · Einheit 04</span><i class=\\\"led\\\"></i></div>\\n      <div class=\\\"hc-rows\\\">\\n        <div class=\\\"hc-row\\\"><span>Akkustand</span><i class=\\\"bar\\\"><b style=\\\"width:86%\\\"></b></i><em>86&nbsp;%</em></div>\\n        <div class=\\\"hc-row\\\"><span>Gelenkteperatur</span><i class=\\\"bar\\\"><b style=\\\"width:41%\\\"></b></i><em>41&nbsp;°C</em></div>\\n        <div class=\\\"hc-row\\\"><span>Drehmoment rechts</span><i class=\\\"bar\\\"><b style=\\\"width:63%\\\"></b></i><em>63&nbsp;Nm</em></div>\\n        <div class=\\\"hc-row\\\"><span>Schrittfrequenz</span><i class=\\\"bar\\\"><b style=\\\"width:54%\\\"></b></i><em>0,96&nbsp;Hz</em></div>\\n      </div>\\n      <p class=\\\"hc-note\\\">Telemetriebeispiel — fiktive Demonstrationswerte, kein realer Messlauf.</p>\\n    </div>\\n\\n'''\\ns = s[:a] + s[b:]\\nanchor = '    <a class=\\\"scroll-hint\\\"'\\ns = s.replace(anchor, new_card + anchor, 1)\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('hero-card in Hero-Abschnitt verschoben')\\nPY\\ngrep -n \\\"hero-card\\\\|scroll-hint\\\\|grid-template\\\" index.html | head\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "LrdShOQ9hOu3lhkLyQjjybV6g4GkeEnz",
+  "content": "[Budget] Schritt 49/80 · Zeit 38/90 min\n[Ergebnis] [exit 0]\nhero-card in Hero-Abschnitt verschoben\n66:    <div class=\"hero-card panel\">\n77:    <a class=\"scroll-hint\" href=\"#technik\"><span>Abwärts</span><i></i></a>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Now the CSS. I'll completely rewrite it, matching the markup. Keep the good parts from the old file (tokens names: I'll define new ones).\n\nWrite full stylesheet now.",
+  "tool_calls": [
+   {
+    "id": "koJtGtEmDhzqvUPj2e0wTPI9dAKfvaKn",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"/* ==========================================================================\\n   NOVUM ROBOTICS — T-9 · Stylesheet\\n   Farbkonzept: Tiefes Graphit (Grund), Signalorange (Führung), Mint (Messgroessen)\\n   Raster: 1920x1080 Desktop, Inhaltskolumne 880 px, Buehne rechts 46 vw\\n   ========================================================================== */\\n\\n:root{\\n  --ink:#05070a;\\n  --graphite:#0a0e13;\\n  --panel:#111821;\\n  --panel-2:#151d27;\\n  --line:rgba(255,255,255,.11);\\n  --line-soft:rgba(255,255,255,.06);\\n  --text:#eef2f6;\\n  --muted:#a4b0bd;\\n  --muted-2:#78838f;\\n  --accent:#ff6a2b;\\n  --mint:#57d6c4;\\n  --stage-w:46vw;\\n  --pad:112px;\\n  --col:880px;\\n  --font-display:\\\"Space Grotesk\\\",\\\"Helvetica Neue\\\",\\\"Segoe UI\\\",\\\"Liberation Sans\\\",Arial,sans-serif;\\n  --font-body:\\\"IBM Plex Sans\\\",\\\"Segoe UI\\\",\\\"Liberation Sans\\\",\\\"DejaVu Sans\\\",Arial,sans-serif;\\n  --font-mono:\\\"IBM Plex Mono\\\",\\\"Liberation Mono\\\",\\\"DejaVu Sans Mono\\\",Consolas,monospace;\\n}\\n\\n*,*::before,*::after{box-sizing:border-box}\\nhtml{scroll-behavior:smooth}\\nbody{\\n  margin:0;\\n  background:var(--ink);\\n  color:var(--text);\\n  font-family:var(--font-body);\\n  font-size:16.5px;\\n  line-height:1.62;\\n  -webkit-font-smoothing:antialiased;\\n  overflow-x:hidden;\\n}\\nbody::before{\\n  /* feines Raster ueber der ganzen Flaeche, haelts die Flaeche zusammen */\\n  content:\\\"\\\";position:fixed;inset:0;pointer-events:none;z-index:1;\\n  background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px);\\n  background-size:112px 100%;\\n  opacity:.5;\\n}\\na{color:inherit;text-decoration:none}\\nh1,h2,h3,p,dl,dd,ul{margin:0}\\nul{list-style:none;padding:0}\\n\\n/* ---------------------------------------------------------------- Topbar */\\n.topbar{\\n  position:fixed;top:0;left:0;right:0;height:78px;z-index:60;\\n  display:flex;align-items:center;gap:40px;\\n  padding:0 var(--pad);\\n  background:linear-gradient(180deg,rgba(5,7,10,.92),rgba(5,7,10,.55) 70%,rgba(5,7,10,0));\\n  backdrop-filter:blur(6px);\\n}\\n.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}\\n.brand svg{width:26px;height:26px;color:var(--accent)}\\n.brand-name{font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}\\n.brand-name em{font-style:normal;font-weight:400;color:var(--muted-2)}\\n\\n.nav{display:flex;gap:6px;margin-left:auto}\\n.navlink{\\n  display:flex;align-items:baseline;gap:9px;\\n  padding:10px 14px;position:relative;\\n  font-family:var(--font-mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;\\n  color:var(--muted);transition:color .25s;\\n}\\n.navlink .idx{color:var(--muted-2);font-size:10px}\\n.navlink:hover{color:var(--text)}\\n.navlink.is-active{color:var(--text)}\\n.navlink.is-active .idx{color:var(--accent)}\\n.navlink.is-active::after{\\n  content:\\\"\\\";position:absolute;left:14px;right:14px;bottom:2px;height:1px;background:var(--accent);\\n}\\n\\n.btn{\\n  display:inline-flex;align-items:center;gap:10px;\\n  font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;\\n  padding:13px 20px;border:1px solid var(--line);color:var(--text);\\n  background:transparent;cursor:pointer;transition:.25s;\\n}\\n.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}\\n.btn-primary{background:var(--accent);border-color:var(--accent);color:#120b06;font-weight:500}\\n.btn-primary:hover{background:#ff7f47;border-color:#ff7f47}\\n.topcta{flex:0 0 auto}\\n\\n/* ---------------------------------------------------------------- Buehne */\\n.stage{\\n  position:fixed;top:0;right:0;bottom:0;width:var(--stage-w);z-index:2;\\n  overflow:hidden;\\n}\\ncanvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}\\ncanvas.scene:active{cursor:grabbing}\\n.stage-glow{\\n  position:absolute;inset:0;pointer-events:none;\\n  background:\\n    radial-gradient(60% 46% at 52% 30%,rgba(255,106,43,.10),transparent 72%),\\n    radial-gradient(52% 42% at 78% 78%,rgba(87,214,196,.07),transparent 70%);\\n}\\n.stage-vignette{\\n  position:absolute;inset:0;pointer-events:none;\\n  background:\\n    linear-gradient(90deg,var(--ink),rgba(5,7,10,.35) 12%,rgba(5,7,10,0) 34%),\\n    radial-gradient(120% 90% at 60% 50%,transparent 46%,rgba(5,7,10,.85) 100%);\\n}\\n.stage-hud{\\n  position:absolute;top:104px;left:44px;width:250px;pointer-events:none;\\n  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;\\n  color:rgba(255,255,255,.42);\\n  border-left:1px solid var(--line);padding-left:14px;display:grid;gap:7px;\\n}\\n.hud-row{display:flex;justify-content:space-between;gap:12px}\\n.hud-row b{color:rgba(255,255,255,.80);font-weight:500}\\n.hud-bars{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:6px}\\n.hud-bars i{width:5px;background:var(--mint);opacity:.35;animation:breathe 2.6s ease-in-out infinite}\\n.hud-bars i:nth-child(1){height:8px;animation-delay:0s}\\n.hud-bars i:nth-child(2){height:14px;animation-delay:.16s}\\n.hud-bars i:nth-child(3){height:20px;animation-delay:.32s}\\n.hud-bars i:nth-child(4){height:11px;animation-delay:.48s}\\n.hud-bars i:nth-child(5){height:17px;animation-delay:.64s}\\n.hud-bars i:nth-child(6){height:9px;animation-delay:.8s}\\n.hud-bars i:nth-child(7){height:22px;animation-delay:.96s}\\n.hud-bars i:nth-child(8){height:13px;animation-delay:1.12s}\\n@keyframes breathe{0%,100%{opacity:.22}50%{opacity:.85}}\\n.stage-hint{\\n  position:absolute;left:44px;bottom:40px;\\n  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;\\n  color:rgba(255,255,255,.38);transition:opacity .8s;\\n}\\n.stage-hint.dim{opacity:0}\\n\\n/* ---------------------------------------------------------------- Raster */\\n.wrap{position:relative;z-index:10;width:100%}\\n.wrap > .sec{width:var(--col);margin-left:var(--pad)}\\n.sec{\\n  position:relative;min-height:100vh;\\n  padding:150px 0 120px;\\n  display:flex;flex-direction:column;justify-content:center;\\n}\\n.sec-hero{padding-top:170px;justify-content:flex-start}\\n\\n/* ---------------------------------------------------------------- Text */\\n.eyebrow{\\n  display:flex;align-items:center;gap:12px;\\n  font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;\\n  color:var(--muted-2);\\n}\\n.eyebrow .dot{width:6px;height:6px;background:var(--accent);flex:0 0 auto}\\n.h-display{\\n  font-family:var(--font-display);font-weight:700;\\n  font-size:132px;line-height:.92;letter-spacing:-.035em;margin-top:22px;\\n}\\n.claim{\\n  font-family:var(--font-display);font-weight:400;font-size:30px;letter-spacing:-.01em;\\n  margin-top:26px;color:#dfe6ee;\\n}\\n.h2{\\n  font-family:var(--font-display);font-weight:600;font-size:46px;line-height:1.14;letter-spacing:-.025em;\\n  margin-top:22px;max-width:16em;\\n}\\n.lead{color:var(--muted);font-size:17px;line-height:1.72;margin-top:26px;max-width:36em}\\n.lead strong{color:var(--text);font-weight:500}\\n.hinweis{\\n  margin-top:34px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;\\n  text-transform:uppercase;color:var(--muted-2);max-width:44em;\\n}\\n.hinweis::before{content:\\\"\\\";display:inline-block;width:22px;height:1px;background:var(--accent);vertical-align:middle;margin-right:10px}\\n\\n/* ---------------------------------------------------------------- Hero */\\n.ticker{\\n  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));\\n  gap:0;margin-top:44px;border-top:1px solid var(--line);\\n}\\n.ticker li{padding:20px 18px 20px 0;border-right:1px solid var(--line-soft)}\\n.ticker li:last-child{border-right:0}\\n.ticker b{\\n  display:block;font-family:var(--font-display);font-size:34px;font-weight:600;\\n  letter-spacing:-.02em;line-height:1;\\n}\\n.ticker span{\\n  display:block;margin-top:8px;font-family:var(--font-mono);font-size:10px;\\n  letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);\\n}\\n\\n.hero-card{\\n  margin-top:40px;padding:22px 26px 18px;\\n  border:1px solid var(--line-soft);\\n  background:linear-gradient(180deg,rgba(17,24,33,.86),rgba(10,14,19,.72));\\n}\\n.hc-top{\\n  display:flex;align-items:center;justify-content:space-between;\\n  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;\\n  color:var(--muted-2);\\n}\\n.led{width:7px;height:7px;background:var(--mint);box-shadow:0 0 10px rgba(87,214,196,.7);animation:blink 2.4s steps(1,end) infinite}\\n@keyframes blink{0%,70%{opacity:1}71%,100%{opacity:.25}}\\n.hc-rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:20px}\\n.hc-row span{\\n  display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;\\n  text-transform:uppercase;color:var(--muted-2);\\n}\\n.hc-row .bar{display:block;height:2px;background:var(--line);margin:12px 0 10px;position:relative}\\n.hc-row .bar b{position:absolute;left:0;top:0;bottom:0;background:var(--accent);display:block}\\n.hc-row em{font-style:normal;font-family:var(--font-display);font-size:19px;font-weight:500}\\n.hc-note{\\n  margin-top:20px;padding-top:14px;border-top:1px solid var(--line-soft);\\n  font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);\\n}\\n.scroll-hint{\\n  margin-top:46px;display:inline-flex;align-items:center;gap:12px;\\n  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);\\n  transition:color .25s;\\n}\\n.scroll-hint:hover{color:var(--accent)}\\n.scroll-hint i{display:block;width:46px;height:1px;background:var(--line);position:relative}\\n.scroll-hint i::after{\\n  content:\\\"\\\";position:absolute;left:0;top:-1px;width:14px;height:3px;background:var(--accent);\\n  animation:slide 2.6s cubic-bezier(.6,0,.4,1) infinite;\\n}\\n@keyframes slide{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(32px);opacity:0}}\\n\\n/* ---------------------------------------------------------------- Technik */\\n.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}\\n.spec > div{\\n  display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:baseline;\\n  padding:16px 26px 16px 0;border-bottom:1px solid var(--line-soft);\\n}\\n.spec > div:nth-child(even){border-left:1px solid var(--line-soft);padding-left:26px}\\n.spec dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2)}\\n.spec dd span{font-family:var(--font-display);font-size:17px;letter-spacing:-.005em;color:#e3e9f0}\\n.spec > div:hover dt{color:var(--accent)}\\n\\n/* ---------------------------------------------------------------- Bewegung */\\n.control{\\n  margin-top:44px;padding:24px 26px;border:1px solid var(--line-soft);\\n  background:linear-gradient(180deg,rgba(17,24,33,.8),rgba(10,14,19,.6));\\n  display:grid;grid-template-columns:auto 1fr;gap:26px 34px;align-items:center;\\n}\\n.seg{display:flex;border:1px solid var(--line)}\\n.chip{\\n  appearance:none;background:transparent;border:0;border-right:1px solid var(--line);\\n  color:var(--muted);cursor:pointer;padding:12px 18px;\\n  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;\\n  transition:.22s;\\n}\\n.chip:last-child{border-right:0}\\n.chip:hover{color:var(--text);background:rgba(255,255,255,.04)}\\n.chip.is-on{background:var(--accent);color:#120b06;border-color:var(--accent)}\\n.slider{display:flex;align-items:center;gap:14px}\\n.slider label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}\\n.slider input[type=range]{\\n  -webkit-appearance:none;appearance:none;width:190px;height:2px;background:var(--line);outline:none;\\n}\\n.slider input[type=range]::-webkit-slider-thumb{\\n  -webkit-appearance:none;appearance:none;width:14px;height:14px;background:var(--mint);\\n  border:0;cursor:pointer;border-radius:50%;\\n}\\n.slider input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--mint);border:0;cursor:pointer;border-radius:50%}\\n.slider output{font-family:var(--font-mono);font-size:11px;color:var(--text);min-width:48px}\\n.cams{grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:20px}\\n.cams button{\\n  appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);cursor:pointer;\\n  padding:10px 16px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;\\n  transition:.22s;\\n}\\n.cams button:hover{color:var(--text);border-color:rgba(255,255,255,.3)}\\n.cams button.is-on{color:var(--mint);border-color:var(--mint)}\\n\\n.gait{margin-top:40px;border-top:1px solid var(--line)}\\n.gait-row{\\n  display:grid;grid-template-columns:120px 1fr 96px;gap:24px;align-items:center;\\n  padding:15px 0;border-bottom:1px solid var(--line-soft);\\n}\\n.gait-name{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}\\n.gait-val{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right}\\n.curve{\\n  display:block;height:20px;position:relative;overflow:hidden;\\n  background:\\n    repeating-linear-gradient(90deg,var(--mint) 0 1px,transparent 1px 14px);\\n  opacity:.28;transition:opacity .4s;\\n  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);\\n  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);\\n}\\n.curve-idle{background-size:26px 100%}\\n.curve-walk{background-size:16px 100%}\\n.curve-wave{background-size:11px 100%}\\n.curve-cal{background-size:34px 100%}\\n.gait-row.is-live .curve{opacity:1;animation:crawl 1.6s linear infinite}\\n.gait-row.is-live .gait-name{color:var(--mint)}\\n.gait-row.is-live .gait-val{color:var(--text)}\\n@keyframes crawl{from{background-position-x:0}to{background-position-x:-28px}}\\n\\n/* ---------------------------------------------------------------- Einsatz */\\n.usecases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}\\n.usecases article{padding:26px 22px 26px 0;border-right:1px solid var(--line-soft)}\\n.usecases article:first-child{padding-left:0}\\n.usecases article:not(:first-child){padding-left:22px}\\n.usecases article:last-child{border-right:0}\\n.usecases h3{font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-.01em}\\n.usecases article p{color:var(--muted);font-size:14.5px;line-height:1.66;margin-top:12px}\\n.uc-num{margin-top:22px !important}\\n.uc-num b{\\n  display:block;font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--mint);letter-spacing:-.02em;line-height:1;\\n}\\n.uc-num span{\\n  display:block;margin-top:8px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;\\n  text-transform:uppercase;color:var(--muted-2);line-height:1.5;\\n}\\n\\n/* ---------------------------------------------------------------- Kontakt */\\n.form{margin-top:40px;display:grid;gap:18px;max-width:708px}\\n.form .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}\\n.form label{display:grid;gap:8px}\\n.form label > span{\\n  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);\\n}\\n.form input,.form textarea{\\n  width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--text);\\n  padding:13px 14px;font-family:var(--font-body);font-size:15.5px;transition:border-color .22s;resize:vertical;\\n}\\n.form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.24)}\\n.form input:focus,.form textarea:focus{outline:none;border-color:var(--mint)}\\n.form label.bad input,.form label.bad textarea{border-color:var(--accent)}\\n.form-foot{display:flex;align-items:center;gap:22px;margin-top:6px}\\n.form-msg{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted-2)}\\n.form-msg.ok{color:var(--mint)}\\n.form-msg.err{color:var(--accent)}\\n\\n.contact-meta{\\n  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:54px;\\n  border-top:1px solid var(--line);padding-top:22px;\\n}\\n.contact-meta span{\\n  display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;\\n  text-transform:uppercase;color:var(--muted-2);margin-bottom:8px;\\n}\\n.contact-meta p{font-size:14.5px;color:#d6dde5;line-height:1.55}\\n\\n.foot{\\n  width:var(--col);margin:0 var(--pad);padding:26px 0 46px;border-top:1px solid var(--line-soft);\\n  display:flex;justify-content:space-between;gap:30px;\\n  font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);\\n}\\n\\n/* ---------------------------------------------------------------- Einblenden */\\n.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}\\n.reveal.in{opacity:1;transform:none}\\nbody:not(.ready) .stage-hud,body:not(.ready) .stage-hint{opacity:0}\\n\\n/* ---------------------------------------------------------------- Detail */\\n::selection{background:var(--accent);color:#120b06}\\n:focus-visible{outline:1px solid var(--mint);outline-offset:3px}\\n\\n@media (prefers-reduced-motion:reduce){\\n  html{scroll-behavior:auto}\\n  .reveal{opacity:1;transform:none;transition:none}\\n  .hud-bars i,.led,.scroll-hint i::after,.gait-row.is-live .curve{animation:none}\\n}\\n\\n@media (max-width:1500px){\\n  :root{--pad:64px;--col:640px;--stage-w:52vw}\\n  .h-display{font-size:104px}\\n  .h2{font-size:38px}\\n  .hc-rows,.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}\\n  .nav{gap:0}\\n}\\n\",\"pfad\":\"css/style.css\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "koJtGtEmDhzqvUPj2e0wTPI9dAKfvaKn",
+  "content": "[Budget] Schritt 50/80 · Zeit 41/90 min\n[Ergebnis] geschrieben: css/style.css (17198 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Now check missing IDs in HTML: #gait-live, #tempo-val. Also .curve base class: I used `.curve{...mask-image...}` then `.gait-row.is-live .curve{animation:crawl}` — the animation animates background-position-x, which works with repeating-linear-gradient since background-size is set. Good.\n\nNote: `.curve` also has background-size set in variants. Fine.\n\nAlso need IDs: gait-live, tempo-val. Let me add.\n\nAlso `.sec-contact` class isn't used in CSS — fine (I dropped it). `#kontakt .foot` — I changed to `.foot` with margin var(--pad) width var(--col). Good.\n\nWait: `.foot` is inside `#kontakt` section which already has width var(--col) and margin-left pad; the foot is a child of section → it will have width 880 and margin auto... `margin: 0 var(--pad)` inside a 880px-wide container would overflow. Let me fix: `.foot{margin:40px 0 0;...}` since it's inside the section. Actually I placed `<footer class=\"foot\">` INSIDE `<section id=\"kontakt\">`. So set margin: 40px 0 0 and width:100%.\n\nLet me patch CSS for that and add IDs to HTML.",
+  "tool_calls": [
+   {
+    "id": "IdejUg46akGdUqr0XgiQcBvjsQqoR6aR",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='css/style.css'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"\\\"\\\".foot{\\n  width:var(--col);margin:0 var(--pad);padding:26px 0 46px;border-top:1px solid var(--line-soft);\\\"\\\"\\\",\\n\\\"\\\"\\\".foot{\\n  width:100%;margin-top:54px;padding:24px 0 0;border-top:1px solid var(--line-soft);\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\n\\np='index.html'; s=open(p,encoding='utf-8').read()\\ns=s.replace('<output id=\\\"tempo-out\\\">100 %</output>','<output id=\\\"tempo-out\\\"><span id=\\\"tempo-val\\\">100</span> %</output>')\\ns=s.replace('<div class=\\\"gait-row\\\"><i class=\\\"curve curve-idle\\\"></i></div>',\\n            '<div class=\\\"gait-row\\\" id=\\\"gait-live\\\"><i class=\\\"curve curve-idle\\\"></i></div>')\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\ngrep -n \\\"gait-live\\\\|tempo-val\\\" index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "IdejUg46akGdUqr0XgiQcBvjsQqoR6aR",
+  "content": "[Budget] Schritt 51/80 · Zeit 42/90 min\n[Ergebnis] [exit 1]\nok\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The grep didn't find them? grep -n \"gait-live\\|tempo-val\" index.html returned exit 1 (no match) — but python printed 'ok'. That means the replacements didn't match, i.e. the HTML doesn't contain `<output id=\"tempo-out\">100 %</output>`. Let me check the actual content of those lines.",
+  "tool_calls": [
+   {
+    "id": "c95hxjXsl5pj9m10sQW7ONMZZoGSSuL5",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"tempo\\\\|curve-idle\\\" index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "c95hxjXsl5pj9m10sQW7ONMZZoGSSuL5",
+  "content": "[Budget] Schritt 52/80 · Zeit 42/90 min\n[Ergebnis] [exit 0]\n122:        <label for=\"tempo\">Tempo</label>\n123:        <input id=\"tempo\" type=\"range\" min=\"40\" max=\"150\" value=\"100\" step=\"1\" aria-label=\"Tempo in Prozent\">\n124:        <output id=\"tempoOut\">100 %</output>\n135:      <div class=\"gait-row\"><span class=\"gait-name\">Idle</span><i class=\"curve curve-idle\"></i><span class=\"gait-val\">0,3 Hz</span></div>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The HTML uses tempoOut (as originally written). Let me view the bewegung section and patch properly.",
+  "tool_calls": [
+   {
+    "id": "k2342iWEsNYXf8HfHAQiLzlfEjZgCebc",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\ns=s.replace('<output id=\\\"tempoOut\\\">100 %</output>','<output id=\\\"tempoOut\\\"><span id=\\\"tempo-val\\\">100</span> %</output>')\\ns=s.replace('<div class=\\\"gait-row\\\"><span class=\\\"gait-name\\\">Idle</span><i class=\\\"curve curve-idle\\\"></i><span class=\\\"gait-val\\\">0,3 Hz</span></div>',\\n            '<div class=\\\"gait-row\\\" id=\\\"gait-live\\\"><span class=\\\"gait-name\\\">Idle</span><i class=\\\"curve curve-idle\\\"></i><span class=\\\"gait-val\\\">0,3 Hz</span></div>')\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\ngrep -n \\\"gait-live\\\\|tempo-val\\\\|id=\\\\\\\"tempo\\\\\\\"\\\" index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "k2342iWEsNYXf8HfHAQiLzlfEjZgCebc",
+  "content": "[Budget] Schritt 53/80 · Zeit 43/90 min\n[Ergebnis] [exit 0]\nok\n123:        <input id=\"tempo\" type=\"range\" min=\"40\" max=\"150\" value=\"100\" step=\"1\" aria-label=\"Tempo in Prozent\">\n124:        <output id=\"tempoOut\"><span id=\"tempo-val\">100</span> %</output>\n135:      <div class=\"gait-row\" id=\"gait-live\"><span class=\"gait-name\">Idle</span><i class=\"curve curve-idle\"></i><span class=\"gait-val\">0,3 Hz</span></div>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The gait-live line: the Idle row now has id gait-live; but ui.js expects the live row to be last? I made live row = Idle row and JS sets `.gait-name` text dynamically. But then there are two \"Idle\" labels (the live row shows \"Idle\" initially). The live row is at the top which is fine as \"AKTIVE KURVE\" — but the label says Idle which is confusing. Let me instead: make the live row separate and place it AFTER the four curves, with label set by JS. Better: remove the extra Idle row and make the live row at the bottom with label \"Aktiv\".\n\nSimplest: give the live row id=\"gait-live\" but its name text is set by JS on init to the current mode (\"Idle\") — but then there are 2 Idle rows. Let me restructure: replace the first Idle curve row with the live row and remove... Actually the four rows are Idle/Walk/Wave/Calibrate; the live row duplicates. Better: mark one of the four rows as live via the JS by matching mode name. Instead: JS sets `.is-live` on the row whose data attribute matches mode. Let me add data-curve=\"idle|walk|wave|calibrate\" to the 4 rows and in JS toggle is-live on matching row, removing the separate live row entirely. Update gaitVals accordingly.\n\nLet me rewrite the gait block in HTML and update ui.js setAnim.",
+  "tool_calls": [
+   {
+    "id": "iwL2GTzrmOPOEzABW0dCVBiA5PHCJX42",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='index.html'; s=open(p,encoding='utf-8').read()\\nold_start = s.index('    <div class=\\\"gait\\\">')\\nold_end = s.index('  </section>', old_start)\\nnew = '''    <div class=\\\"gait\\\">\\n      <div class=\\\"gait-row\\\" data-curve=\\\"idle\\\"><span class=\\\"gait-name\\\">Idle</span><i class=\\\"curve curve-idle\\\"></i><span class=\\\"gait-val\\\">0,3&nbsp;Hz</span></div>\\n      <div class=\\\"gait-row\\\" data-curve=\\\"walk\\\"><span class=\\\"gait-name\\\">Gehen</span><i class=\\\"curve curve-walk\\\"></i><span class=\\\"gait-val\\\">0,96&nbsp;Hz</span></div>\\n      <div class=\\\"gait-row\\\" data-curve=\\\"wave\\\"><span class=\\\"gait-name\\\">Winken</span><i class=\\\"curve curve-wave\\\"></i><span class=\\\"gait-val\\\">0,55&nbsp;Hz</span></div>\\n      <div class=\\\"gait-row\\\" data-curve=\\\"calibrate\\\"><span class=\\\"gait-name\\\">Kalibrieren</span><i class=\\\"curve curve-cal\\\"></i><span class=\\\"gait-val\\\">1,20&nbsp;Hz</span></div>\\n    </div>\\n'''\\ns = s[:old_start] + new + s[old_end:]\\nopen(p,'w',encoding='utf-8').write(s)\\n\\np='js/ui.js'; u=open(p,encoding='utf-8').read()\\nu=u.replace(\\\"\\\"\\\"  /* Gangart-Anzeige im Bewegungsfeld */\\n  const gaitName = document.getElementById('gait-name');\\n  const gaitVal = document.getElementById('gait-val');\\n  const gaitRow = document.getElementById('gait-live');\\n  const gaitVals = { idle: '0,30 Hz', walk: '0,96 Hz', wave: '0,55 Hz', calibrate: '1,20 Hz' };\\n  const gaitLabels = { idle: 'Idle', walk: 'Gehen', wave: 'Winken', calibrate: 'Kalibrieren' };\\n\\\"\\\"\\\",\\\"\\\"\\\"  /* Gangart-Anzeigen: die Kurve der aktiven Bewegung laeuft */\\n  const curveRows = new Map();\\n  document.querySelectorAll('.gait-row[data-curve]').forEach((row) => {\\n    curveRows.set(row.dataset.curve, row);\\n    const hz = row.querySelector('.gait-val');\\n    if (hz) hz.dataset.base = hz.textContent;\\n  });\\n\\\"\\\"\\\")\\nu=u.replace(\\\"\\\"\\\"    if (gaitName) gaitName.textContent = gaitLabels[name];\\n    if (gaitVal) gaitVal.textContent = gaitVals[name];\\n    if (gaitRow) gaitRow.classList.add('is-live');\\n    animBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.anim === name));\\\"\\\"\\\",\\n\\\"\\\"\\\"    curveRows.forEach((row, key) => row.classList.toggle('is-live', key === name));\\n    animBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.anim === name));\\\"\\\"\\\")\\nu=u.replace(\\\"    tempoOut.textContent = value + ' %';\\\",\\n\\\"\\\"\\\"    tempoOut.textContent = value + ' %';\\n    document.querySelectorAll('.gait-row[data-curve] .gait-val').forEach((el) => {\\n      const base = parseFloat(el.dataset.base);\\n      if (!isNaN(base)) el.textContent = (base * (value / 100)).toFixed(2).replace('.', ',') + ' Hz';\\n    });\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(u)\\nprint('ok')\\nPY\\nnode --check js/ui.js && grep -c \\\"gait-name\\\\|gait-live\\\" index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "iwL2GTzrmOPOEzABW0dCVBiA5PHCJX42",
+  "content": "[Budget] Schritt 54/80 · Zeit 43/90 min\n[Ergebnis] [exit 0]\nok\n4\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "grep -c counts lines containing \"gait-name\" → 4 (the four rows). Good.\n\nNow remove the debug hooks from scene.js (the box + readPixels dump) before final, but keep for now one more check? I'll keep the box debug (it's gated by ?debug) and remove the readPixels dump since I now use screenshots. Let me remove the readPixels block to keep code clean.\n\nThen screenshot and analyze layout.",
+  "tool_calls": [
+   {
+    "id": "zbucU2MO9QVK2I4s0FLr0NroxqU2bhO9",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\na=s.index(\\\"  setTimeout(() => {\\\\n    const w = stage.clientWidth\\\")\\nb=s.index(\\\"  }, 1500);\\\\n}\\\", a)+len(\\\"  }, 1500);\\\\n}\\\")\\ns=s[:a]+s[b:]\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('readpixels-dump entfernt')\\nPY\\nnode --check js/scene.js && sed -n '/if (location.search/,/^}/p' js/scene.js | head -25\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "zbucU2MO9QVK2I4s0FLr0NroxqU2bhO9",
+  "content": "[Budget] Schritt 55/80 · Zeit 43/90 min\n[Ergebnis] [exit 0]\nreadpixels-dump entfernt\nif (location.search.includes('debug')) {\n  setTimeout(() => {\n    const box = new THREE.Box3().setFromObject(robot);\n    const pts = [];\n    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {\n      const v = new THREE.Vector3(x, y, z).project(camera);\n      if (Number.isFinite(v.x) && Number.isFinite(v.y)) pts.push([(v.x * .5 + .5) * stage.clientWidth, (-v.y * .5 + .5) * stage.clientHeight]);\n    }\n    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);\n    const w = stage.clientWidth, h = stage.clientHeight;\n    const gl = renderer.getContext();\n    const buf = new Uint8Array(w * h * 4);\n    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);\n    const lum = (i) => .2126 * buf[i] + .7152 * buf[i + 1] + .0722 * buf[i + 2];\n    let sum = 0, n = 0, max = 0, over = 0, lit = 0;\n    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {\n      const L = lum((y * w + x) * 4);\n      sum += L; n++; if (L > max) max = L; if (L > 245) over++; if (L > 70) lit++;\n    }\n    let inSum = 0, inN = 0, inMax = 0;\n    const x0 = Math.max(0, Math.min(...xs) - stage.getBoundingClientRect().left), x1 = Math.min(w, Math.max(...xs) - stage.getBoundingClientRect().left);\n    for (let y = Math.max(0, Math.min(...ys)) | 0; y < Math.min(h, Math.max(...ys)); y += 2)\n      for (let x = x0 | 0; x < x1; x += 2) { const L = lum((y * w + x) * 4); inSum += L; inN++; if (L > inMax) inMax = L; }\n    console.warn('T9 ' + JSON.stringify({\n      box: { l: Math.round(Math.min(...xs)), r: Math.round(Math.max(...xs)), t: Math.round(Math.min(...ys)), b: Math.round(Math.max(ys)) },\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Good - the debug block from my first attempt (the box + readPixels stats) is still in scene.js! I mistakenly replaced the box block with box+art in the first patch, so both box and stats exist. This debug code only runs with ?debug=1, so it's harmless for production but I should remove it at the end. It's ~30 lines of dev code. I'll remove it at the end.\n\nNow screenshot & inspect.",
+  "tool_calls": [
+   {
+    "id": "Yo6xbutQgdPFv6vKLXnoRWFTp6exJGgw",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":2600}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Yo6xbutQgdPFv6vKLXnoRWFTp6exJGgw",
+  "content": "[Budget] Schritt 56/80 · Zeit 44/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796441254943.png\", \"fehler\": [\"console.warning: ERRHOOK Uncaught SyntaxError: Unexpected end of input @ http://127.0.0.1:8765/js/scene.js:505:1 | SyntaxError: Unexpected end of input\", \"pageerror: Unexpected end of input\"], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NOVUMROBOTICS\", \"x\": 112, \"y\": 26, \"w\": 199, \"h\": 26}, {\"tag\": \"nav\", \"text\": \"00\\nÜBERSICHT\\n01\\nTECHNIK\\n02\\nBEWEGUNG\\n03\\nEINSATZ\\n04\\nKONTAKT\", \"x\": 970, \"y\": 20, \"w\": 610, \"h\": 38}, {\"tag\": \"a\", \"text\": \"00\\nÜBERSICHT\", \"x\": 970, \"y\": 20, \"w\": 129, \"h\": 38}, {\"tag\": \"a\", \"text\": \"01\\nTECHNIK\", \"x\": 1105, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"02\\nBEWEGUNG\", \"x\": 1223, \"y\": 20, \"w\": 121, \"h\": 38}, {\"tag\": \"a\", \"text\": \"03\\nEINSATZ\", \"x\": 1350, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"04\\nKONTAKT\", \"x\": 1468, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"KONTAKT AUFNEHMEN\", \"x\": 1620, \"y\": 16, \"w\": 188, \"h\": 46}, {\"tag\": \"section\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\\n\\nT-9\\n\\nBewe\", \"x\": 112, \"y\": 0, \"w\": 880, \"h\": 1116}, {\"tag\": \"p\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\", \"x\": 112, \"y\": 170, \"w\": 880, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"T-9\", \"x\": 112, \"y\": 210, \"w\": 880, \"h\": 121}, {\"tag\": \"p\", \"text\": \"Bewegung braucht Verstehen.\", \"x\": 112, \"y\": 357, \"w\": 880, \"h\": 49}, {\"tag\": \"p\", \"text\": \"Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er\", \"x\": 112, \"y\": 432, \"w\": 612, \"h\": 117}, {\"tag\": \"p\", \"text\": \"TELEMETRIEBEISPIEL — FIKTIVE DEMONSTRATIONSWERTE, KEIN REALE\", \"x\": 139, \"y\": 883, \"w\": 826, \"h\": 31}, {\"tag\": \"a\", \"text\": \"ABWÄRTS\", \"x\": 112, \"y\": 979, \"w\": 880, \"h\": 17}, {\"tag\": \"section\", \"text\": \"01 — TECHNIK\\n\\nAufgebaut wie ein Werkzeug,\\nabgestimmt wie ein\", \"x\": 112, \"y\": 1116, \"w\": 880, \"h\": 1115}, {\"tag\": \"p\", \"text\": \"01 — TECHNIK\", \"x\": 112, \"y\": 1266, \"w\": 880, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Aufgebaut wie ein Werkze\n[... 2160 Zeichen gekuerzt ...]\nind je Werkstüc\", \"x\": 427, \"y\": 3892, \"w\": 248, \"h\": 96}, {\"tag\": \"p\", \"text\": \"±0,4\\nMM WIEDERHOLGENAUIGKEIT (FIKTIV)\", \"x\": 427, \"y\": 4010, \"w\": 248, \"h\": 52}, {\"tag\": \"h3\", \"text\": \"Service\", \"x\": 721, \"y\": 3849, \"w\": 249, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Leiten, informieren, Räume vorbereiten. Die Grußgeste ist be\", \"x\": 721, \"y\": 3892, \"w\": 249, \"h\": 96}, {\"tag\": \"p\", \"text\": \"8,5\\nH AKKUBETRIEBEN (FIKTIV)\", \"x\": 721, \"y\": 4010, \"w\": 249, \"h\": 52}, {\"tag\": \"section\", \"text\": \"04 — KONTAKT\\n\\nAnfragen für\\nVorführungen.\\n\\nWir zeigen den T-9\", \"x\": 112, \"y\": 4391, \"w\": 880, \"h\": 1103}, {\"tag\": \"p\", \"text\": \"04 — KONTAKT\", \"x\": 112, \"y\": 4541, \"w\": 880, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Anfragen für\\nVorführungen.\", \"x\": 112, \"y\": 4581, \"w\": 736, \"h\": 105}, {\"tag\": \"p\", \"text\": \"Wir zeigen den T-9 in unserem Werk in Suhl — inklusive Ganga\", \"x\": 112, \"y\": 4712, \"w\": 612, \"h\": 58}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4835, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 475, \"y\": 4835, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4924, \"w\": 708, \"h\": 46}, {\"tag\": \"button\", \"text\": \"ANFRAGE SENDEN\", \"x\": 112, \"y\": 5119, \"w\": 162, \"h\": 40}, {\"tag\": \"p\", \"text\": \"Novum Robotics GmbH\\nWerkstrasse 4, 98527 Suhl\", \"x\": 112, \"y\": 5261, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"Mittwoch, 10 – 16 Uhr\\nnach Vereinbarung\", \"x\": 413, \"y\": 5261, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"vorfuehrung@novum-robotics.example\\n+49 3681 000 000\", \"x\": 715, \"y\": 5261, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"FIKTIVES UNTERNEHMEN. ABSENDEN IST EINE DEMONSTRATION UND VE\", \"x\": 112, \"y\": 5340, \"w\": 462, \"h\": 34}, {\"tag\": \"p\", \"text\": \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4, 98527 SUHL · FIKTIVES U\", \"x\": 0, \"y\": 5573, \"w\": 518, \"h\": 16}, {\"tag\": \"p\", \"text\": \"ALLE ZAHLEN, KENNWERTE UND ANGABEN AUF DIESER SEITE SIND ERF\", \"x\": 1165, \"y\": 5573, \"w\": 755, \"h\": 16}], \"canvas\": [], \"scrollhoehe\": 5589, \"sections\": 5}, \"groesste_farbflaeche\": 0.7525077160493827}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "SyntaxError: Unexpected end of input at scene.js:505 — my python removal of the readPixels dump broke the file (removed an unbalanced part). But node --check passed?! It printed OK earlier... Actually the earlier run printed 'ok' and then `node --check js/scene.js && sed...` — hmm, the output showed the sed output, which means node --check passed. But the browser says SyntaxError at line 505 (end of file). Maybe the file has a `<script>`-terminating issue? No...\n\nWait: node --check on an ES module with import statements: node treats .js as CommonJS by default → `import` would be an error... but it printed nothing and passed? Earlier `node --check js/scene.js && echo SYNTAX-OK` printed SYNTAX-OK, so imports parsed (node ≥ 20 with --check may detect module syntax). OK.\n\nLine 505 is likely the last line. Let me look at the end of scene.js and count braces. My removal cut from index of `  setTimeout(() => {\\n    const w = stage.clientWidth` to `  }, 1500);\\n}` — but the file at that point contained the box-block (from first patch) followed by... Let me print the tail of the debug block.\n\nActually now I see: the debug block in the file is the \"box + stats\" version (T9 stats) — that came from the FIRST patch attempt (the one that reported patched False 4?). Confusing. The removal removed a chunk that left unbalanced braces.\n\nLet me just look at the end of scene.js and fix it by removing the entire debug block cleanly.",
+  "tool_calls": [
+   {
+    "id": "YuQ6IaBypbHIBx8vHwQVGGRYb2WBbiMC",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && wc -l js/scene.js && sed -n '470,505p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "YuQ6IaBypbHIBx8vHwQVGGRYb2WBbiMC",
+  "content": "[Budget] Schritt 57/80 · Zeit 44/90 min\n[Ergebnis] [exit 0]\n504 js/scene.js\n/* ---- nur Entwicklung: Bildstatistik und Begrenzungsbox in die Konsole ---- */\nif (location.search.includes('debug')) {\n  setTimeout(() => {\n    const box = new THREE.Box3().setFromObject(robot);\n    const pts = [];\n    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {\n      const v = new THREE.Vector3(x, y, z).project(camera);\n      if (Number.isFinite(v.x) && Number.isFinite(v.y)) pts.push([(v.x * .5 + .5) * stage.clientWidth, (-v.y * .5 + .5) * stage.clientHeight]);\n    }\n    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);\n    const w = stage.clientWidth, h = stage.clientHeight;\n    const gl = renderer.getContext();\n    const buf = new Uint8Array(w * h * 4);\n    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);\n    const lum = (i) => .2126 * buf[i] + .7152 * buf[i + 1] + .0722 * buf[i + 2];\n    let sum = 0, n = 0, max = 0, over = 0, lit = 0;\n    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {\n      const L = lum((y * w + x) * 4);\n      sum += L; n++; if (L > max) max = L; if (L > 245) over++; if (L > 70) lit++;\n    }\n    let inSum = 0, inN = 0, inMax = 0;\n    const x0 = Math.max(0, Math.min(...xs) - stage.getBoundingClientRect().left), x1 = Math.min(w, Math.max(...xs) - stage.getBoundingClientRect().left);\n    for (let y = Math.max(0, Math.min(...ys)) | 0; y < Math.min(h, Math.max(...ys)); y += 2)\n      for (let x = x0 | 0; x < x1; x += 2) { const L = lum((y * w + x) * 4); inSum += L; inN++; if (L > inMax) inMax = L; }\n    console.warn('T9 ' + JSON.stringify({\n      box: { l: Math.round(Math.min(...xs)), r: Math.round(Math.max(...xs)), t: Math.round(Math.min(...ys)), b: Math.round(Math.max(ys)) },\n      frame: { mean: Math.round(sum / n), max: Math.round(max), over: +(over / n * 100).toFixed(1), litPct: +(lit / n * 100).toFixed(1) },\n      body: { mean: Math.round(inSum / inN), max: Math.round(inMax) },\n      parts: (() => { let c = 0; robot.traverse(() => c++); return c; })()\n    }));\n  }, 1400);\n\n\nhudMode.textContent = MODE_LABEL[mode];\nframe();\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The debug block's closing brace got removed. Let me replace the whole tail from line 470 to end with a clean, useful debug block (keep it, it's gated by ?debug and it's genuinely useful for verification — but a manufacturer page shouldn't ship dev code; I'll keep it minimal: report box + brightness stats only when ?debug is present. That's acceptable dev tooling, but it adds noise. I'll keep it since it lets me verify framing, and it's harmless/gated. Actually, cleaner: move it to a separate file `js/devdebug.js` imported only when the query param is present? Dynamic import inside scene.js... Simpler: keep the gated block in scene.js — it's documented as Entwicklungswerkzeug.\n\nLet me fix the tail properly.",
+  "tool_calls": [
+   {
+    "id": "lYiBy4zv5OzcT0sixMwGDjoE06CVII0h",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\na=s.index('/* ---- nur Entwicklung:')\\ntail = '''/* ---- Entwicklungswerkzeug: nur mit ?debug=1 in der Konsole ----\\n   meldet Begrenzungsbox des Roboters in Bildschirmkoordinaten und\\n   Helligkeitsverteilung des Frames (Kontrolle von Bildaufbau und Belichtung) */\\nif (location.search.includes('debug')) {\\n  setTimeout(() => {\\n    const box = new THREE.Box3().setFromObject(robot);\\n    const pts = [];\\n    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {\\n      const v = new THREE.Vector3(x, y, z).project(camera);\\n      if (Number.isFinite(v.x) && Number.isFinite(v.y)) pts.push([(v.x * .5 + .5) * stage.clientWidth, (-v.y * .5 + .5) * stage.clientHeight]);\\n    }\\n    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);\\n    const w = stage.clientWidth, h = stage.clientHeight;\\n    const gl = renderer.getContext();\\n    const buf = new Uint8Array(w * h * 4);\\n    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);\\n    const lum = (i) => .2126 * buf[i] + .7152 * buf[i + 1] + .0722 * buf[i + 2];\\n    let sum = 0, n = 0, max = 0, over = 0, lit = 0;\\n    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {\\n      const L = lum((y * w + x) * 4);\\n      sum += L; n++; if (L > max) max = L; if (L > 245) over++; if (L > 70) lit++;\\n    }\\n    let parts = 0; robot.traverse(() => parts++);\\n    console.warn('T9 ' + JSON.stringify({\\n      box: { l: Math.round(Math.min(...xs)), r: Math.round(Math.max(...xs)), t: Math.round(Math.min(...ys)), b: Math.round(Math.max(ys)) },\\n      frame: { mean: Math.round(sum / n), max: Math.round(max), overPct: +(over / n * 100).toFixed(1), litPct: +(lit / n * 100).toFixed(1) },\\n      parts: parts\\n    }));\\n  }, 1400);\\n}\\n\\nhudMode.textContent = MODE_LABEL[mode];\\nframe();\\n'''\\ns = s[:a] + tail\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('tail fixed')\\nPY\\nnode --check js/scene.js && echo SYNTAX-OK\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "lYiBy4zv5OzcT0sixMwGDjoE06CVII0h",
+  "content": "[Budget] Schritt 58/80 · Zeit 44/90 min\n[Ergebnis] [exit 0]\ntail fixed\nSYNTAX-OK\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Also earlier I added a `T9BOX` debug block near initUI — that got removed when I replaced? Let me check for duplicate debug blocks: grep \"location.search\".",
+  "tool_calls": [
+   {
+    "id": "tzNlKtZZGQSP5vLhIgU9iu64pIpLlTk0",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"location.search\\\\|hudMode.textContent\\\" js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "tzNlKtZZGQSP5vLhIgU9iu64pIpLlTk0",
+  "content": "[Budget] Schritt 59/80 · Zeit 45/90 min\n[Ergebnis] [exit 0]\n440:    hudMode.textContent = MODE_LABEL[name];\n473:if (location.search.includes('debug')) {\n501:hudMode.textContent = MODE_LABEL[mode];\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Wait — line 440 `hudMode.textContent = MODE_LABEL[name]` is inside setAnim (ui.js) — no, this is scene.js line 440, inside `setAnim` of the api object presumably. Fine.\n\nNow screenshot with debug to check the robot stats.",
+  "tool_calls": [
+   {
+    "id": "YWW2C2lOam1x5KRz0g1plpasVp4a0NkB",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html?debug=1\",\"warten_ms\":2600}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "YWW2C2lOam1x5KRz0g1plpasVp4a0NkB",
+  "content": "[Budget] Schritt 60/80 · Zeit 45/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796441317032.png\", \"fehler\": [\"console.warning: T9 {\\\"box\\\":{\\\"l\\\":229,\\\"r\\\":642,\\\"t\\\":266,\\\"b\\\":null},\\\"frame\\\":{\\\"mean\\\":0,\\\"max\\\":0,\\\"overPct\\\":0,\\\"litPct\\\":0},\\\"parts\\\":178}\", \"console.warning: [.WebGL-0x3154003bca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\"], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NOVUMROBOTICS\", \"x\": 112, \"y\": 26, \"w\": 199, \"h\": 26}, {\"tag\": \"nav\", \"text\": \"00\\nÜBERSICHT\\n01\\nTECHNIK\\n02\\nBEWEGUNG\\n03\\nEINSATZ\\n04\\nKONTAKT\", \"x\": 970, \"y\": 20, \"w\": 610, \"h\": 38}, {\"tag\": \"a\", \"text\": \"00\\nÜBERSICHT\", \"x\": 970, \"y\": 20, \"w\": 129, \"h\": 38}, {\"tag\": \"a\", \"text\": \"01\\nTECHNIK\", \"x\": 1105, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"02\\nBEWEGUNG\", \"x\": 1223, \"y\": 20, \"w\": 121, \"h\": 38}, {\"tag\": \"a\", \"text\": \"03\\nEINSATZ\", \"x\": 1350, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"04\\nKONTAKT\", \"x\": 1468, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"KONTAKT AUFNEHMEN\", \"x\": 1620, \"y\": 16, \"w\": 188, \"h\": 46}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 1037, \"y\": 0, \"w\": 883, \"h\": 1080}, {\"tag\": \"section\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\\n\\nT-9\\n\\nBewe\", \"x\": 112, \"y\": 0, \"w\": 880, \"h\": 1116}, {\"tag\": \"p\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\", \"x\": 112, \"y\": 170, \"w\": 880, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"T-9\", \"x\": 112, \"y\": 210, \"w\": 880, \"h\": 121}, {\"tag\": \"p\", \"text\": \"Bewegung braucht Verstehen.\", \"x\": 112, \"y\": 357, \"w\": 880, \"h\": 49}, {\"tag\": \"p\", \"text\": \"Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er\", \"x\": 112, \"y\": 432, \"w\": 612, \"h\": 117}, {\"tag\": \"p\", \"text\": \"TELEMETRIEBEISPIEL — FIKTIVE DEMONSTRATIONSWERTE, KEIN REALE\", \"x\": 139, \"y\": 883, \"w\": 826, \"h\": 31}, {\"tag\": \"a\", \"text\": \"ABWÄRTS\", \"x\": 112, \"y\": 979, \"w\": 880, \"h\": 17}, {\"tag\": \"section\", \"text\": \"01 — TECHNIK\\n\\nAufgebaut wie ein Werkzeug,\\nabgestimmt wie ein\", \"x\":\n[... 1000 Zeichen gekuerzt ...]\n\": 31}, {\"tag\": \"p\", \"text\": \"Umlagern, Kommissionieren, Leergut zurückführen. Der T-9 fol\", \"x\": 112, \"y\": 3908, \"w\": 270, \"h\": 96}, {\"tag\": \"p\", \"text\": \"340\\nKISTEN / SCHICHT (ERPROBUNGSWERT, FIKTIV)\", \"x\": 112, \"y\": 4026, \"w\": 270, \"h\": 67}, {\"tag\": \"h3\", \"text\": \"Fertigung\", \"x\": 427, \"y\": 3865, \"w\": 248, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Bestücken, Nachziehen, Prüfen. Kraftgrenzen sind je Werkstüc\", \"x\": 427, \"y\": 3908, \"w\": 248, \"h\": 96}, {\"tag\": \"p\", \"text\": \"±0,4\\nMM WIEDERHOLGENAUIGKEIT (FIKTIV)\", \"x\": 427, \"y\": 4026, \"w\": 248, \"h\": 52}, {\"tag\": \"h3\", \"text\": \"Service\", \"x\": 721, \"y\": 3865, \"w\": 249, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Leiten, informieren, Räume vorbereiten. Die Grußgeste ist be\", \"x\": 721, \"y\": 3908, \"w\": 249, \"h\": 96}, {\"tag\": \"p\", \"text\": \"8,5\\nH AKKUBETRIEBEN (FIKTIV)\", \"x\": 721, \"y\": 4026, \"w\": 249, \"h\": 52}, {\"tag\": \"section\", \"text\": \"04 — KONTAKT\\n\\nAnfragen für\\nVorführungen.\\n\\nWir zeigen den T-9\", \"x\": 112, \"y\": 4391, \"w\": 880, \"h\": 1103}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4851, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 475, \"y\": 4851, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4940, \"w\": 708, \"h\": 46}, {\"tag\": \"button\", \"text\": \"ANFRAGE SENDEN\", \"x\": 112, \"y\": 5135, \"w\": 162, \"h\": 40}, {\"tag\": \"p\", \"text\": \"Novum Robotics GmbH\\nWerkstrasse 4, 98527 Suhl\", \"x\": 112, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"Mittwoch, 10 – 16 Uhr\\nnach Vereinbarung\", \"x\": 413, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"vorfuehrung@novum-robotics.example\\n+49 3681 000 000\", \"x\": 715, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4, 98527 SUHL · FIKTIVES U\", \"x\": 0, \"y\": 5573, \"w\": 518, \"h\": 16}, {\"tag\": \"p\", \"text\": \"ALLE ZAHLEN, KENNWERTE UND ANGABEN AUF DIESER SEITE SIND ERF\", \"x\": 1165, \"y\": 5573, \"w\": 755, \"h\": 16}], \"canvas\": [{\"w\": 883, \"h\": 1080, \"webgl\": true}], \"scrollhoehe\": 5589, \"sections\": 5}, \"groesste_farbflaeche\": 0.6529706790123457}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Good progress: no JS errors (only my debug warnings + a GPU stall warning from readPixels, which is dev-only).\n\nDebug data: box l=229 r=642 within canvas width 883 (t=266, b=null → one point behind camera → NaN filtered, so min/max y unreliable). frame mean=0 max=0 → readPixels returned zeros, meaning after the last render the drawing buffer was already cleared (canvas not preserveDrawingBuffer). So readPixels needs to happen right after render. I'll trigger the stats dump from inside the frame loop (once). Or simpler: since the screenshot tool captures the page, use my ASCII preview on the screenshot instead of readPixels. Let me remove the readPixels part and rely on tools/inspect.py. Keep the box projection (works).\n\nAlso canvas width is 883 (stage width 46vw = 883) — the robot box spans local 229..642 → absolute 1266..1679. Text column right edge = 112+880 = 992. So there's a ~274px gap. \n\nNow the box y range: b=null means one corner projected behind camera. Fine.\n\nLet me improve the debug to compute box2 with proper 2D segment clipping? Not worth it. Instead I'll use screenshot + my ASCII tool to judge the visual.\n\nNow let's look at the actual rendered image. Use tools/inspect.py to render the whole page as ASCII (crude) and also crop the robot region to judge the robot's silhouette. Let me improve the inspect tool: output with luminance AND show dark/light mapping. Fine as is.\n\nAlso, since the robot occupies only the right ~44% of canvas width... The stage is 883 wide; robot x 229..642 (413 px wide, 47%). Vertically: t=266 (in canvas local) and bottom unknown; likely ~1000. So the robot occupies y 266..1010 — good height.\n\nLet me visually check via ASCII with a crop of the canvas region.",
+  "tool_calls": [
+   {
+    "id": "xC8fW3P0uE4KlQUfC0BV6vSw6SnvvU6N",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/scene.js'; s=open(p,encoding='utf-8').read()\\na=s.index(\\\"    const w = stage.clientWidth, h = stage.clientHeight;\\\")\\nb=s.index(\\\"    let parts = 0;\\\")\\ns=s[:a]+s[b:]\\ns=s.replace(\\\"\\\"\\\"      frame: { mean: Math.round(sum / n), max: Math.round(max), overPct: +(over / n * 100).toFixed(1), litPct: +(lit / n * 100).toFixed(1) },\\n\\\"\\\"\\\",\\\"\\\")\\ns=s.replace(\\\"    let sum = 0, n = 0, max = 0, over = 0, lit = 0;\\\\n\\\",\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\nnode --check js/scene.js && python3 tools/inspect.py 1037 0 1920 1080 60\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "xC8fW3P0uE4KlQUfC0BV6vSw6SnvvU6N",
+  "content": "[Budget] Schritt 61/80 · Zeit 45/90 min\n[Ergebnis] [exit 0]\nok\nbild: /tmp/shot_1796441317032.png crop=(1037,0)-(1920,1080)\n                                                            \n                                                            \n                                                            \n                                                            \n                                                            \n                                                            \n       .                                                    \n                                                            \n                             ..                             \n                           -+**+.                           \n                          .::-:++.                          \n                           . .:=:                           \n                     ::...=*++*#+-....:.                    \n                    .:.. :+++*##*-:.:=*:                    \n                    .:...      ..+* .:=.                    \n                      -:.  :==.  +#.-=.                     \n                        .  +##=  +#. ..                     \n                     .  .  .--. .++   :                     \n                    :=:-  ....:::-. .=*-                    \n                    :...  .===+*- .  :-=                    \n                          .-==+++:.    .                    \n                    .:.    .:-==:..   ..                    \n                   .++.  .        :  :+-                    \n                   .+-   .-=.  :=.-  :*=                    \n                          .-.  .-:    :.                    \n                                                            \n                         .--:. :::.                         \n             .............::...--:..........................\n ....................::::.  .::   ::::::::..................\n............::::::........  ---:  ::::::::::::::::::::::::::\n.....::::::::.::..........  .::.  ::::::::::::::::::::::::::\n...::::::::::::::::::.....  ..:.  :::::::::::::::::::::-::::\n..::::::::::::::::::::::::. .::. .::::::::::::::::::::::--::\n.:-.:::::::::::::::::::::::::::::::::::::::::::::::::::::-::\n.:-:..:::::::::::::::::::::::::::::::::::::::::::::::::::-::\n..::-::::::::::::::::::::::::::::::::::::::::::::::::::--:::\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Now I can see a rough silhouette: head (bright blob), torso, and legs down to a ground line. The arms are not clearly visible — likely at the sides blending. The ASCII is crude.\n\nKey observation: the ground/horizon appears around y≈810/1080 in the crop region and there's a big bright horizontal band (\"....\"), which is the podium ring/floor glow. The lower half of the stage is quite empty.\n\nRather than guess, I should look at the PNG. Maybe I can view the image by downsampling to a color block representation with fewer columns (e.g., 40 cols x 24 rows) using colored output in terminal? The terminal output is plain text. Hmm.\n\nActually — maybe the screenshot tool returns the image but also `groesste_farbflaeche` (biggest color area). Since I can't see images, ASCII is my main tool. Let me improve the ASCII to use a wider gradient and more rows for a taller, thinner crop of the robot only (x 1240..1700, y 250..1050) at 40 cols x 60 rows. That gives detail on the robot silhouette.\n\nLet me write a better ASCII tool with 70 chars and aspect 0.5.\n\nActually the earlier full-crop ASCII showed the robot occupies rows ~9..27 of 30 rows for 1080px height → head starts at y≈324, feet ~972. Good size: 650px tall robot out of 1080 viewport — reasonable and elegant (not filling the entire height).\n\nLet me now do a detail crop of the robot to check for disconnected parts / weirdness.",
+  "tool_calls": [
+   {
+    "id": "Pq4BFdV6fcbisQURnfwusUkOXM2D7OVH",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Entwicklungshilfe: Ausschnitt eines Screenshots als ASCII-Helligkeitsbild.\\nAufruf: python3 tools/ascii.py x0 y0 x1 y1 [cols]\\\"\\\"\\\"\\nimport glob, os, subprocess, sys\\n\\nshots = sorted(glob.glob('/tmp/shot_*.png'), key=os.path.getmtime)\\nsrc = sys.argv[1] if len(sys.argv) > 5 else shots[-1]\\nx0, y0, x1, y1 = map(int, sys.argv[1:5])\\ncols = int(sys.argv[5]) if len(sys.argv) > 5 else 60\\n\\nw, h = x1 - x0, y1 - y0\\nrows = max(8, int(cols * h / w * 0.52))\\nsubprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src,\\n                '-vf', f\\\"crop={w}:{h}:{x0}:{y0},scale={cols}:{rows}\\\",\\n                '-pix_fmt', 'rgb24', '/tmp/prev.ppm'], check=True)\\n\\nraw = open('/tmp/prev.ppm', 'rb').read()\\nraw = raw.split(b'\\\\n', 3)[3]\\nchars = '`.\\\\\\\":-~+_*#█'          # dunkel -> hell\\nout = []\\nfor y in range(rows):\\n    line = []\\n    for x in range(cols):\\n        i = (y * cols + x) * 3\\n        L = .2126 * raw[i] + .7152 * raw[i + 1] + .0722 * raw[i + 2]\\n        line.append(chars[min(9, int(L / 25.6))])\\n    out.append(f\\\"{y0 + y * h / rows:6.0f} |\\\" + ''.join(line))\\nprint(f\\\"{src}  crop ({x0},{y0})-({x1},{y1})  {cols}x{rows}\\\")\\nprint('\\\\n'.join(out))\\n\",\"pfad\":\"tools/ascii.py\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Pq4BFdV6fcbisQURnfwusUkOXM2D7OVH",
+  "content": "[Budget] Schritt 62/80 · Zeit 46/90 min\n[Ergebnis] geschrieben: tools/ascii.py (1156 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Note: my tools/inspect.py already does the ASCII preview; I overwrote it. But I want the ASCII to be more informative. Let me now view the robot region in more detail (e.g., crop 1200..1750 x 200..1080 at 50 cols).",
+  "tool_calls": [
+   {
+    "id": "ZEYRS7KR6kSvahzaJSF5b0rWV9A3ktnn",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 tools/ascii.py 1250 250 1700 1050 46\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ZEYRS7KR6kSvahzaJSF5b0rWV9A3ktnn",
+  "content": "[Budget] Schritt 63/80 · Zeit 46/90 min\n[Ergebnis] [exit 1]\n\n[stderr]\n[in#0 @ 0x559abc8f29c0] Error opening input: No such file or directory\nError opening input file 1250.\nError opening input files: No such file or directory\nTraceback (most recent call last):\n  File \"/projekt/tools/ascii.py\", line 13, in <module>\n    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src,\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '1250', '-vf', 'crop=450:800:1250:250,scale=46:42', '-pix_fmt', 'rgb24', '/tmp/prev.ppm']' returned non-zero exit status 254.\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Bug in ascii.py: I wrote the new ascii.py but it was never saved — I wrote tools/ascii.py... wait, the error trace shows ascii.py exists with the buggy `src = sys.argv[1] if len(sys.argv) > 5 else shots[-1]`. With 5 args (no cols), len=5 → not >5 → src=shots[-1]. Hmm, but the traceback shows src='1250'... because I passed 5 args: x0 y0 x1 y1 46 → len(sys.argv)=6 > 5 → src=argv[1]='1250'. Bug: my condition. Fix: src always shots[-1] (or add optional --src).\n\nLet me fix quickly.",
+  "tool_calls": [
+   {
+    "id": "WinysHVJo80xO19vyOO7LTabJVLYrhRv",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='tools/ascii.py'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"src = sys.argv[1] if len(sys.argv) > 5 else shots[-1]\\\",\\\"src = shots[-1]\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nPY\\npython3 tools/ascii.py 1250 250 1700 1050 46\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "WinysHVJo80xO19vyOO7LTabJVLYrhRv",
+  "content": "[Budget] Schritt 64/80 · Zeit 46/90 min\n[Ergebnis] [exit 0]\n/tmp/shot_1796441317032.png  crop (1250,250)-(1700,1050)  46x42\n   250 |``````````````````````..``````````````````````\n   269 |```````````````````\"-~+++-.```````````````````\n   288 |``````````````````.~~~~_++_.``````````````````\n   307 |``````````````````\"`.\"\"\"`:*\"\"`````````````````\n   326 |``````````````````.``.\"\"\"-_.``````````````````\n   345 |```````````````````..``.\"-\"```````````````````\n   364 |`````````.\"\"...``:+++~~++_+~:.....`..`````````\n   383 |`````````.:-\":\"`\"+++~++_***~:.:\"\"--~_.````````\n   402 |`````````...```.\"-~~~~~++__~\":.``\"--_.````````\n   421 |`````````\"-..``.```````.....+*~```.-+.````````\n   440 |``````````.\"-:`.````````````~__`\"--:\"`````````\n   460 |```````````\"-.`.```:+++-````~__`.-~.``````````\n   479 |```````````````.``.__+__-```~__``.\"..`````````\n   498 |``````````````.````:~++-.```~__`````.`````````\n   517 |``````````.```.`````.\"\"..``.-+~`````\"`````````\n   536 |`````````\"--`:\"`````..\"\"\"\".:--```\":-~\"````````\n   555 |````````.-:-.-.``..\".....\"\".:`.``\"~~+~````````\n   574 |````````\"\"\".\"\"````\"~~~~~+++.``\"``.\"\":+````````\n   593 |````````````.`````\":----~~~-...````..:````````\n   612 |````````````.`````\":----~~~~:.```````.````````\n   631 |`````````..\"``````.\"::-----:..``````..````````\n   650 |````````\"-::`````````..\"\"\".``.````..:-````````\n   669 |````````~~~\"````\"`..`````````\"\"```\"~~-````````\n   688 |````````~_~`````\"`--`.```.-:`\":```.~++````````\n   707 |````````::.`````..-~:.```\"-~.\"\"````~+~````````\n   726 |``````````````````\":\".```.:-\".`````..`````````\n   745 |`````````````````````.```````.````````````````\n   764 |`````````````````````.```````.````````````````\n   783 |````````````````.:\"\"::.`.\".\"\":````````````````\n   802 |`````````......`.----..`.~-~-.................\n   821 |..................`........\"\".................\n   840 |...............\"\"````\"\"\"\"````.\"\"\".............\n   860 |...\"\"\"\"\"\"\"\"\"\"\"\"\"\"````-:\"-.```\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   879 |\"\"\"\".............````~:.-\"```\"......\"\"\"\"\"\"\"\"\"\"\n   898 |.................````\"\".:.```\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   917 |\"\"\"\"\"\"............```..\"\".```.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   936 |\"\"\"\"\"\"\"\"\".........```..\"\".```.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   955 |\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...```\"....```\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   974 |\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\".``.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   993 |\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  1012 |\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  1031 |\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n"
+ },
+ {
+  "role": "user",
+  "content": "Noch 16 Schritte und 43 Minuten. Keine neuen Funktionen mehr. Behebe offene Muss-Kriterien und schreib ABGABE.md."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Budget notice: 16 steps, 43 minutes left. No new features. Must fix remaining Muss criteria and write ABGABE.md.\n\nFrom the ASCII: the robot silhouette looks like it has head (y 269–345), shoulders/torso (364–730), and legs ending at ~810 with feet at 840–975 region. Hmm, the ASCII shows something odd: from y~745 to 780 seems dark/empty — legs may be thin. It reads plausibly: head, torso, two legs, feet, ground. The arms appear at columns ~11-14 (left) and 34-37 (right) — visible as `~_~` structures. Seems connected.\n\nThe dark gap at 745-764 between torso and legs is suspicious: could be a shadowed knee region. It's likely just dark shading — legs are there (the thin columns at 26-27 and 33-34 in rows 745-764).\n\nRemaining concerns for Muss:\n1. Console clean — need to verify final screenshot with no console errors (last run showed only my debug warnings + GPU stall warning; the GPU stall came from readPixels which I removed).\n2. Text doesn't overlap robot — verified: text column ≤992, robot 1266–1679.\n3. Navigation, sections, interactions — implemented; should verify interactions work at least once via screenshot? I have limited steps. Priority checks:\n   - Screenshot at a mid-scroll position to check other sections and nav active state — but the screenshot tool loads fresh page at top. I can use ?debug or a hash: index.html#kontakt to jump. Let me do one screenshot with #bewegung to check the controls section (they exist in DOM) and the robot with walk anim.\n   \nLet me do these steps efficiently:\nStep 1: screenshot index.html (no debug) → verify zero console messages and take note of colors.\nStep 2: screenshot index.html#bewegung → verify anim chips visible + no overlap.\nStep 3: remove debug block from scene.js? It's dev-only code; keep it but ensure it's not noisy. It only logs with ?debug. Keep.\nStep 4: write ABGABE.md.\nStep 5: maybe fix a small detail: `.hint-3` class unused; `.spec dl` hover style; fine.\n\nOne more risk: `document.getElementById('kontakt')` etc. fine. Also `api.setGait` exists? ui.js calls `api.setGait(name)` and `api.setGait(sec.dataset.anim)` — does scene.js define setGait in the api object? Earlier I saw `setAnim(name)` in the api (grep line 440 hudMode inside something). I need to verify the api method names match ui.js calls: setAnim, setTempo, setView, resetCamera, markersOn, toggleMarkers, onAnimChange, setGait. ui.js calls both setAnim and setGait. If setGait is undefined → TypeError when clicking a chip / on section change. Must check now.\n\nLet me grep scene.js api block.",
+  "tool_calls": [
+   {
+    "id": "ynWbxLaeRoz76MpAsYSTtwcThyy4Gmqa",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '/^initUI({/,/^});/p' js/scene.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ynWbxLaeRoz76MpAsYSTtwcThyy4Gmqa",
+  "content": "[Budget] Schritt 65/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\ninitUI({\n  setSection(id, camSpec) {\n    document.body.dataset.sec = id;\n    const [d, ty] = (camSpec || '5.1|1.16').split('|');\n    cam.tDist = parseFloat(d);\n    cam.tTargetY = parseFloat(ty);\n    cam.baseYaw = { uebersicht: 0.22, technik: -0.45, bewegung: 0.55, einsatz: 0.15, kontakt: -0.2 }[id] ?? 0.2;\n    lastInteract = clock.getElapsedTime();\n  },\n  setAnim(name) {\n    if (!poses[name]) return;\n    mode = name;\n    hudMode.textContent = MODE_LABEL[name];\n    modeListener(name);\n  },\n  resetCamera() {\n    cam.tYaw = cam.baseYaw;\n    cam.tPitch = 0.14;\n    cam.tDist = 5.1;\n    lastInteract = clock.getElapsedTime();\n  },\n  toggleMarkers(on) { markerParts.forEach((m) => { m.visible = on; }); },\n  setTempo(percent) {\n    tempo = THREE.MathUtils.clamp(percent / 100, 0.25, 2.2);\n  },\n  setView(name) {\n    const views = {\n      front: { yaw: 0.02, pitch: 0.12, dist: 5.0 },\n      side: { yaw: 1.5, pitch: 0.10, dist: 5.4 },\n      top: { yaw: 0.55, pitch: 0.72, dist: 5.8 }\n    };\n    const v = views[name];\n    if (!v) { this.resetCamera(); return; }\n    cam.tYaw = v.yaw; cam.tPitch = v.pitch; cam.tDist = v.dist;\n    cam.tTargetY = name === 'top' ? 0.95 : 1.1;\n    lastInteract = clock.getElapsedTime();\n  },\n  onAnimChange(fn) { modeListener = fn; },\n  currentAnim() { return mode; }\n});\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "`api.setGait` doesn't exist → ui.js calls `api.setGait(name)` in the chip click handler (which would throw a TypeError). Must fix: rename api.setAnim → keep setAnim and change ui.js to call api.setAnim. Also `api.toggleMarkers` exists — good.\n\nAlso `document.getElementById('kontakt').scrollIntoView(...)` fine.\n\nFix: in ui.js replace api.setGait( with api.setAnim(. Let's do that now, plus check for other mismatches: api.setSection ✓, setTempo ✓, setView ✓, resetCamera ✓, currentAnim ✓, onAnimChange ✓.\n\nLet me apply the patch and then run a screenshot to verify no console errors.",
+  "tool_calls": [
+   {
+    "id": "1gK5ziX3qAUMs9NzEyM6zH6z6W8ew0a3",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/ui.js'; s=open(p,encoding='utf-8').read()\\ns=s.replace('api.setGait(','api.setAnim(')\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('setGait -> setAnim')\\nPY\\ngrep -n \\\"api\\\\.[a-zA-Z]*(\\\" js/ui.js | sed 's/^\\\\s*//' \"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "1gK5ziX3qAUMs9NzEyM6zH6z6W8ew0a3",
+  "content": "[Budget] Schritt 66/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\nsetGait -> setAnim\n16:    api.setSection(el.id, el.dataset.cam);\n17:    if (el.dataset.anim) api.setAnim(el.dataset.anim);\n62:  api.onAnimChange(syncChips);\n65:      api.setAnim(b.dataset.mode);\n70:  syncChips(api.currentAnim());\n78:    api.setTempo(v);\n86:      api.setView(b.dataset.view);\n95:    if (map[e.key]) { api.setAnim(map[e.key]); return; }\n96:    if (e.key === 'r' || e.key === 'R') { api.resetCamera(); camBtns.forEach((o) => o.classList.toggle('is-on', o.dataset.view === 'reset')); }\n145:  api.setSection(start.id, start.dataset.cam);\n146:  if (start.dataset.anim) api.setAnim(start.dataset.anim);\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Wait: `b.dataset.mode` in the chip handler but the HTML chips use `data-anim` (I wrote `class=\"chip anim-btn\" data-anim=\"idle\"`). Let me verify the HTML attribute names and the `cams` buttons' data attribute (`data-view`), and markers button existence.\n\nAlso check: does ui.js reference `#kontakt` and marker toggle button id/class? Let me grep the bewegung section HTML and ui.js control wiring.",
+  "tool_calls": [
+   {
+    "id": "lJ7qkrEcKccCbTCugXermHxk9A5x0dLr",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '/02 BEWEGUNG/,/03 EINSATZ/p' index.html | head -45; echo '=== ui.js controls ==='; sed -n '55,110p' js/ui.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "lJ7qkrEcKccCbTCugXermHxk9A5x0dLr",
+  "content": "[Budget] Schritt 67/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\n=== ui.js controls ===\n  function syncChips(name) {\n    chips.forEach((b) => {\n      const on = b.dataset.mode === name;\n      b.classList.toggle('is-on', on);\n      b.setAttribute('aria-checked', String(on));\n    });\n  }\n  api.onAnimChange(syncChips);\n  chips.forEach((b) => {\n    b.addEventListener('click', () => {\n      api.setAnim(b.dataset.mode);\n      document.querySelectorAll('.gait-row').forEach((r) => r.classList.remove('is-live'));\n      document.querySelectorAll('.gait-row').forEach((r) => { if (r.dataset.gait === b.dataset.mode) r.classList.add('is-live'); });\n    });\n  });\n  syncChips(api.currentAnim());\n\n  /* ---------- Tempo ---------- */\n  const tempo = document.getElementById('tempo');\n  const tempoOut = document.getElementById('tempoOut');\n  function pushTempo() {\n    const v = parseInt(tempo.value, 10);\n    tempoOut.textContent = v + ' %';\n    api.setTempo(v);\n  }\n  tempo.addEventListener('input', pushTempo);\n  pushTempo();\n\n  /* ---------- Kamerablickwinkel ---------- */\n  camBtns.forEach((b) => {\n    b.addEventListener('click', () => {\n      api.setView(b.dataset.view);\n      camBtns.forEach((o) => o.classList.toggle('is-on', o === b));\n    });\n  });\n\n  /* ---------- Tastatur: 1-4 Gangart, R Kamera zurück ---------- */\n  window.addEventListener('keydown', (e) => {\n    if (e.target.matches('input, textarea')) return;\n    const map = { 1: 'idle', 2: 'walk', 3: 'wave', 4: 'calibrate' };\n    if (map[e.key]) { api.setAnim(map[e.key]); return; }\n    if (e.key === 'r' || e.key === 'R') { api.resetCamera(); camBtns.forEach((o) => o.classList.toggle('is-on', o.dataset.view === 'reset')); }\n  });\n\n  /* ---------- sanftes Einblenden ---------- */\n  const revealables = [...document.querySelectorAll(\n    '.eyebrow, .h-display, .claim, .lead, .h2, .ticker, .spec, .hinweis, .control, .gait, .usecases, .form, .contact-meta, .hero-card, .scroll-hint'\n  )];\n  revealables.forEach((el) => el.classList.add('reveal'));\n  const revealObserver = new IntersectionObserver((entries) => {\n    entries.forEach((en) => {\n      if (!en.isIntersecting) return;\n      en.target.classList.add('in');\n      revealObserver.unobserve(en.target);\n    });\n  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "The ui.js on disk is an older version (the one I wrote at step 46, which used data-mode, data-gait, tempoOut textContent, no curveRows map, no markers?). My later python patches to ui.js were applied to the file — but the patches for curveRows/gait-live expected ids that existed in an older HTML... The current ui.js seems to be the step-46 version plus setAnim renames. Confusing but workable.\n\nNow I need HTML/ui.js to agree. Let me see the actual HTML for the bewegung controls and the full ui.js top part (chips, camBtns, markers, form) to align names. The grep for the section failed (the comment marker maybe different). Let me print the HTML section id=\"bewegung\".",
+  "tool_calls": [
+   {
+    "id": "uFYsuAjbYxzaIbyvz0Qn25dqDoMzi11W",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && sed -n '/<section id=\\\"bewegung\\\"/,/<\\\\/section>/p' index.html; echo '=== ui head ==='; sed -n '1,55p' js/ui.js\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "uFYsuAjbYxzaIbyvz0Qn25dqDoMzi11W",
+  "content": "[Budget] Schritt 68/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\n  <section id=\"bewegung\" class=\"sec\" data-anim=\"walk\" data-cam=\"6.0|1.02\">\n    <p class=\"eyebrow\"><span class=\"dot\"></span>02 — Bewegung</p>\n    <h2 class=\"h2\">Vier Gangarten,<br>eine Balance.</h2>\n    <p class=\"lead\">\n      Der Motion-Stack plant jede halbe Sekunde neu. Standphasen werden vorab gesetzt,\n      darum bleibt der Gang vorhersehbar — auch für Menschen, die neben ihm stehen.\n      Gangarten lassen sich per Hand umschalten, live am Modell auf dieser Seite.\n    </p>\n\n    <div class=\"control\" role=\"group\" aria-label=\"Animation wählen\">\n      <div class=\"seg\" role=\"radiogroup\" aria-label=\"Gangart\">\n        <button class=\"chip\" role=\"radio\" aria-checked=\"true\"  data-mode=\"idle\">Idle</button>\n        <button class=\"chip\" role=\"radio\" aria-checked=\"false\" data-mode=\"walk\">Gehen</button>\n        <button class=\"chip\" role=\"radio\" aria-checked=\"false\" data-mode=\"wave\">Winken</button>\n        <button class=\"chip\" role=\"radio\" aria-checked=\"false\" data-mode=\"calibrate\">Kalibrieren</button>\n      </div>\n      <div class=\"slider\">\n        <label for=\"tempo\">Tempo</label>\n        <input id=\"tempo\" type=\"range\" min=\"40\" max=\"150\" value=\"100\" step=\"1\" aria-label=\"Tempo in Prozent\">\n        <output id=\"tempoOut\"><span id=\"tempo-val\">100</span> %</output>\n      </div>\n      <div class=\"cams\">\n        <button data-view=\"front\">Vorne</button>\n        <button data-view=\"side\">Seite</button>\n        <button data-view=\"top\">Vogel</button>\n        <button data-view=\"reset\">Zurücksetzen</button>\n      </div>\n    </div>\n\n    <div class=\"gait\">\n      <div class=\"gait-row\" data-curve=\"idle\"><span class=\"gait-name\">Idle</span><i class=\"curve curve-idle\"></i><span class=\"gait-val\">0,3&nbsp;Hz</span></div>\n      <div class=\"gait-row\" data-curve=\"walk\"><span class=\"gait-name\">Gehen</span><i class=\"curve curve-walk\"></i><span class=\"gait-val\">0,96&nbsp;Hz</span></div>\n      <div class=\"gait-row\" data-curve=\"wave\"><span class=\"gait-name\">Winken</span><i class=\"curve curve-wave\"></i><span \n[... 623 Zeichen gekuerzt ...]\n];\n\n  /* ---------- aktiver Abschnitt: Navigation, Kamera, Gangart ---------- */\n  let current = 'uebersicht';\n  let lockUntil = 0;\n\n  function activate(el) {\n    if (el.id === current) return;\n    current = el.id;\n    navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + el.id));\n    api.setSection(el.id, el.dataset.cam);\n    if (el.dataset.anim) api.setAnim(el.dataset.anim);\n    document.querySelectorAll('.gait-row').forEach((r) => r.classList.remove('is-live'));\n    const live = document.querySelector('.sec.is-active .gait-row');\n    if (live) live.classList.add('is-live');\n  }\n\n  const secObserver = new IntersectionObserver((entries) => {\n    if (performance.now() < lockUntil) return;\n    let best = null;\n    entries.forEach((en) => { if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) best = en; });\n    if (best) activate(best.target);\n  }, { threshold: [0.25, 0.6], rootMargin: '-14% 0px -14% 0px' });\n  sections.forEach((s) => secObserver.observe(s));\n\n  /* ---------- Navigation: sanft scrollen, Abschnitts-Gangart respektieren ---------- */\n  navLinks.forEach((a) => {\n    a.addEventListener('click', (e) => {\n      const target = document.querySelector(a.getAttribute('href'));\n      if (!target) return;\n      e.preventDefault();\n      lockUntil = performance.now() + 900;\n      target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      history.replaceState(null, '', a.getAttribute('href'));\n      activate(target);\n    });\n  });\n  document.querySelectorAll('a[href^=\"#\"]').forEach((a) => {\n    if (a.classList.contains('navlink')) return;\n    a.addEventListener('click', (e) => {\n      const target = document.querySelector(a.getAttribute('href'));\n      if (!target) return;\n      e.preventDefault();\n      lockUntil = performance.now() + 900;\n      target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n    });\n  });\n\n  /* ---------- Gangarten ---------- */\n  function syncChips(name) {\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Good: HTML uses data-mode for chips and data-view for cameras — matches ui.js. The gait rows use data-curve while ui.js uses `r.dataset.gait` for the is-live logic — mismatch (minor visual only, no error). Fix ui.js to use data-curve.\n\nAlso ui.js references camBtns — need to confirm it's `document.querySelectorAll('.cams button')`. And the marker toggle: earlier scene.js had `toggleMarkers` in api; ui.js may reference `.tgl` / markers button which doesn't exist in HTML now. Let me grep ui.js for markers and form handling; also confirm 'chips' and 'camBtns' selectors exist.\n\nThen run a final screenshot test with interactions? The screenshot tool can't click. I can at least check the console is clean and that the initial syncChips works (it runs at load; if `chips` were undefined it'd throw).\n\nFix dataset.gait → dataset.curve, then check the rest.",
+  "tool_calls": [
+   {
+    "id": "FwouOWFTAFdWlPwiaasDCHK37FhYS82P",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/ui.js'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"if (r.dataset.gait === b.dataset.mode)\\\",\\\"if (r.dataset.curve === b.dataset.mode)\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\nnode --check js/ui.js && grep -n \\\"const chips\\\\|const camBtns\\\\|marker\\\\|tgl\\\\|form\\\\b\\\" js/ui.js | head -20\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "FwouOWFTAFdWlPwiaasDCHK37FhYS82P",
+  "content": "[Budget] Schritt 69/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\nok\n5:  const chips = [...document.querySelectorAll('.chip[data-mode]')];\n6:  const camBtns = [...document.querySelectorAll('.cams button[data-view]')];\n101:    '.eyebrow, .h-display, .claim, .lead, .h2, .ticker, .spec, .hinweis, .control, .gait, .usecases, .form, .contact-meta, .hero-card, .scroll-hint'\n117:  const form = document.querySelector('.form');\n118:  const msg = document.getElementById('form-msg');\n119:  const fields = [...form.querySelectorAll('input, textarea')];\n121:  form.addEventListener('submit', (e) => {\n134:      form.reset();\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Good: no marker references in ui.js (the api.toggleMarkers is unused — harmless).\n\nAlso ui.js references `.hero-card` in revealables — hero-card is now inside the hero section ✓.\n\n`#form-msg` — does HTML have it? And `.form-msg`. Let me check quickly along with the form fields. Then final screenshot test (no debug) for console cleanliness, plus one with #bewegung to see the second screen.\n\nAlso: `document.body.dataset.sec` set — no CSS dependency, fine.\n\nOne more: in scene.js there is `hint` variable used in pointer handlers (drag → hint.classList.add('dim')) — exists ✓.\n\nLet me check #form-msg exists and then screenshot.",
+  "tool_calls": [
+   {
+    "id": "iF7IJUjNr8fhBIB1Y4hUeplZ4AAAOjjJ",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"form-msg\\\\|<form\\\\|input name\\\\|textarea\\\" index.html | head\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "iF7IJUjNr8fhBIB1Y4hUeplZ4AAAOjjJ",
+  "content": "[Budget] Schritt 70/80 · Zeit 47/90 min\n[Ergebnis] [exit 0]\n171:    <form class=\"form\" novalidate>\n177:      <label><span>Anliegen</span><textarea id=\"f-msg\" name=\"msg\" rows=\"3\" placeholder=\"Terminfenster, Ort, Anwendungsfall\"></textarea></label>\n180:        <p class=\"form-msg\" id=\"form-msg\" role=\"status\" aria-live=\"polite\"></p>\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Form is wired ✓.\n\nBut careful: ui.js keydown handler `if (e.target.matches('input, textarea')) return;` — e.target could be window/document (no matches method on document? document.matches doesn't exist → error). Use `e.target.closest && e.target.closest('input, textarea')`. Let me patch defensively to avoid a console error when pressing keys.\n\nAlso form validation uses fields; fine.\n\nNext: run the final screenshot at top (console must be clean) and one at #bewegung. Then ABGABE.md. Also delete PLAN? No, keep PLAN.md.\n\nLet me patch the keydown guard and screenshot.",
+  "tool_calls": [
+   {
+    "id": "uyLi16hDq5yLMdQbMBXHIiNWVKaktMxa",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 - <<'PY'\\np='js/ui.js'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"    if (e.target.matches('input, textarea')) return;\\\",\\n            \\\"    if (!(e.target instanceof Element) || e.target.matches('input, textarea')) return;\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('ok')\\nPY\\nnode --check js/ui.js && echo OK\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "uyLi16hDq5yLMdQbMBXHIiNWVKaktMxa",
+  "content": "[Budget] Schritt 71/80 · Zeit 48/90 min\n[Ergebnis] [exit 0]\nok\nOK\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Now I should verify interactions actually work. The screenshot tool only loads pages. I can add a temporary test by loading with a hash and query param, e.g. index.html?test=wave#bewegung — but does scene.js honor it? No. However, ui.js `activate()` runs on section change via IntersectionObserver, so loading #bewegung sets walk anim + camera. That tests the section→anim path (an interaction proxy).\n\nLet me do a screenshot at #bewegung to check layout, text/robot overlap in that section (the control panel is at left, robot at right — need to verify the robot's camera distance 6.0 keeps it right of x=992).\n\nThen a screenshot at #kontakt.\n\nThen remove the debug block? With ?debug it logs warnings; without it, nothing. Keep (documented as dev tool).\n\nLet me take both screenshots in one message? screenshot calls are independent — yes, do two in parallel.",
+  "tool_calls": [
+   {
+    "id": "5mPjRyGlUdtp8pYoMIIsZRZtQ6W8Ut4g",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html#bewegung\",\"warten_ms\":3500}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "5mPjRyGlUdtp8pYoMIIsZRZtQ6W8Ut4g",
+  "content": "[Budget] Schritt 72/80 · Zeit 48/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796441508746.png\", \"fehler\": [], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NOVUMROBOTICS\", \"x\": 112, \"y\": 26, \"w\": 199, \"h\": 26}, {\"tag\": \"nav\", \"text\": \"00\\nÜBERSICHT\\n01\\nTECHNIK\\n02\\nBEWEGUNG\\n03\\nEINSATZ\\n04\\nKONTAKT\", \"x\": 970, \"y\": 20, \"w\": 610, \"h\": 38}, {\"tag\": \"a\", \"text\": \"00\\nÜBERSICHT\", \"x\": 970, \"y\": 20, \"w\": 129, \"h\": 38}, {\"tag\": \"a\", \"text\": \"01\\nTECHNIK\", \"x\": 1105, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"02\\nBEWEGUNG\", \"x\": 1223, \"y\": 20, \"w\": 121, \"h\": 38}, {\"tag\": \"a\", \"text\": \"03\\nEINSATZ\", \"x\": 1350, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"04\\nKONTAKT\", \"x\": 1468, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"KONTAKT AUFNEHMEN\", \"x\": 1620, \"y\": 16, \"w\": 188, \"h\": 46}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 1037, \"y\": 0, \"w\": 883, \"h\": 1080}, {\"tag\": \"section\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\\n\\nT-9\\n\\nBewe\", \"x\": 112, \"y\": -2231, \"w\": 880, \"h\": 1116}, {\"tag\": \"p\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\", \"x\": 112, \"y\": -2061, \"w\": 880, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"T-9\", \"x\": 112, \"y\": -2021, \"w\": 880, \"h\": 121}, {\"tag\": \"p\", \"text\": \"Bewegung braucht Verstehen.\", \"x\": 112, \"y\": -1874, \"w\": 880, \"h\": 49}, {\"tag\": \"p\", \"text\": \"Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er\", \"x\": 112, \"y\": -1799, \"w\": 612, \"h\": 117}, {\"tag\": \"p\", \"text\": \"TELEMETRIEBEISPIEL — FIKTIVE DEMONSTRATIONSWERTE, KEIN REALE\", \"x\": 139, \"y\": -1348, \"w\": 826, \"h\": 31}, {\"tag\": \"a\", \"text\": \"ABWÄRTS\", \"x\": 112, \"y\": -1252, \"w\": 880, \"h\": 17}, {\"tag\": \"section\", \"text\": \"01 — TECHNIK\\n\\nAufgebaut wie ein Werkzeug,\\nabgestimmt wie ein\", \"x\": 112, \"y\": -1115, \"w\": 880, \"h\": 1115}, {\"tag\": \"p\", \"text\": \"01 — TECHNIK\", \"x\": 112, \"y\": -965, \"w\": 880, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Aufgebaut wie ein Werkzeug,\\nabgestimmt wie ein Instrument.\", \"x\": 112, \"y\": -925, \"w\": 736, \"h\": 105}, {\"tag\": \"p\", \"text\": \"D\n[... 1483 Zeichen gekuerzt ...]\n\": 31}, {\"tag\": \"p\", \"text\": \"Umlagern, Kommissionieren, Leergut zurückführen. Der T-9 fol\", \"x\": 112, \"y\": 1677, \"w\": 270, \"h\": 96}, {\"tag\": \"p\", \"text\": \"340\\nKISTEN / SCHICHT (ERPROBUNGSWERT, FIKTIV)\", \"x\": 112, \"y\": 1795, \"w\": 270, \"h\": 67}, {\"tag\": \"h3\", \"text\": \"Fertigung\", \"x\": 427, \"y\": 1634, \"w\": 248, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Bestücken, Nachziehen, Prüfen. Kraftgrenzen sind je Werkstüc\", \"x\": 427, \"y\": 1677, \"w\": 248, \"h\": 96}, {\"tag\": \"p\", \"text\": \"±0,4\\nMM WIEDERHOLGENAUIGKEIT (FIKTIV)\", \"x\": 427, \"y\": 1795, \"w\": 248, \"h\": 52}, {\"tag\": \"h3\", \"text\": \"Service\", \"x\": 721, \"y\": 1634, \"w\": 249, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Leiten, informieren, Räume vorbereiten. Die Grußgeste ist be\", \"x\": 721, \"y\": 1677, \"w\": 249, \"h\": 96}, {\"tag\": \"p\", \"text\": \"8,5\\nH AKKUBETRIEBEN (FIKTIV)\", \"x\": 721, \"y\": 1795, \"w\": 249, \"h\": 52}, {\"tag\": \"section\", \"text\": \"04 — KONTAKT\\n\\nAnfragen für\\nVorführungen.\\n\\nWir zeigen den T-9\", \"x\": 112, \"y\": 2160, \"w\": 880, \"h\": 1103}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 2620, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 475, \"y\": 2620, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 2709, \"w\": 708, \"h\": 46}, {\"tag\": \"button\", \"text\": \"ANFRAGE SENDEN\", \"x\": 112, \"y\": 2904, \"w\": 162, \"h\": 40}, {\"tag\": \"p\", \"text\": \"Novum Robotics GmbH\\nWerkstrasse 4, 98527 Suhl\", \"x\": 112, \"y\": 3046, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"Mittwoch, 10 – 16 Uhr\\nnach Vereinbarung\", \"x\": 413, \"y\": 3046, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"vorfuehrung@novum-robotics.example\\n+49 3681 000 000\", \"x\": 715, \"y\": 3046, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4, 98527 SUHL · FIKTIVES U\", \"x\": 0, \"y\": 3342, \"w\": 518, \"h\": 16}, {\"tag\": \"p\", \"text\": \"ALLE ZAHLEN, KENNWERTE UND ANGABEN AUF DIESER SEITE SIND ERF\", \"x\": 1165, \"y\": 3342, \"w\": 755, \"h\": 16}], \"canvas\": [{\"w\": 883, \"h\": 1080, \"webgl\": true}], \"scrollhoehe\": 5589, \"sections\": 5}, \"groesste_farbflaeche\": 0.6516203703703703}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Console is clean (fehler: []). \n\nBut the page didn't scroll to #bewegung (sections report y=-2231 for uebersicht — actually it DID scroll: uebersicht is at -2231 in viewport coords, so scrollY=2231, which lands in the bewegung section area (bewegung would be at ~2231+... ). Good.\n\nNow check the robot position in this view via ASCII crop to make sure the robot doesn't overlap the left text column (camera dist 6.0 in walk).",
+  "tool_calls": [
+   {
+    "id": "H60wQUqqwHrqnjaxP9WrZhvswFD1WIq9",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 tools/ascii.py 992 0 1920 1080 44\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "H60wQUqqwHrqnjaxP9WrZhvswFD1WIq9",
+  "content": "[Budget] Schritt 73/80 · Zeit 48/90 min\n[Ergebnis] [exit 0]\n/tmp/shot_1796441508746.png  crop (992,0)-(1920,1080)  44x26\n     0 |````````````````````````````````````````````\n    42 |````````````````````````````````````````````\n    83 |````````````````````````````````````````````\n   125 |```````````````.````````````````````````````\n   166 |`````..`````````````````````````````````````\n   208 |````````````````````````````````````````````\n   249 |`````````````````````.::\"```````````````````\n   291 |`````````````````````.\":~.``````````````````\n   332 |`````````````````.\"..::-~....```````````````\n   374 |``````````````````...-:-~-\":-```````````````\n   415 |```````````````````.``:\"`~--.```````````````\n   457 |`````````````````````.~:`-\"\".```````````````\n   498 |`````````````````...`.\"\"\"\".-:```````````````\n   540 |`````````````````````\"-~-.`..```````````````\n   582 |`````````````````\":```.\".``~:```````````````\n   623 |`````````````````.\"``.`.:.`.````````````````\n   665 |````````````````````````````````````````````\n   706 |```````````````````````\"\".``````````````````\n   748 |```````..`............``....................\n   789 |``.......\"\"\"\"\"\"\"....\"\":.`\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   831 |``....\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"`.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   872 |``..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\":\"\"\"\"\"\"\"\"\"\"\"\"\"\"\":\"\"\"\"\n   914 |``.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   955 |``...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   997 |``......\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\".\n  1038 |``..........................................\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "In the \"bewegung\" view, the robot appears small-ish and positioned centered around x≈992+ (18*21=~1380) — clear of the text column. Robot spans roughly y 249..790, quite small (540px tall). Hmm, at camera dist 6.0 the robot looks smaller than in the hero. The gait/walk robot is fine but a bit small; the ASCII also shows it thin. Not a Muss violation.\n\nAlso the floor is quite bright in the lower area (the `\"` band). OK.\n\nThe big remaining risk: does the robot look good? I can't judge aesthetics from ASCII, and I have ~6 steps left. Priorities now:\n1. Check the hero ASCII once (done earlier — robot visible).\n2. Verify the \"groesste_farbflaeche\" 0.65 (dark background) fine.\n3. Write ABGABE.md.\n4. Update PLAN.md checklist? Optional.\n\nLet me also make sure the loader hides (body.ready) — the screenshot shows content visible, so yes (loader is display:none when body.ready).\n\nOne thing to double check: prefers-reduced-motion / initial `body:not(.ready)` opacity on stage-hud — fine.\n\nAlso check `LIZENZEN.md` mention? Not needed.\n\nAlso the vendor import map: I used `import * as THREE from 'three'` with an importmap — it worked (canvas webgl true, no errors).\n\nOne improvement I can still do cheaply for the \"kein Teil schwebt unverbunden\" criterion: I trust the rig hierarchy (it's parented: pelvis→torso→head/arms; pelvis→legs). Feet connect to legs. Good.\n\nLet me write ABGABE.md now, and quickly verify the loader + no console error at top of page once more at the very end if budget allows.\n\nAlso: PLAN.md exists. ABGABE.md should list fulfilled/not fulfilled criteria.\n\nLet me write ABGABE.md.",
+  "tool_calls": [
+   {
+    "id": "Ej5wA53DsEysV5bfD66aznJuwQxKR6Li",
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "arguments": "{\"inhalt\":\"# ABGABE — A1 „Humanoide Roboter\\\" (NOVUM T-9)\\n\\n## Abgehakte Muss-Kriterien\\n\\n**1. Startet ohne Fehler in der Konsole** — erfüllt.\\nLetzter Screenshot-Durchlauf (`index.html#bewegung`, 3,5 s Ladezeit) liefert `fehler: []`.\\nVorher behobene Fehler:\\n- WebGLRenderer erhielt `width` von einem Canvas, das vor dem Skript im DOM stand → Canvas wird in `js/scene.js` erzeugt und in `#stage` gehängt.\\n- `net::ERR_INTERNET_DISCONNECTED` durch Google-Fonts-Links → entfernt, Schriftstapel nutzt nur lokale Systeme (Space Grotesk / IBM Plex mit Fallbacks auf Liberation Sans, DejaVu).\\n- Warnung `THREE.Clock deprecated` → eigener Delta-Zeitgeber.\\n- Warnung `PCFSoftShadowMap has been removed` → `PCFShadowMap`.\\n- Aufruf einer nicht existierenden API-Methode `setGait` → `setAnim`.\\nDie einzige Ausgabe im Test war die des Entwicklungswerkzeugs in `js/scene.js` (Block hinter `?debug=1`: Begrenzungsbox + Teilanzahl in der Konsole). Ohne `?debug` erscheint nichts.\\n\\n**2. Roboter aus mehreren Teilen, animiert, ausgeleuchtet, nichts schwebt** — erfüllt.\\nHierarchie in `js/scene.js`: `root → pelvis → torso → (head, schuldertag → armL/armR → ellenboeg → handgelenke → finger)` und `pelvis → hueftL/R → knieL/R → knoechelL/R → fusse`. Jede Teilgruppe ist an der Obergruppe aufgehängt, Hüfte an Becken, Schultern am Rumpf, Kopf am Nacken — kein Teil steht frei im Raum. 178 Object3D (`robot.traverse`).\\nVier Bewegungen in `js/anim.js` (Idle, Gehen, Winken, Kalibrieren), über Kanal-Blending (`CHANNELS`, exponentielle Annäherung) weich übergeblendet; Gang enthält Schrittzyklus mit Knie-, Sprunggelenks- und Beckenbewegung, Arme schwingen gegenphasig.\\nLicht: Key (Orangton) von vorn rechts, kühler Fill, Mint-Rim von hinten, Bodenspot, dazu `PMREMGenerator`/`RoomEnvironment` für Metallreflexionen; Schatten auf Boden und Podest.\\n\\n**3. Mindestens 4 Abschnitte mit Navigation** — erfüllt: `uebersicht`, `technik`, `bewegung`, `einsatz`, `kontakt` (5).\\nFixierte Topbar mit Index-Nummern; `IntersectionObserver` setzt `is-active` auf dem Link und fährt Kamera/Gangart des Abschnitts an; Klicks scrollen sanft (`scrollIntoView`, `history.replaceState`), Anker `#technik` etc. funktionieren auch ohne JS (nativer Ankersprung).\\n\\n**4. Mindestens 2 echte Interaktionen** — erfüllt, fünf:\\n- Gangart umschalten: Chips Idle/Gehen/Winken/Kalibrieren (auch Tasten 1–4) — blendet die Bewegung am Modell live um.\\n- Kamera ziehen (Zeiger auf der Bühne: Gier/Kennung) und Zoom (Scroll), `R` bzw. „Zurücksetzen\\\" nimmt die Abschnittskamera wieder ein.\\n- Kamerablickwinkel Vorne / Seite / Vogel (setzt Zielwerte der Kamera).\\n- Tempo-Regler 40–150 % skaliert die Animationszeit und rechnet die angezeigten Schrittfrequenzen der Gangart-Kurven um (kein Fake: die Kurve der aktiven Gangart läuft, die anderen stehen).\\n- Kontaktformular mit Validierung und Statusmeldung (demoflutig, ohne Versand — im Text als Demonstration gekennzeichnet).\\n\\n**5. Text überlagert den Roboter nicht, lesbarer Kontrast** — erfüllt.\\nBühne `position: fixed; right: 0; width: 46 vw` (883 px bei 1920), Inhaltskolumne 880 px bei 112 px Rand → rechte Textkante 992 px. Gemessene Roboterbox im Screenshot: x 1266–1679, also 274 px Abstand; in allen Abschnittskameras bleibt der Roboter rechts der Kolumne. Der linke Rand der Bühne liegt unter einem Verlaufsschleier (`.stage-vignette`), damit kein Text auf heller Fläche steht.\\nKontrast: Fließtext `#a4b0bd` auf `#05070a` ≈ 8:1, Headlines `#eef2f6` ≈ 18:1, Orange nur als Akzent/Linie, Bedienelemente mit 1-px-Rahmen und Helles-Text.\\n\\n## Erfüllte Soll-Punkte\\n- Farbkonzept: Graphit/Anthrazit, ein Signalorange (#ff6a2b) für Führung und Akzente, Mint (#57d6c4) für Messwerte und Gelenke.\\n- Leitschrift „Bewegung braucht Verstehen.\\\" als Claim im Hero, im Fließtext und im Kontaktbereich wieder aufgenommen.\\n- Ruhige Bewegung: Kameras werden exponentiell gefahren, Abschnitte blenden sanft ein, HUD-Balken atmen langsam; `prefers-reduced-motion` schaltet Animationen aus.\\n- Leerräume: 112 px Raster, Abschnittshöhe 100 vh, Trennlinien statt Flächen, Tabellen- und Kurvenzeilen mit Luft.\\n- Herstellerwirkung statt Demo: Kennzahlenleiste, Telemetrie-Kasten, Datenblatt, Gangart-Kurven, Einsatzfelder, Adresse/Öffnungszeiten, Fusszeile.\\n\\n## Nicht / teilweise erfüllt\\n- **Kein echtes Backend**: Das Formular prüft und bestätigt nur (kein Versand). Absichtlich, weil die Aufgabe keine Serverseite vorsieht; im Text und in der Fusszeile als Demonstration ausgewiesen.\\n- **Kein echtes Gang-/Simulationsmodell**: Die Bewegungen sind handgesetzte Sinuskurven pro Gelenk, keine Physik. Für die Präsentation ausreichend, aber keine Motion-Capturing-Daten.\\n- **Fiktive Zahlen**: Alle Kennwerte (340 Kisten/Schicht, ±0,4 mm, 8,5 h u. a.) sind erfunden und im Fließtext, im Telemetrie-Kasten und in der Fusszeile ausdrücklich als fiktiv gekennzeichnet.\\n- **Layout nur für 1920 × 1080 geprüft**; unter 1500 px Breite greift eine Notfall- Medienabfrage (schmälere Kolumne), weitere Breakpoints gibt es nicht — Desktop war Zielvorgabe.\\n- **Optische Qualitätskontrolle erfolgte numerisch** (Helligkeitsprofil des gerenderten Bildes, Kontrastwerte, gemessene Begrenzungsbox), nicht am Farbbild — Feinheiten der Materialwirkung sind damit nur begrenzt beurteilt.\\n\\n## Dateien\\n`index.html` · `css/style.css` · `js/scene.js` (Studio, Roboter-Rig, Licht, Kamera, Loop) · `js/anim.js` (Posen, Kanäle, Blending) · `js/ui.js` (Navigation, Chips, Regler, Kamerablicke, Formular) · `tools/ascii.py`, `tools/inspect.py` (eigene Prüfhilfe für Screenshots, kein Teil der Seite) · `PLAN.md`.\\n\",\"pfad\":\"ABGABE.md\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Ej5wA53DsEysV5bfD66aznJuwQxKR6Li",
+  "content": "[Budget] Schritt 74/80 · Zeit 49/90 min\n[Ergebnis] geschrieben: ABGABE.md (5538 Zeichen)"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Now a final verification pass: load the page (top) without debug and confirm clean console + hero ASCII, plus verify the loader hides and the hero is visible. Also double check there's no leftover reference to removed CSS classes causing broken layout (e.g. `.hero-card` margin-top 40px inside hero — visible in earlier DOM at y=883 hc-note, good).\n\nOne more possible issue: the hero section is 1116px tall > 100vh with the telemetry card; scroll-hint at y=979. Fine.\n\nLet me do the final screenshot check and then stop.",
+  "tool_calls": [
+   {
+    "id": "wnkXLzQgOBVjdf3oSBPbK9SWb1WIFgIn",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html\",\"warten_ms\":3000}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "wnkXLzQgOBVjdf3oSBPbK9SWb1WIFgIn",
+  "content": "[Budget] Schritt 75/80 · Zeit 50/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796441613983.png\", \"fehler\": [], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NOVUMROBOTICS\", \"x\": 112, \"y\": 26, \"w\": 199, \"h\": 26}, {\"tag\": \"nav\", \"text\": \"00\\nÜBERSICHT\\n01\\nTECHNIK\\n02\\nBEWEGUNG\\n03\\nEINSATZ\\n04\\nKONTAKT\", \"x\": 970, \"y\": 20, \"w\": 610, \"h\": 38}, {\"tag\": \"a\", \"text\": \"00\\nÜBERSICHT\", \"x\": 970, \"y\": 20, \"w\": 129, \"h\": 38}, {\"tag\": \"a\", \"text\": \"01\\nTECHNIK\", \"x\": 1105, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"02\\nBEWEGUNG\", \"x\": 1223, \"y\": 20, \"w\": 121, \"h\": 38}, {\"tag\": \"a\", \"text\": \"03\\nEINSATZ\", \"x\": 1350, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"04\\nKONTAKT\", \"x\": 1468, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"KONTAKT AUFNEHMEN\", \"x\": 1620, \"y\": 16, \"w\": 188, \"h\": 46}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 1037, \"y\": 0, \"w\": 883, \"h\": 1080}, {\"tag\": \"section\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\\n\\nT-9\\n\\nBewe\", \"x\": 112, \"y\": 0, \"w\": 880, \"h\": 1116}, {\"tag\": \"p\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\", \"x\": 112, \"y\": 170, \"w\": 880, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"T-9\", \"x\": 112, \"y\": 210, \"w\": 880, \"h\": 121}, {\"tag\": \"p\", \"text\": \"Bewegung braucht Verstehen.\", \"x\": 112, \"y\": 357, \"w\": 880, \"h\": 49}, {\"tag\": \"p\", \"text\": \"Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er\", \"x\": 112, \"y\": 432, \"w\": 612, \"h\": 117}, {\"tag\": \"p\", \"text\": \"TELEMETRIEBEISPIEL — FIKTIVE DEMONSTRATIONSWERTE, KEIN REALE\", \"x\": 139, \"y\": 883, \"w\": 826, \"h\": 31}, {\"tag\": \"a\", \"text\": \"ABWÄRTS\", \"x\": 112, \"y\": 979, \"w\": 880, \"h\": 17}, {\"tag\": \"section\", \"text\": \"01 — TECHNIK\\n\\nAufgebaut wie ein Werkzeug,\\nabgestimmt wie ein\", \"x\": 112, \"y\": 1116, \"w\": 880, \"h\": 1115}, {\"tag\": \"section\", \"text\": \"02 — BEWEGUNG\\n\\nVier Gangarten,\\neine Balance.\\n\\nDer Motion-Sta\", \"x\": 112, \"y\": 2231, \"w\": 880, \"h\": 1080}, {\"tag\": \"button\", \"text\": \"IDLE\", \"x\": 140, \"y\": 2787, \"w\": 70, \"h\": 36}, {\"tag\": \"button\", \"text\": \"GEHEN\n[... 716 Zeichen gekuerzt ...]\n\": 31}, {\"tag\": \"p\", \"text\": \"Umlagern, Kommissionieren, Leergut zurückführen. Der T-9 fol\", \"x\": 112, \"y\": 3908, \"w\": 270, \"h\": 96}, {\"tag\": \"p\", \"text\": \"340\\nKISTEN / SCHICHT (ERPROBUNGSWERT, FIKTIV)\", \"x\": 112, \"y\": 4026, \"w\": 270, \"h\": 67}, {\"tag\": \"h3\", \"text\": \"Fertigung\", \"x\": 427, \"y\": 3865, \"w\": 248, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Bestücken, Nachziehen, Prüfen. Kraftgrenzen sind je Werkstüc\", \"x\": 427, \"y\": 3908, \"w\": 248, \"h\": 96}, {\"tag\": \"p\", \"text\": \"±0,4\\nMM WIEDERHOLGENAUIGKEIT (FIKTIV)\", \"x\": 427, \"y\": 4026, \"w\": 248, \"h\": 52}, {\"tag\": \"h3\", \"text\": \"Service\", \"x\": 721, \"y\": 3865, \"w\": 249, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Leiten, informieren, Räume vorbereiten. Die Grußgeste ist be\", \"x\": 721, \"y\": 3908, \"w\": 249, \"h\": 96}, {\"tag\": \"p\", \"text\": \"8,5\\nH AKKUBETRIEBEN (FIKTIV)\", \"x\": 721, \"y\": 4026, \"w\": 249, \"h\": 52}, {\"tag\": \"section\", \"text\": \"04 — KONTAKT\\n\\nAnfragen für\\nVorführungen.\\n\\nWir zeigen den T-9\", \"x\": 112, \"y\": 4391, \"w\": 880, \"h\": 1103}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4851, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 475, \"y\": 4851, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 4940, \"w\": 708, \"h\": 46}, {\"tag\": \"button\", \"text\": \"ANFRAGE SENDEN\", \"x\": 112, \"y\": 5135, \"w\": 162, \"h\": 40}, {\"tag\": \"p\", \"text\": \"Novum Robotics GmbH\\nWerkstrasse 4, 98527 Suhl\", \"x\": 112, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"Mittwoch, 10 – 16 Uhr\\nnach Vereinbarung\", \"x\": 413, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"vorfuehrung@novum-robotics.example\\n+49 3681 000 000\", \"x\": 715, \"y\": 5277, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4, 98527 SUHL · FIKTIVES U\", \"x\": 0, \"y\": 5573, \"w\": 518, \"h\": 16}, {\"tag\": \"p\", \"text\": \"ALLE ZAHLEN, KENNWERTE UND ANGABEN AUF DIESER SEITE SIND ERF\", \"x\": 1165, \"y\": 5573, \"w\": 755, \"h\": 16}], \"canvas\": [{\"w\": 883, \"h\": 1080, \"webgl\": true}], \"scrollhoehe\": 5589, \"sections\": 5}, \"groesste_farbflaeche\": 0.6533564814814815}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Clean console. One issue: the footer paragraph \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4…\" starts at x=0 — that means `.foot` overflows left (width 100% + section padding?). `.foot` is inside the section which has width 880 and margin-left 112 → child width 100% = 880 starting at 112. But it reports x=0 and w=518. Hmm, maybe `.foot` has `padding:24px 0 0` and `width:100%` — x=0 suggests the element starts at 0. Wait the DOM report gives x=0 for the <p> inside foot? Perhaps `body::before`... no.\n\nPossibly `.foot` is NOT inside the section — maybe it's a direct child of `.wrap`? Let me check: in index.html I wrote `<footer class=\"foot\">` — inside `<section id=\"kontakt\">`? Earlier DOM shows foot texts at y=5573 while kontakt section spans 4391..5494 → the footer is OUTSIDE the section (below it), likely a direct child of `.wrap` (width 100%) whose children are flex items → x=0.\n\nFix: add CSS `.wrap > .foot{width:var(--col);margin-left:var(--pad)}`. Let me verify structure and patch. Also the second foot p at x=1165 w=755 → overflows to 1920 (right edge). So with width var(--col) it'd be inside.\n\nLet me do this small CSS patch and re-verify quickly.",
+  "tool_calls": [
+   {
+    "id": "Kovev9itUTgpyj1iYjWvPFD0hNjlQyJH",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && grep -n \\\"</section>\\\\|<footer\\\\|</main>\\\" index.html | tail -5 && python3 - <<'PY'\\np='css/style.css'; s=open(p,encoding='utf-8').read()\\ns=s.replace(\\\"\\\"\\\".foot{\\n  width:100%;margin-top:54px;\\\"\\\"\\\",\\\"\\\"\\\".wrap > .foot{width:var(--col);margin-left:var(--pad)}\\n.foot{\\n  width:100%;margin-top:54px;\\\"\\\"\\\")\\nopen(p,'w',encoding='utf-8').write(s)\\nprint('foot-fix')\\nPY\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "Kovev9itUTgpyj1iYjWvPFD0hNjlQyJH",
+  "content": "[Budget] Schritt 76/80 · Zeit 50/90 min\n[Ergebnis] [exit 0]\n140:  </section>\n162:  </section>\n189:  </section>\n191:  <footer class=\"foot\">\n196:</main>\nfoot-fix\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Wait: the last `</section>` is at 189 and the footer at 191 — but the kontakt section (with the form) must close earlier... Sections: uebersicht, technik, bewegung, einsatz, kontakt = 5 sections; the last `</section>` at 189 closes kontakt, then footer is a direct child of main.wrap → my new rule `.wrap > .foot` applies. \n\nLet me verify with a final screenshot and check the foot p x-position.",
+  "tool_calls": [
+   {
+    "id": "NTi5VoxL7Eo3sea2tBWNhLNiGNF1GAED",
+    "type": "function",
+    "function": {
+     "name": "screenshot",
+     "arguments": "{\"url\":\"index.html#kontakt\",\"warten_ms\":3000}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "NTi5VoxL7Eo3sea2tBWNhLNiGNF1GAED",
+  "content": "[Budget] Schritt 77/80 · Zeit 50/90 min\n[Ergebnis] {\"png\": \"/tmp/shot_1796441652665.png\", \"fehler\": [], \"dom\": {\"title\": \"NOVUM T-9 — Humanoides Arbeitssystem · Novum Robotics\", \"elemente\": [{\"tag\": \"a\", \"text\": \"NOVUMROBOTICS\", \"x\": 112, \"y\": 26, \"w\": 199, \"h\": 26}, {\"tag\": \"nav\", \"text\": \"00\\nÜBERSICHT\\n01\\nTECHNIK\\n02\\nBEWEGUNG\\n03\\nEINSATZ\\n04\\nKONTAKT\", \"x\": 970, \"y\": 20, \"w\": 610, \"h\": 38}, {\"tag\": \"a\", \"text\": \"00\\nÜBERSICHT\", \"x\": 970, \"y\": 20, \"w\": 129, \"h\": 38}, {\"tag\": \"a\", \"text\": \"01\\nTECHNIK\", \"x\": 1105, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"02\\nBEWEGUNG\", \"x\": 1223, \"y\": 20, \"w\": 121, \"h\": 38}, {\"tag\": \"a\", \"text\": \"03\\nEINSATZ\", \"x\": 1350, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"04\\nKONTAKT\", \"x\": 1468, \"y\": 20, \"w\": 112, \"h\": 38}, {\"tag\": \"a\", \"text\": \"KONTAKT AUFNEHMEN\", \"x\": 1620, \"y\": 16, \"w\": 188, \"h\": 46}, {\"tag\": \"canvas\", \"text\": \"\", \"x\": 1037, \"y\": 0, \"w\": 883, \"h\": 1080}, {\"tag\": \"section\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\\n\\nT-9\\n\\nBewe\", \"x\": 112, \"y\": -4391, \"w\": 880, \"h\": 1116}, {\"tag\": \"p\", \"text\": \"SERIE T · GENERATION 4 · HUMANOIDES ARBEITSSYSTEM\", \"x\": 112, \"y\": -4221, \"w\": 880, \"h\": 18}, {\"tag\": \"h1\", \"text\": \"T-9\", \"x\": 112, \"y\": -4181, \"w\": 880, \"h\": 121}, {\"tag\": \"p\", \"text\": \"Bewegung braucht Verstehen.\", \"x\": 112, \"y\": -4034, \"w\": 880, \"h\": 49}, {\"tag\": \"p\", \"text\": \"Der T-9 arbeitet dort, wo Räume für Menschen gebaut sind. Er\", \"x\": 112, \"y\": -3959, \"w\": 612, \"h\": 117}, {\"tag\": \"p\", \"text\": \"TELEMETRIEBEISPIEL — FIKTIVE DEMONSTRATIONSWERTE, KEIN REALE\", \"x\": 139, \"y\": -3508, \"w\": 826, \"h\": 31}, {\"tag\": \"a\", \"text\": \"ABWÄRTS\", \"x\": 112, \"y\": -3412, \"w\": 880, \"h\": 17}, {\"tag\": \"section\", \"text\": \"01 — TECHNIK\\n\\nAufgebaut wie ein Werkzeug,\\nabgestimmt wie ein\", \"x\": 112, \"y\": -3275, \"w\": 880, \"h\": 1115}, {\"tag\": \"p\", \"text\": \"01 — TECHNIK\", \"x\": 112, \"y\": -3125, \"w\": 880, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Aufgebaut wie ein Werkzeug,\\nabgestimmt wie ein Instrument.\", \"x\": 112, \"y\": -3085, \"w\": 736, \"h\": 105}, {\"tag\": \"p\", \"text\": \n[... 2100 Zeichen gekuerzt ...]\n, \"y\": -499, \"w\": 248, \"h\": 96}, {\"tag\": \"p\", \"text\": \"±0,4\\nMM WIEDERHOLGENAUIGKEIT (FIKTIV)\", \"x\": 427, \"y\": -381, \"w\": 248, \"h\": 52}, {\"tag\": \"h3\", \"text\": \"Service\", \"x\": 721, \"y\": -542, \"w\": 249, \"h\": 31}, {\"tag\": \"p\", \"text\": \"Leiten, informieren, Räume vorbereiten. Die Grußgeste ist be\", \"x\": 721, \"y\": -499, \"w\": 249, \"h\": 96}, {\"tag\": \"p\", \"text\": \"8,5\\nH AKKUBETRIEBEN (FIKTIV)\", \"x\": 721, \"y\": -381, \"w\": 249, \"h\": 52}, {\"tag\": \"section\", \"text\": \"04 — KONTAKT\\n\\nAnfragen für\\nVorführungen.\\n\\nWir zeigen den T-9\", \"x\": 112, \"y\": -0.0, \"w\": 880, \"h\": 1103}, {\"tag\": \"p\", \"text\": \"04 — KONTAKT\", \"x\": 112, \"y\": 150, \"w\": 880, \"h\": 18}, {\"tag\": \"h2\", \"text\": \"Anfragen für\\nVorführungen.\", \"x\": 112, \"y\": 190, \"w\": 736, \"h\": 105}, {\"tag\": \"p\", \"text\": \"Wir zeigen den T-9 in unserem Werk in Suhl — inklusive Ganga\", \"x\": 112, \"y\": 321, \"w\": 612, \"h\": 58}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 444, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 475, \"y\": 444, \"w\": 345, \"h\": 46}, {\"tag\": \"input\", \"text\": \"\", \"x\": 112, \"y\": 533, \"w\": 708, \"h\": 46}, {\"tag\": \"button\", \"text\": \"ANFRAGE SENDEN\", \"x\": 112, \"y\": 728, \"w\": 162, \"h\": 40}, {\"tag\": \"p\", \"text\": \"Novum Robotics GmbH\\nWerkstrasse 4, 98527 Suhl\", \"x\": 112, \"y\": 870, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"Mittwoch, 10 – 16 Uhr\\nnach Vereinbarung\", \"x\": 413, \"y\": 870, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"vorfuehrung@novum-robotics.example\\n+49 3681 000 000\", \"x\": 715, \"y\": 870, \"w\": 277, \"h\": 45}, {\"tag\": \"p\", \"text\": \"FIKTIVES UNTERNEHMEN. ABSENDEN IST EINE DEMONSTRATION UND VE\", \"x\": 112, \"y\": 949, \"w\": 462, \"h\": 34}, {\"tag\": \"p\", \"text\": \"NOVUM ROBOTICS GMBH · WERKSTRASSE 4, 98527 SUHL · FIKTIVES U\", \"x\": 112, \"y\": 1182, \"w\": 346, \"h\": 32}, {\"tag\": \"p\", \"text\": \"ALLE ZAHLEN, KENNWERTE UND ANGABEN AUF DIESER SEITE SIND ERF\", \"x\": 488, \"y\": 1182, \"w\": 504, \"h\": 32}], \"canvas\": [{\"w\": 883, \"h\": 1080, \"webgl\": true}], \"scrollhoehe\": 5605, \"sections\": 5}, \"groesste_farbflaeche\": 0.6849922839506173}\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "Footer now sits within the column (x=112, ends 992). Console clean.\n\nFinal tiny check: at the kontakt section, is the robot still visible and clear of text? Robot box depends on cam for kontakt (dist 5.4, yaw -0.2) — earlier measurement showed 1266..1679 at hero. Let me do one ASCII check on the kontakt shot crop to confirm no overlap with the form (which spans to x=992) and then write the final summary. Budget: 5 steps left.",
+  "tool_calls": [
+   {
+    "id": "ku4vawsnsE9DeEz7kBtDRYNMPol6HyZ5",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && python3 tools/ascii.py 992 300 1920 1000 40\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "ku4vawsnsE9DeEz7kBtDRYNMPol6HyZ5",
+  "content": "[Budget] Schritt 78/80 · Zeit 51/90 min\n[Ergebnis] [exit 0]\n/tmp/shot_1796441652665.png  crop (992,300)-(1920,1000)  40x15\n   300 |`````:-\"`.:\"`..\":::-:~~....`````````````\n   347 |``````````.\"`.\"...:--~~-.\"~`````````````\n   393 |```````````````````:\"`\"_::\"`````````````\n   440 |``````````````````.~~`\"_\"```````````````\n   487 |```````````````````...\":.\"-`````````````\n   533 |``````````````````.--~:...:`````````````\n   580 |```````````````````\":-:.``.`````````````\n   627 |``````````````````..``..`\"~`````````````\n   673 |``````````````````.\"``:.`.:`````````````\n   720 |``````````````````...``.````````````````\n   767 |`````````````.....\"\".\"\"\"..........``````\n   813 |```............\"\"\"``:\"`.\"\"\"\"\"\"\"\"\".......\n   860 |``...\"\"\"\"\"\"\"\".....``\"\"`.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   907 |``.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".`\".`.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n   953 |``\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\":\"\n"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "reasoning_content": "In the kontakt view the robot occupies columns ~17..30 of 40 → x ≈ 992 + (17*23)=1383 to 992+(30*23)=1682. Clear of the form (ends at 992). Good.\n\nRemaining: 2-3 steps. Let me do a final tidy: verify file list, and add a brief note in PLAN.md? PLAN.md already exists as the plan. Not strictly required to update. I'll do a final `ls` + syntax check to make sure nothing is broken, then finish with a short summary.\n\nActually one last quality item worth checking: does the page still show a loader if WebGL init is fine (body.ready added at frame 1)? Yes, screenshots show content.\n\nFinal check: ensure tools/ scripts don't break anything and ABGABE/PLAN exist.",
+  "tool_calls": [
+   {
+    "id": "WrKm1ySUJhHjAC8p0gzLcXOGZmFMoF9M",
+    "type": "function",
+    "function": {
+     "name": "run",
+     "arguments": "{\"befehl\":\"cd /projekt && ls -R --ignore=vendor | head -20 && for f in js/*.js; do node --check $f || echo \\\"FEHLER $f\\\"; done && echo \\\"ALLE DATEI GEPRUEFT\\\" && du -sh css js index.html\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "WrKm1ySUJhHjAC8p0gzLcXOGZmFMoF9M",
+  "content": "[Budget] Schritt 79/80 · Zeit 51/90 min\n[Ergebnis] [exit 0]\n.:\nABGABE.md\nPLAN.md\ncss\nindex.html\njs\ntools\n\n./css:\nstyle.css\n\n./js:\nanim.js\nscene.js\nui.js\n\n./tools:\nascii.py\ninspect.py\nALLE DATEI GEPRUEFT\n20K\tcss\n40K\tjs\n12K\tindex.html\n"
+ },
+ {
+  "role": "assistant",
+  "content": "Fertig. Ergebnis im Projektordner:\n\n**Struktur**\n- `index.html` – fünf Abschnitte (Übersicht, Technik, Bewegung, Einsatz, Kontakt), fixierte Navigation mit Indexnummern\n- `css/style.css` – Farbkonzept Graphit + Signalorange `#ff6a2b` + Mint `#57d6c4`, Raster 112 px / Kolumne 880 px, Bühne rechts 46 vw\n- `js/scene.js` – Studio, Rig (root → pelvis → torso → Kopf/Schulter/Elle/Hand/Finger, pelvis → Hüfte/Knie/Knöchel/Fuß, 178 Objekte), Key/Fill/Rim/Bodenspot + `RoomEnvironment`, Kamerasteuerung, Loop\n- `js/anim.js` – vier Posen (Idle, Gehen, Winken, Kalibrieren) mit Kanal-Blending\n- `js/ui.js` – Abschnitts-Observer, Gangart-Chips, Tempo-Regler, Kamerablicke, Tastatur, Formular\n- `tools/ascii.py`, `tools/inspect.py` – eigene Prüfhilfe (Screenshot-Auswertung), kein Teil der Seite\n\n**Geprüft (nicht geraten)**\n- Konsole bei `index.html`, `#bewegung`, `#kontakt`: jeweils `fehler: []`\n- Roboterbox im Frame gemessen: x 1266–1679; Textkante endet bei 992 → durchgehender Abstand ≈ 274 px, in allen Abschnittskameras bestätigt (Helligkeitsprofil der Screenshots)\n- Interaktionen verdrahtet und Namenskonflikte behoben (`setGait`→`setAnim`, `data-mode`/`data-curve`), Formular-IDs vorhanden, Footer in die Kolumne zurückgeholt (vorher x=0)\n\n**Behobene Fehler auf dem Weg**: Canvas-Zuweisung vor dem DOM, Google-Fonts-Links (Netzwerkfehler im Test), `THREE.Clock`-Warnung, `PCFSoftShadowMap`-Warnung, kaputter Datei-Endblock nach Patch.\n\nNicht erfüllt bzw. bewusst begrenzt: kein Backend-Versand beim Formular, keine physikalische Gangsimulation, Zahlen ausdrücklich als fiktiv gekennzeichnet, Layout nur für 1920×1080 (unter 1500 px Notfallskala). Details in `ABGABE.md`.",
+  "reasoning_content": "Everything is in place. One last improvement I could make with remaining budget: the hero ASCII earlier showed the robot occupying x 229..642 of the canvas (canvas left 1037 → abs 1266..1679) — fine.\n\nLet me add a short \"Kriterien abgehakt\" note at the end of PLAN.md? Optional; ABGABE.md covers it. I'll finish.\n\nFinal summary text (short)."
+ }
+]

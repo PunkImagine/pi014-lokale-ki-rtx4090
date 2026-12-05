@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTER – der humanoide Assistenzroboter | Ferrolund Robotik</title>
+  <meta name="description" content="ASTER von Ferrolund Robotik: ein humanoider Assistenzroboter für Werkstatt, Lager und Pflegealltag. Fiktives Produkt.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z' fill='%23C9A46A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#uebersicht">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <a class="marke" href="#uebersicht" aria-label="Ferrolund Robotik – zum Seitenanfang">
+      <svg class="marke__zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z"/></svg>
+      <span class="marke__wort">FERROLUND</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="#uebersicht" class="is-active">Übersicht</a></li>
+        <li><a href="#technik">Technik</a></li>
+        <li><a href="#bewegung">Bewegung</a></li>
+        <li><a href="#einsatz">Einsatz</a></li>
+        <li><a href="#daten">Datenblatt</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="knopf knopf--rand nav__cta" href="#kontakt">Vorführung anfragen</a>
+  </header>
+
+  <main>
+    <div class="produkt">
+      <div class="produkt__text">
+
+        <!-- 01 Übersicht -->
+        <section id="uebersicht" class="abschnitt abschnitt--held" aria-labelledby="h-uebersicht">
+          <p class="vorzeile">ASTER · Generation 1</p>
+          <h1 id="h-uebersicht">Ein Kollege,<br>der mit anpackt.</h1>
+          <p class="einleitung">ASTER ist ein humanoider Assistenzroboter für Werkstatt, Lager und Pflegealltag. Er bewegt sich in Räumen, die für Menschen gebaut sind – und arbeitet so behutsam, dass man ihn gern neben sich hat.</p>
+          <div class="knopfreihe">
+            <a class="knopf knopf--voll" href="#kontakt">Vorführung anfragen</a>
+            <a class="knopf knopf--rand" href="#technik">Technik entdecken</a>
+          </div>
+          <dl class="kennzahlen">
+            <div><dt>Größe</dt><dd>1,78<span> m</span></dd></div>
+            <div><dt>Laufzeit</dt><dd>8<span> h</span></dd></div>
+            <div><dt>Traglast</dt><dd>20<span> kg</span></dd></div>
+          </dl>
+          <p class="fussnote">Fiktives Produkt. Alle Zahlen sind Konzeptwerte, keine Messdaten.</p>
+        </section>
+
+        <!-- 02 Technik -->
+        <section id="technik" class="abschnitt" aria-labelledby="h-technik">
+          <p class="vorzeile"><span class="nr">02</span> Technik</p>
+          <h2 id="h-technik">Gebaut für eine Welt aus Türklinken und Treppen.</h2>
+          <p class="text">Wählen Sie ein Bauteil – die Ansicht rechts fährt hin und hebt es hervor.</p>
+          <ul class="bauteile">
+            <li>
+              <button class="bauteil" type="button" data-part="kopf" aria-pressed="false">
+                <span class="bauteil__nr">01</span>
+                <span class="bauteil__inhalt">
+                  <span class="bauteil__titel">Sensorkopf</span>
+                  <span class="bauteil__text">Stereokameras, Tiefensensor und sechs Mikrofone hinter einem durchgehenden Visier. Die Auswertung läuft direkt im Kopf – ohne Cloud.</span>
+                </span>
+                <span class="bauteil__pfeil" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="bauteil" type="button" data-part="rumpf" aria-pressed="false">
+                <span class="bauteil__nr">02</span>
+                <span class="bauteil__inhalt">
+                  <span class="bauteil__titel">Rumpf &amp; Energie</span>
+                  <span class="bauteil__text">Der Akku sitzt im Rücken und ist in unter einer Minute getauscht. Im Rumpf arbeiten Rechner, Kühlung und ein dreiachsiges Hüftgelenk.</span>
+                </span>
+                <span class="bauteil__pfeil" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="bauteil" type="button" data-part="arme" aria-pressed="false">
+                <span class="bauteil__nr">03</span>
+                <span class="bauteil__inhalt">
+                  <span class="bauteil__titel">Arme &amp; Hände</span>
+                  <span class="bauteil__text">Sieben Freiheitsgrade pro Arm, taktile Fingerkuppen. ASTER hält ein rohes Ei so sicher wie einen Werkzeugkoffer.</span>
+                </span>
+                <span class="bauteil__pfeil" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="bauteil" type="button" data-part="beine" aria-pressed="false">
+                <span class="bauteil__nr">04</span>
+                <span class="bauteil__inhalt">
+                  <span class="bauteil__titel">Beine &amp; Antrieb</span>
+                  <span class="bauteil__text">Elastische Aktoren in Knie und Knöchel federn jeden Schritt ab. Schwellen, Rampen und Treppen gehören zum Alltag.</span>
+                </span>
+                <span class="bauteil__pfeil" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 03 Bewegung -->
+        <section id="bewegung" class="abschnitt" aria-labelledby="h-bewegung">
+          <p class="vorzeile"><span class="nr">03</span> Bewegung</p>
+          <h2 id="h-bewegung">Ruhig in jeder Bewegung.</h2>
+          <p class="text">Jede Geste ist auf Vorhersehbarkeit ausgelegt: weiche Übergänge, kein Ruck, kein Überraschungsmoment. Probieren Sie es aus – per Klick oder mit den Tasten 1 bis 4.</p>
+          <div class="modi" role="group" aria-label="Bewegungsmodus wählen">
+            <button class="modus" type="button" data-mode="ruhe" aria-pressed="true">
+              <span class="modus__taste">1</span>
+              <span class="modus__titel">Ruhe</span>
+              <span class="modus__text">Bereitschaft mit leichter Gewichtsverlagerung</span>
+            </button>
+            <button class="modus" type="button" data-mode="gehen" aria-pressed="false">
+              <span class="modus__taste">2</span>
+              <span class="modus__titel">Gehen</span>
+              <span class="modus__text">Gleichmäßiger Gang mit abrollendem Fuß</span>
+            </button>
+            <button class="modus" type="button" data-mode="winken" aria-pressed="false">
+              <span class="modus__taste">3</span>
+              <span class="modus__titel">Winken</span>
+              <span class="modus__text">Begrüßung mit offener Hand</span>
+            </button>
+            <button class="modus" type="button" data-mode="hocke" aria-pressed="false">
+              <span class="modus__taste">4</span>
+              <span class="modus__titel">Hocke</span>
+              <span class="modus__text">Heben aus den Knien, Rücken gerade</span>
+            </button>
+          </div>
+          <div class="tempo">
+            <label for="tempo">Tempo</label>
+            <input id="tempo" type="range" min="0.5" max="1.5" step="0.05" value="1">
+            <output id="tempo-wert" for="tempo">1,00×</output>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3D-Bühne -->
+      <aside class="buehne" aria-label="Interaktive 3D-Ansicht">
+        <div id="buehne-canvas" class="buehne__canvas"></div>
+        <div class="buehne__leiste">
+          <div class="leiste__gruppe">
+            <span class="leiste__label">Ausführung</span>
+            <div class="farben" role="group" aria-label="Ausführung wählen">
+              <button type="button" class="farbe farbe--elfenbein" data-finish="elfenbein" aria-label="Elfenbein" aria-pressed="true"></button>
+              <button type="button" class="farbe farbe--graphit" data-finish="graphit" aria-label="Graphit" aria-pressed="false"></button>
+              <button type="button" class="farbe farbe--salbei" data-finish="salbei" aria-label="Salbei" aria-pressed="false"></button>
+            </div>
+            <span class="leiste__wert" id="status-ausfuehrung">Elfenbein</span>
+          </div>
+          <div class="leiste__gruppe leiste__mitte">
+            <span class="leiste__label">Modus</span>
+            <span class="leiste__wert" id="status-modus">Ruhe</span>
+          </div>
+          <div class="leiste__gruppe">
+            <span class="leiste__hinweis">Ziehen zum Drehen</span>
+            <button type="button" class="icon-knopf" id="auto-drehung" aria-pressed="true" title="Automatische Drehung">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg>
+              <span>Drehung</span>
+            </button>
+            <button type="button" class="icon-knopf" id="ansicht-reset" title="Ansicht zurücksetzen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+              <span>Ansicht</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Einsatz -->
+    <section id="einsatz" class="abschnitt abschnitt--breit" aria-labelledby="h-einsatz">
+      <p class="vorzeile"><span class="nr">04</span> Einsatz</p>
+      <h2 id="h-einsatz">Drei Orte, ein Kollege.</h2>
+      <p class="text">ASTER braucht keine umgebaute Halle. Er arbeitet dort, wo heute Menschen arbeiten &ndash; und &uuml;bernimmt die Handgriffe, die niemand vermisst.</p>
+      <div class="einsatz__raster">
+        <article class="einsatz__karte">
+          <svg class="einsatz__icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M29.5 6.5a8.5 8.5 0 0 0-8.9 11.4L7.4 31.1a3 3 0 0 0 4.3 4.3l13.2-13.2a8.5 8.5 0 0 0 11.4-8.9l-5.1 5.1-4.6-1-1-4.6z"/></svg>
+          <h3>Werkstatt &amp; Montage</h3>
+          <p>Reicht Werkzeug an, h&auml;lt Bauteile in Position und &uuml;bernimmt monotone Handgriffe &ndash; Seite an Seite mit Ihrem Team.</p>
+          <p class="einsatz__fakt">Einarbeitung<b>ca. 2 Tage</b></p>
+        </article>
+        <article class="einsatz__karte">
+          <svg class="einsatz__icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38V10M38 38V10M6 18h32M6 28h32M12 18v-5h8v5M24 28v-6h9v6M10 38v-6h10v6"/></svg>
+          <h3>Lager &amp; Logistik</h3>
+          <p>Kommissioniert Kleinteile aus Regalen auf Augenh&ouml;he und bringt sie an den Packplatz &ndash; ohne Leitsystem im Boden.</p>
+          <p class="einsatz__fakt">Reichweite<b>Regal bis 1,90 m</b></p>
+        </article>
+        <article class="einsatz__karte">
+          <svg class="einsatz__icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 37s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 35 20c0 9.4-13 17-13 17z"/><path d="M15 22h4l2-4 3 8 2-4h3"/></svg>
+          <h3>Pflege &amp; Betreuung</h3>
+          <p>Holt, bringt und r&auml;umt auf, erinnert an Termine und ruft Hilfe. Damit Pflegekr&auml;fte mehr Zeit f&uuml;r Menschen haben.</p>
+          <p class="einsatz__fakt">Ger&auml;uschpegel<b>leiser als ein Gespr&auml;ch</b></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 Datenblatt -->
+    <section id="daten" class="abschnitt abschnitt--breit abschnitt--hell" aria-labelledby="h-daten">
+      <div class="breit__kopf">
+        <div>
+          <p class="vorzeile"><span class="nr">05</span> Datenblatt</p>
+          <h2 id="h-daten">Die Zahlen hinter der Ruhe.</h2>
+        </div>
+        <p class="hinweis-fiktiv"><strong>Hinweis:</strong> ASTER ist ein fiktives Produkt. Alle Angaben sind erfundene Konzeptwerte für dieses Gestaltungsprojekt und keine Messergebnisse.</p>
+      </div>
+      <div class="datenraster">
+        <div class="datengruppe">
+          <h3>Abmessungen</h3>
+          <dl>
+            <div><dt>Größe</dt><dd>1,78 m</dd></div>
+            <div><dt>Schulterbreite</dt><dd>0,52 m</dd></div>
+            <div><dt>Gewicht</dt><dd>58 kg</dd></div>
+            <div><dt>Freiheitsgrade</dt><dd>32</dd></div>
+          </dl>
+        </div>
+        <div class="datengruppe">
+          <h3>Bewegung</h3>
+          <dl>
+            <div><dt>Gehgeschwindigkeit</dt><dd>bis 4,5 km/h</dd></div>
+            <div><dt>Traglast (beidhändig)</dt><dd>20 kg</dd></div>
+            <div><dt>Stufenhöhe</dt><dd>bis 22 cm</dd></div>
+            <div><dt>Greifkraft je Hand</dt><dd>60 N</dd></div>
+          </dl>
+        </div>
+        <div class="datengruppe">
+          <h3>Energie</h3>
+          <dl>
+            <div><dt>Akku</dt><dd>2,1 kWh, tauschbar</dd></div>
+            <div><dt>Laufzeit</dt><dd>bis 8 h</dd></div>
+            <div><dt>Akkuwechsel</dt><dd>&lt; 60 s</dd></div>
+            <div><dt>Ladezeit</dt><dd>90 min</dd></div>
+          </dl>
+        </div>
+        <div class="datengruppe">
+          <h3>Sensorik &amp; Sicherheit</h3>
+          <dl>
+            <div><dt>Kameras</dt><dd>4 × Stereo, 1 × Tiefe</dd></div>
+            <div><dt>Mikrofone</dt><dd>6, Richtwirkung</dd></div>
+            <div><dt>Not-Halt</dt><dd>Taste + Sprachbefehl</dd></div>
+            <div><dt>Rechenleistung</dt><dd>lokal, ohne Cloud</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Kontakt -->
+    <section id="kontakt" class="abschnitt abschnitt--breit" aria-labelledby="h-kontakt">
+      <div class="kontakt">
+        <div class="kontakt__text">
+          <p class="vorzeile"><span class="nr">06</span> Kontakt</p>
+          <h2 id="h-kontakt">Erleben Sie ASTER in Ihrem Betrieb.</h2>
+          <p class="text">Wir kommen mit einem Vorführgerät zu Ihnen und zeigen an einem halben Tag, was ASTER in Ihrem Alltag übernehmen kann.</p>
+          <ul class="kontakt__liste">
+            <li><span>Vertrieb</span>Montag bis Freitag, 8–17 Uhr</li>
+            <li><span>Anschrift</span>Ferrolund Robotik (fiktiv), Werftweg 7, Musterhafen</li>
+            <li><span>Antwortzeit</span>in der Regel innerhalb von zwei Werktagen</li>
+          </ul>
+        </div>
+        <form id="kontakt-form" class="formular" novalidate>
+          <div class="formular__reihe">
+            <div class="feld">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" data-pflicht>
+              <span class="feld__fehler">Bitte geben Sie Ihren Namen an.</span>
+            </div>
+            <div class="feld">
+              <label for="f-firma">Unternehmen <span class="optional">(optional)</span></label>
+              <input id="f-firma" name="firma" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="formular__reihe">
+            <div class="feld">
+              <label for="f-mail">E-Mail</label>
+              <input id="f-mail" name="email" type="email" autocomplete="email" data-pflicht>
+              <span class="feld__fehler">Bitte geben Sie eine gültige E-Mail-Adresse an.</span>
+            </div>
+            <div class="feld">
+              <label for="f-bereich">Einsatzbereich</label>
+              <select id="f-bereich" name="bereich">
+                <option>Werkstatt &amp; Montage</option>
+                <option>Lager &amp; Logistik</option>
+                <option>Pflege &amp; Betreuung</option>
+                <option>Forschung &amp; Lehre</option>
+              </select>
+            </div>
+          </div>
+          <div class="feld">
+            <label for="f-nachricht">Nachricht</label>
+            <textarea id="f-nachricht" name="nachricht" rows="4" data-pflicht></textarea>
+            <span class="feld__fehler">Bitte schreiben Sie uns kurz, worum es geht.</span>
+          </div>
+          <div class="feld feld--check">
+            <input id="f-ok" type="checkbox" data-pflicht>
+            <label for="f-ok">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</label>
+            <span class="feld__fehler">Bitte bestätigen Sie die Einwilligung.</span>
+          </div>
+          <div class="formular__fuss">
+            <button class="knopf knopf--voll" type="submit">Anfrage senden</button>
+            <p class="fussnote">Demo-Formular: Es werden keine Daten übertragen.</p>
+          </div>
+          <div id="form-ok" class="formular__ok" role="status" hidden>
+            <strong>Danke.</strong> Ihre Anfrage ist eingegangen (Demo – nichts wurde versendet).
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="fuss__marke">
+      <svg class="marke__zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z"/></svg>
+      <span class="marke__wort">FERROLUND</span>
+    </div>
+    <p>© 2026 Ferrolund Robotik – fiktive Marke, Gestaltungsprojekt.</p>
+    <a href="#uebersicht" class="fuss__hoch">Nach oben ↑</a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

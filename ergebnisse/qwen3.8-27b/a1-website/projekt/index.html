@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>Arqon Robotic Systems — Eos E-1, humanoider Roboter</title>
+  <meta name="description" content="Eos E-1: Der humanoider Roboter von Arqon Robotic Systems. Designstudie, alle Angaben illustrativ." />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+
+  <!-- ======================= HEADER / NAV ======================= -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#uebersicht" aria-label="Arqon – zur Übersicht">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">ARQON</span>
+      <span class="brand-tag">ROBOTIC&nbsp;SYSTEMS</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#uebersicht" class="nav-link is-active" data-target="uebersicht"><i>01</i>Übersicht</a>
+      <a href="#technik"    class="nav-link" data-target="technik"><i>02</i>Technik</a>
+      <a href="#bewegung"   class="nav-link" data-target="bewegung"><i>03</i>Bewegung</a>
+      <a href="#kontakt"    class="nav-link" data-target="kontakt"><i>04</i>Kontakt</a>
+    </nav>
+
+    <a class="btn btn-accent btn-sm" href="#kontakt">Beratung anfragen</a>
+  </header>
+
+  <!-- ======================= 3D-STAGE (rechter Bildbereich) ======================= -->
+  <aside class="stage" id="stage" aria-label="3D-Darstellung des Roboters Eos E-1">
+    <canvas id="gl"></canvas>
+
+    <div class="hud hud-tl" aria-hidden="true">
+      <span class="hud-dot"></span> LIVE‑VORFÜHRUNG
+      <span class="hud-sep"></span>
+      <span id="hud-anim">Idle</span>
+    </div>
+
+    <div class="hud hud-bl" aria-hidden="true">FINISH&nbsp;&nbsp;<b id="hud-finish">Kondens</b></div>
+
+    <div class="hud hud-br" aria-hidden="true">
+      <span id="hud-rotate">⟲ Auto‑Drehung an</span>
+      &nbsp;·&nbsp; ziehen zum Drehen
+    </div>
+
+    <div class="stage-edge" aria-hidden="true"></div>
+  </aside>
+
+  <!-- ======================= INHALT (linke Spalte) ======================= -->
+  <main class="content">
+
+    <!-- ---------- 01 ÜBERSICHT ---------- -->
+    <section class="sec hero" id="uebersicht" aria-labelledby="h-uebersicht">
+      <p class="kicker"><span>01 — Übersicht</span></p>
+      <h1 id="h-uebersicht" class="h1">Ein Roboter, der die Arbeit&nbsp;zunimmt.</h1>
+      <p class="lead">
+        <strong>Eos&nbsp;E‑1</strong> ist der erste humane Assistent der Arqon‑Familie:
+        zwei Arme, zwei Beine, ein Gedächtnis für Gewohnheiten. Er steht dort, wo
+        Menschen sonst stehen — und gibt ihnen Zeit zurück.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#bewegung">Bewegung testen</a>
+        <a class="btn btn-ghost" href="#technik">Technik ansehen</a>
+      </div>
+
+      <ul class="stats" aria-label="Kennzahlen (Höchstdaten, illustrativ)">
+        <li><b>1,32&nbsp;m</b><span>Greif­reichweite<br>pro Arm</span></li>
+        <li><b>8,4&nbsp;h</b><span>Akkulaufzeit<br>Standard­zyklus</span></li>
+        <li><b>21</b><span>Bewegungs­gelenke<br>(DOF)</span></li>
+      </ul>
+      <p class="fineprint">Höchstdaten, illustrativ. Eos&nbsp;E‑1 ist ein fiktives Produkt dieser Designstudie.</p>
+    </section>
+
+    <!-- ---------- 02 TECHNIK ---------- -->
+    <section class="sec" id="technik" aria-labelledby="h-technik">
+      <p class="kicker"><span>02 — Technik</span></p>
+      <h2 class="h2" id="h-technik">Bauweise &amp; Komponenten</h2>
+      <p class="sec-lead">
+        Kein Teil dient der Dekoration. Jedes Bauteil trägt Last, speichert Energie
+        oder misst die Welt — in einer Bauform, die Wartung zulässt.
+      </p>
+
+      <div class="spec-grid">
+        <article class="spec">
+          <h3>Sinne</h3>
+          <p>Stereo‑Kamera mit 360°‑Tiefensicht, zwei Mikrofon‑Arrays und ein Takt‑Sensor in jeder Handfläche.</p>
+          <dl><dt>Erkennung</dt><dd>Personen &amp; Objekte, 24&nbsp;Hz</dd></dl>
+        </article>
+        <article class="spec">
+          <h3>Akkublock</h3>
+          <p>Zwei austauschbare Packs im Rumpf. Beim Dock‑Tausch bleibt Eos stehen — die Arbeit geht weiter.</p>
+          <dl><dt>Kapazität</dt><dd>2&nbsp;kWh, austauschbar</dd></dl>
+        </article>
+        <article class="spec">
+          <h3>Gelenke</h3>
+          <p>21 Aktoren mit Getrieben aus einer Achse. Schulter und Hüfte tragen die größten Momente des Körpers.</p>
+          <dl><dt>Moment</dt><dd>28&nbsp;Nm am Knie (Max.)</dd></dl>
+        </article>
+        <article class="spec">
+          <h3>Steuerknoten</h3>
+          <p>Kompakter NPU‑Knoten im Nacken. Sprach‑ und Gestenverständnis läuft lokal, ohne Netzverbindung.</p>
+          <dl><dt>Berechnung</dt><dd>96&nbsp;TOPS, edge</dd></dl>
+        </article>
+        <article class="spec">
+          <h3>Gehäuse</h3>
+          <p>Aluminium‑Silizium‑Scheiben um die Struktur, abgerundete Kanten, IP54. Alle Platten werkzeuglos.</p>
+          <dl><dt>Bauhöhe</dt><dd>1,74&nbsp;m · 52&nbsp;kg</dd></dl>
+        </article>
+        <article class="spec">
+          <h3>Schnittstellen</h3>
+          <p>Industrial‑Ethernet, USB‑C und ein M12‑Anschluss im Rumpf für Hebebühnen und Werkzeuge.</p>
+          <dl><dt>Protokolle</dt><dd>gRPC, MQTT, OPC‑UA</dd></dl>
+        </article>
+      </div>
+
+      <p class="fineprint">Alle Werte Höchstdaten und illustrativ — Eos&nbsp;E‑1 existiert als Konzept, nicht als Lieferant.</p>
+    </section>
+
+    <!-- ---------- 03 BEWEGUNG ---------- -->
+    <section class="sec" id="bewegung" aria-labelledby="h-bewegung">
+      <p class="kicker"><span>03 — Bewegung</span></p>
+      <h2 class="h2" id="h-bewegung">Eine Bewegungssprache,<br>die man nicht erklärt.</h2>
+      <p class="sec-lead">
+        Eos bewegt sich langsam genug, um sicher zu sein, und deutlich genug, um
+        verstanden zu werden. Wählen Sie eine Bewegung — die Szene rechts folgt.
+      </p>
+
+      <div class="panel" role="group" aria-label="Animation wählen">
+        <p class="panel-label">Animation</p>
+        <div class="seg" id="anim-seg">
+          <button class="seg-btn is-on" data-anim="idle"   aria-pressed="true">Idle</button>
+          <button class="seg-btn"        data-anim="winken" aria-pressed="false">Winken</button>
+          <button class="seg-btn"        data-anim="gehen"  aria-pressed="false">Gehen</button>
+        </div>
+        <p class="panel-hint" id="anim-hint">Eos atmet, schaut in den Raum und hält die Hände bereit.</p>
+      </div>
+
+      <div class="panel" role="group" aria-label="Szene steuern">
+        <p class="panel-label">Szene</p>
+        <div class="row-ctrl">
+          <span class="ctrl-name">Kamera</span>
+          <span class="ctrl-val">ziehen zum Drehen · Auto‑Drehung</span>
+          <button class="switch is-on" id="auto-rotate" role="switch" aria-checked="true" aria-label="Auto-Drehung umschalten">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <div class="row-ctrl">
+          <span class="ctrl-name">Finish</span>
+          <span class="ctrl-val" id="finish-val">Kondens</span>
+          <div class="swatches" id="finish-swatches">
+            <button class="swatch swatch-kondens is-on" data-finish="kondens"  aria-pressed="true"  aria-label="Finish Kondens"></button>
+            <button class="swatch swatch-graphit"        data-finish="graphit"  aria-pressed="false" aria-label="Finish Graphit"></button>
+            <button class="swatch swatch-sande"          data-finish="sande"    aria-pressed="false" aria-label="Finish Sande"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">Verhalten im Betrieb</p>
+        <ul class="dots">
+          <li><b>Vorhersehbar</b> — jede Bewegung beginnt mit einem Blick in Ihre Richtung.</li>
+          <li><b>Abbrechbar</b> — eine Handgeste reicht, Eos hält mitten im Schritt an.</li>
+          <li><b>Still</b> — unter 42&nbsp;dB in der Halle, leise genug für ein Gespräch.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- 04 KONTAKT ---------- -->
+    <section class="sec kontakt" id="kontakt" aria-labelledby="h-kontakt">
+      <p class="kicker"><span>04 — Kontakt</span></p>
+      <h2 class="h2" id="h-kontakt">Starten wir ein Gespräch.</h2>
+      <p class="sec-lead">
+        Vertrieb, Verleih oder Forschung: Schildern Sie kurz Ihren Fall.
+        Wir antworten innerhalb eines Werktags.
+      </p>
+
+      <div class="kontakt-grid">
+        <form class="form" id="kontakt-form" novalidate>
+          <div class="f-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Vor‑ und Nachname" />
+            </label>
+            <label>
+              <span>Unternehmen</span>
+              <input type="text" name="firma" autocomplete="organization" placeholder="optional" />
+            </label>
+          </div>
+          <label>
+            <span>E‑Mail</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="name@unternehmen.example" />
+          </label>
+          <label>
+            <span>Anliegen</span>
+            <textarea name="nachricht" rows="4" required placeholder="Wofür würden Sie Eos einsetzen?"></textarea>
+          </label>
+          <div class="f-actions">
+            <button class="btn btn-accent" type="submit" id="form-submit">Anfrage senden</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="kontakt-info">
+          <div class="ci-block">
+            <h3>Vertrieb DACH</h3>
+            <p>vertrieb@arqon.example<br>+49 (0)40 000 11 01<br>Mo–Fr, 8–18 Uhr</p>
+          </div>
+          <div class="ci-block">
+            <h3>Standort</h3>
+            <p>Arqon Robotic Systems<br>Hafenstraße 12 · 20359 Hamburg<br>(fiktive Anschrift)</p>
+          </div>
+          <div class="ci-block">
+            <h3>Forschung</h3>
+            <p>lab@arqon.example<br>Projekte mit Hochschulen<br>und Museen</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ARQON</span>
+        </div>
+        <p>
+          © 2026 Arqon Robotic Systems · Fiktive Designstudie — Produkt, Zahlen und
+          Adressen sind illustrativ. Gebaut mit Three.js aus <code>vendor/</code>.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AURA-7 – der humanoider Roboter von NORDA Robotik für assistierten Arbeitsraum.">
+<title>AURA-7 · NORDA Robotik</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#uebersicht">Zum Inhalt</a>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="NORDA Robotik – Start">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="11" y="14.5" width="10" height="3" rx="1.5" fill="currentColor"/>
+      <circle cx="15" cy="21.5" r="1.4" fill="currentColor"/>
+      <circle cx="17" cy="21.5" r="1.4" fill="currentColor"/>
+    </svg>
+    <span class="brand-name">NORDA<span class="brand-sub">ROBOTIK</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <a class="nav-link" href="#uebersicht">Überblick</a>
+    <a class="nav-link" href="#technik">Technik</a>
+    <a class="nav-link" href="#bewegung">Bewegung</a>
+    <a class="nav-link" href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="kicker">Humanoider Roboter · Serie A-7</p>
+      <h1>AURA&thinsp;-7</h1>
+      <p class="lede">AURA-7 arbeitet auf Augenhöhe mit Menschen: 1,75 Meter, feine
+         Handbewegungen, ruhige und nachvollziehbare Reaktionen. Ein humanoider Roboter,
+         der im Alltag nicht überfordert – sondern einwandfrei miteinsteigt.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#technik">Technik im Detail</a>
+        <a class="btn btn-ghost" href="#kontakt">Projekt anfragen</a>
+      </div>
+      <ul class="spec-chips">
+        <li><b>1,75&nbsp;m</b> Größe</li>
+        <li><b>64&nbsp;kg</b> Masse</li>
+        <li><b>2,4&nbsp;h</b> Laufzeit</li>
+        <li><b>9</b> Gelenke</li>
+      </ul>
+    </div>
+
+    <figure class="stage" aria-label="Dreidimensionales Modell des Roboters AURA-7">
+      <canvas id="stage" role="img"
+        aria-label="3D-Modell: humanoider Roboter mit Kopf, Rumpf, zwei Armen und zwei Beinen"></canvas>
+      <div class="stage-tag"><span class="dot" aria-hidden="true"></span> Modell A-7 · Live-3D</div>
+      <div class="stage-controls">
+        <p class="stage-hint">Drag&nbsp;to&nbsp;rotate&nbsp;·&nbsp;Scroll&nbsp;to&nbsp;zoom</p>
+        <div class="seg-group" role="group" aria-label="Animation wählen">
+          <button type="button" class="seg-btn is-active" data-mode="idle" aria-pressed="true">Ruhe</button>
+          <button type="button" class="seg-btn" data-mode="walk" aria-pressed="false">Gehen</button>
+          <button type="button" class="seg-btn" data-mode="wave" aria-pressed="false">Winken</button>
+        </div>
+        <button type="button" class="icon-btn is-on" id="btn-spin"
+                aria-pressed="true" title="Auto-Rotation aktivieren / deaktivieren">↻</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="sec" id="uebersicht">
+    <div class="sec-head">
+      <p class="kicker">01 · Überblick</p>
+      <h2>Einen Roboter, der miteinsteigt</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="card-tag">Zuganglichkeit</span>
+        <h3>Menschengerechte Proportionen</h3>
+        <p>Mit 1,75 Metern erreicht AURA-7 die Standardarbeitshöhe von Regalen, Türen
+           und Kanten. Kein Umziehen, keine Anhebung – einfach miteinsteigen.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Kooperation</span>
+        <h3>Präzise Greifkraft</h3>
+        <p>Die zwei Sechs-Finger-Handscheiben kombinieren haptische und optische
+           Rückkopplung, damit empfindliche Teile ohne Druck geführt werden.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Vertrauen</span>
+        <h3>Ehrliche Kommunikation</h3>
+        <p>Augenband, Statuslicht und eine ruhige Bewegungssprache zeigen jederzeit
+           an, was AURA-7 tut – und was gerade nicht geht.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="technik">
+    <div class="sec-head">
+      <p class="kicker">02 · Technik</p>
+      <h2>Engineered for the real world</h2>
+    </div>
+    <div class="tech-grid">
+      <table class="spec-table" aria-label="Technische Daten – fiktive Angaben">
+        <caption class="table-caption">Spezifikation A-7</caption>
+        <tbody>
+          <tr><th>Größe</th><td>1,75 × 0,62 × 0,34 m</td></tr>
+          <tr><th>Betriebsmasse</th><td>64 kg</td></tr>
+          <tr><th>Antrieb</th><td>9 aktuierte Gelenke, 42 V Li-Ion</td></tr>
+          <tr><th>Steuerung</th><td>12-Kanal-Steuerkern · 6,5 Mbit/s</td></tr>
+          <tr><th>Sicherheit</th><td>Kraft-/Momentenbegrenzung, Lichtkurbel</td></tr>
+          <tr><th>Konnektivität</th><td>WLAN 6 · USB-C · NFC-Auslass</td></tr>
+        </tbody>
+      </table>
+      <ul class="feature-list">
+        <li><b>Greif</b><span>Haptische Rückkopplung</span><p>6 Finger, 8 kg Greifkraft, 0,2 mm Auflösung.</p></li>
+        <li><b>Vision</b><span>Front-Kamerastack</span><p>4K bei 30 fps, voll lokal verarbeitet.</p></li>
+        <li><b>Diag</b><span>Diagnose</span><p>Alle Daten lokal – Fernwartung nur opt-in.</p></li>
+        <li><b>Energie</b><span>Modul</span><p>2,4 h Laufzeit, 10 min Schnellladung.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="bewegung">
+    <div class="sec-head">
+      <p class="kicker">03 · Bewegung</p>
+      <h2>Von Ruhe bis Gang – nahtlos</h2>
+    </div>
+    <div class="modes">
+      <article class="mode" data-mode="idle">
+        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M20 30h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 36v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Ruhe</h3>
+        <p>AURA-7 bleibt wach: Atem-Schwankung, leichte Kopfbewegung, Blickwechsel.
+           Reaktionszeit <em>≈ 80 ms</em>.</p>
+      </article>
+      <article class="mode" data-mode="walk">
+        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 8v14l-7 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 8v14l7 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+          <circle cx="24" cy="8" r="2.5" fill="currentColor"/>
+          <path d="M24 16l-10 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 16l10 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <h3>Gehen</h3>
+        <p>Laufphase mit gegengängiger Armbewegung, Bodennähe <em>≤ 7 cm</em>,
+           stabil bis 1,1 m/s.</p>
+      </article>
+      <article class="mode" data-mode="wave">
+        <svg class="mode-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M34 12a5 5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M26 20h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 16v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 28h-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Winken</h3>
+        <p>Freundliche Begrüßung mit Kopfneigung und Blickkontakt. Ideal für
+           Empfangs- und Demonstrations-Szenen.</p>
+      </article>
+    </div>
+    <p class="modes-note">Alle Animationen sind live im 3D-Model oben verfügbar –
+       einfach per Drag die Perspektive wechseln.</p>
+  </section>
+
+  <section class="sec sec-dark" id="kontakt">
+    <div class="sec-head">
+      <p class="kicker">04 · Kontakt</p>
+      <h2>Projekt anfragen</h2>
+    </div>
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" type="text" required autocomplete="name" placeholder="Ihr Name">
+      </div>
+      <div class="field">
+        <label for="c-mail">E-Mail</label>
+        <input id="c-mail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="c-msg">Nachricht</label>
+        <textarea id="c-msg" name="message" rows="5" required
+          placeholder="Einsatzumfeld, Anzahl, Zeitrahmen…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-solid" id="form-send">Nachricht senden</button>
+      <p class="form-note" id="form-note" role="status" hidden>
+        <span class="form-note-ok" aria-hidden="true">✓</span> Nachricht vorbereitet – die Demoseite speichert keine Daten.
+      </p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <p>NORDA Robotik GmbH · Fiktiver Hersteller der Serie AURA.</p>
+    <p><a href="#top" class="foot-up">Nach oben ↑</a></p>
+  </div>
+  <div class="foot-row">
+    <p>© 2026 NORDA · AURA-7 · Alle Angaben auf dieser Seite sind fiktiv.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
