@@ -2,7 +2,8 @@
 
 Alles, was zum PunkImagine-Video „Lokale KI auf der RTX 4090“ gehört: das Testgerüst, die drei Bauaufträge im Wortlaut, die Tempomessung, die Auswertung und alle 15 gebauten Projekte. Damit lässt sich jedes Ergebnis aus dem Video ansehen, starten und nachprüfen.
 
-**Video:** [Link folgt nach der Veröffentlichung]
+**Video:** [Lokale KI auf der RTX 4090 (YouTube)](https://www.youtube.com/watch?v=2T-ssLR38rQ)  
+**Folgevideo:** [Qwen 4 lokal auf der RTX 4090 (YouTube)](https://www.youtube.com/watch?v=woEFOY6lmy8)
 
 [English version below](#english)
 
@@ -62,6 +63,8 @@ Eigene Teile (Testgerüst, Skripte, Aufgabentexte, Berichte, Messdaten): MIT, si
 # Local AI on the RTX 4090: the hands-on test behind the video
 
 Everything behind the PunkImagine video "Local AI on the RTX 4090" (German): the test harness, the three build tasks verbatim, the speed test, the evaluation and all 15 projects the models built.
+
+**Video (German):** [Local AI on the RTX 4090](https://www.youtube.com/watch?v=2T-ssLR38rQ), follow-up: [Qwen 4 locally on the RTX 4090](https://www.youtube.com/watch?v=woEFOY6lmy8)
 
 **Tested:** Qwen3.8 27B, Inkling 2 Mini, Bonsai 2 27B and Qwen3.8 Flash-Next locally on one RTX 4090 (24 GB VRAM), Claude Opus 5.5 via Claude Code as a cloud baseline. Each model got the same three tasks (website with an animated 3D robot, a playable game level, a spaceship in Blender) as an agent in an offline container: eight tools, at most 80 tool calls and 90 minutes per task, 64K context, 16K tokens per answer, no speculative decoding for the local runs. Results were checked automatically and in a blind review; Flash-Next was added later and reviewed without blinding. One scored run per model and task, so read it as an assessment, not a ranking.
 
